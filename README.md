@@ -1,0 +1,53 @@
+# Portal Pacto · Prototipo
+
+Prototipo navegable del portal de gestión de **Pacto**, una red de acompañantes terapéuticos y pedagógicos en Uruguay ([pactored.uy](https://www.pactored.uy)).
+
+Sirve para validar pantallas, flujos y reglas con el equipo antes de construir el producto real. **Todos los datos son ficticios.** Se generan al abrir la página y nada se guarda al recargar.
+
+Versión actual: **0.3.0** · ver [CHANGELOG.md](CHANGELOG.md)
+
+## Cómo verlo
+
+Es un único archivo HTML sin dependencias de build.
+
+- **En tu computadora:** descargá `index.html` y abrilo en el navegador.
+- **Publicado con GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → `main` / `root`. Queda en `https://pazsocialmedia.github.io/pacto-portal/`.
+
+En la pantalla de entrada hay accesos directos para probar cada rol sin usuario ni contraseña.
+
+## Qué incluye
+
+Dos portales con cuatro roles:
+
+| Rol | Portal | Qué hace |
+| --- | --- | --- |
+| Acompañante | Equipo | Ve sus casos (N), registra jornadas con bitácora (lugar por defecto de la ficha, cambio de lugar, objetivo, actividades, participación, situaciones significativas, comentario), marca “Necesita revisión”, carga informes, ve sus horas e instancias, usa la biblioteca |
+| Coordinación | Equipo | Lo anterior + su equipo, alertas de revisión, supervisión de jornadas, aprobación de horas, publicación de comentarios e informes a la familia, solicitudes de cambio de ficha, instancias grupales con asistentes, seguimiento privado y evaluación de cierre de cada acompañante |
+| Administración | Equipo | Todo + panel general, edición y aprobación de fichas, aprobación de horas de instancias, facturación a familias, reporte mensual de horas para pagos |
+| Familia | Familias | Perfil del acompañado, comentarios e informes compartidos, jornadas, facturas y envío de comprobante de pago |
+
+La documentación completa (roles, permisos, reglas de negocio, modelo de datos propuesto y pasos para producción) está **dentro de la app**: menú del avatar → *Documentación del prototipo*.
+
+## Estructura del archivo
+
+`index.html` contiene todo:
+
+- `<style>`: estilos con la línea visual de pactored.uy (Fraunces, Hanken Grotesk, Caveat; crema, teal y ámbar). Diseño responsive con navegación inferior en celular.
+- `<script>`:
+  - `DOCS`: versión e historial de cambios.
+  - *datos ficticios*: generador con semilla fija (usuarios, casos, jornadas, informes, solicitudes, facturas, instancias, biblioteca).
+  - *permisos y alcance*: quién ve y puede hacer qué (`supervises`, `canSeeCase`, `canSeeDoc`…).
+  - *vistas*: una función por pantalla (`vCasos`, `vCaso`, `vRegistros`, `vAprob`, `vFacturas`, `vFamilia`…).
+  - *modales* y *acciones*: formularios y manejo de eventos.
+
+## Para pasar a producción
+
+- Stack sugerido: Next.js + Supabase (Postgres, autenticación, Row Level Security, Storage) en Vercel.
+- Los datos del portal real son **datos de salud** (datos sensibles, Ley 18.331): registro ante la URCDP, consentimiento informado, doble factor para coordinación y administración, registro de accesos y respaldos. Validar con asesoría legal.
+- No subir a este repositorio datos reales de personas, planillas ni informes.
+
+## Cómo mantener este repo
+
+1. Cambiar `index.html`.
+2. Subir la versión en `DOCS.version` y agregar la entrada al principio de `DOCS.changelog` (y en `CHANGELOG.md`).
+3. Commit con un mensaje que describa el cambio.

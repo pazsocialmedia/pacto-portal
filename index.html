@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Pacto · Prototipo</title>
+<!--
+  PORTAL PACTO — PROTOTIPO NAVEGABLE
+  Versión: 0.3.0 (2026-12-01)
+  Qué es: maqueta funcional del portal de gestión de Pacto (red de acompañantes).
+  Todo corre en el navegador con datos ficticios generados al cargar; nada se guarda al recargar.
+  La documentación completa (roles, permisos, modelo de datos, reglas y changelog)
+  está dentro de la app en la vista "Documentación" (link al pie) y en el objeto DOCS del script.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: cálido y cercano como pactored.uy, pero ordenado: es una herramienta de trabajo diario.
+IDEA: la libreta de bitácora del acompañante — cada jornada es una entrada fechada.
+PICTURE: la herramienta misma (casos, bitácora, registro de jornada) es la imagen.
+COLOUR and TYPE: crema #FFF6E7 con halos menta y ámbar, tinta #22403C, teal #297881; Fraunces + Hanken Grotesk + Caveat, igual que el sitio.
+LAYOUT: barra superior de vidrio, contenido hasta 1240px, tarjetas blancas translúcidas de bordes redondeados.
+*/
+:root{color-scheme:light;--ink:#22403C;--ink2:rgba(34,64,60,.68);--teal:#297881;--tealD:#1C5B63;--cream:#FFF6E7;--mint:#99DFCC;--amber:#F6BD4F;--warn:#C4552F;--ok:#2E7D5B;--card:rgba(255,255,255,.62);--line:rgba(34,64,60,.12);--sh:0 16px 36px -24px rgba(34,64,60,.45);--serif:"Fraunces",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--hand:"Caveat",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);background:var(--cream);background-image:radial-gradient(960px 960px at 100% -10%,rgba(153,223,204,.28),transparent 60%),radial-gradient(800px 800px at -10% 20%,rgba(246,189,79,.16),transparent 60%);background-attachment:fixed;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--tealD)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:var(--sh);padding:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(28,91,99,.7);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--tealD)}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--tealD);box-shadow:none;border:1px solid var(--line)}
+.btn.ghost:hover{background:#fff}
+.btn.sm{min-height:36px;padding:4px 14px;font-size:14px}
+.btn.warn{background:var(--warn)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.muted{color:var(--ink2)}.small{font-size:14px}
+.hand{font-family:var(--hand);font-size:26px;line-height:1.1;color:var(--ink)}
+.hl{background:linear-gradient(transparent 62%,rgba(246,189,79,.75) 62%,rgba(246,189,79,.75) 92%,transparent 92%);padding:0 2px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--tealD);font-weight:700;font-size:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--amber);border-radius:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(41,120,129,.1);color:var(--tealD);white-space:nowrap}
+.chip.warn{background:rgba(196,85,47,.12);color:var(--warn)}
+.chip.ok{background:rgba(46,125,91,.12);color:var(--ok)}
+.chip.amb{background:rgba(246,189,79,.28);color:#7a5310}
+.chip.gray{background:rgba(34,64,60,.07);color:var(--ink2)}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,246,231,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.7)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.logo{display:inline-block;font-family:var(--serif);font-weight:600;font-size:30px;color:var(--teal);letter-spacing:-.5px;line-height:1;position:relative}
+.logo small{position:absolute;right:-8px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.portal{font-size:13px;font-weight:700;color:var(--tealD);background:rgba(153,223,204,.4);padding:3px 10px;border-radius:999px}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav{order:9;flex-basis:100%;margin-top:-4px}.top .me{margin-left:auto}
+.nav button{border:0;background:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap;min-height:40px}
+.nav button:hover{background:rgba(255,255,255,.7)}
+.nav button[aria-current=page]{background:#fff;color:var(--tealD);box-shadow:0 6px 16px -10px rgba(34,64,60,.5)}
+.bell{position:relative;border:1px solid var(--line);background:rgba(255,255,255,.7);width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.bell b{position:absolute;top:-4px;right:-4px;background:var(--warn);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.me{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.2}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--teal);flex:none;font-size:14px}
+.av.lg{width:56px;height:56px;font-size:20px}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+main{padding:28px 0 90px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head p{margin:6px 0 0}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.split{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+/* case card */
+.case{cursor:pointer;transition:transform .15s}
+.case:hover{transform:translateY(-2px)}
+.case h3{margin:4px 0 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 12px;font-size:15px;margin:12px 0 0}
+.kv dt{color:var(--ink2)}.kv dd{margin:0}
+.sec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sec h4{margin:0 0 8px;font-size:14px;color:var(--tealD);font-weight:700}
+ul.clean{margin:0;padding-left:18px}ul.clean li{margin:3px 0}
+/* stats */
+.stat .n{font-family:var(--serif);font-size:42px;color:var(--tealD);line-height:1}
+.stat .l{font-size:14px;color:var(--ink2);margin-top:6px}
+/* filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+.filters label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--ink2)}
+input,select,textarea{background:#fff;border:1px solid rgba(34,64,60,.2);border-radius:14px;padding:9px 12px;font-size:16px;min-height:44px}
+textarea{min-height:110px;resize:vertical;width:100%}
+.filters select,.filters input{min-width:140px}
+/* entries */
+.entry{position:relative;padding:16px 18px 16px 22px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);margin-bottom:12px}
+.entry::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:4px;background:var(--mint)}
+.entry.rev::before{background:var(--warn)}
+.entry .when{font-weight:700}
+.entry p{margin:8px 0 0}
+.entry .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.empty{padding:28px;text-align:center;color:var(--ink2)}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;color:var(--ink2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl .num{text-align:right;white-space:nowrap}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:rgba(255,255,255,.6)}
+.scroll{overflow-x:auto}
+.bar{height:10px;border-radius:6px;background:rgba(34,64,60,.08);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:6px}
+/* fab + modal + toast */
+.fab{position:fixed;right:max(4vw,16px);bottom:22px;z-index:15}
+.ov{position:fixed;inset:0;background:rgba(34,64,60,.35);z-index:40;display:grid;place-items:center;padding:16px}
+.modal{background:var(--cream);border-radius:28px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:26px;box-shadow:0 30px 60px -20px rgba(34,64,60,.6)}
+.modal form{display:grid;gap:14px;margin-top:14px}
+.modal label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr 1fr}}
+.check{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:500!important}
+.check input{min-height:auto;width:20px;height:20px;margin-top:2px;accent-color:var(--teal)}
+.default{background:rgba(153,223,204,.3);border-radius:14px;padding:10px 12px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;z-index:50;font-weight:600;font-size:15px;box-shadow:var(--sh)}
+.nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--warn);color:#fff;font-size:11px;font-weight:700;margin-left:4px}
+.linkb{background:none;border:0;padding:0;color:var(--tealD);text-decoration:underline;cursor:pointer;font:inherit;font-weight:600}
+.tw{padding:8px 12px}
+.cb{min-height:auto!important;width:20px;height:20px;accent-color:var(--teal)}
+.fl{display:grid;gap:4px;font-weight:600;font-size:14px}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:rgba(41,120,129,.25);border-radius:2px}
+.tl li{position:relative;margin-bottom:12px}
+.tl li::before{content:"";position:absolute;left:-20px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--cream);border:3px solid var(--teal)}
+.tlc{display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.75);border-radius:20px;padding:14px 18px;cursor:pointer;font:inherit;color:inherit}
+.tlc:hover{background:#fff}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
+.pill[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.note{padding:10px 0;border-top:1px solid var(--line)}
+.supn{background:rgba(153,223,204,.3);padding:8px 12px;border-radius:12px}
+.kv.det,.kv.ev{font-size:14px;margin-top:10px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.two2{grid-template-columns:1fr}}
+fieldset.days,fieldset.att{border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0}
+fieldset.att{max-height:220px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+fieldset legend{font-weight:600;font-size:14px;padding:0 6px}
+details.more{border:1px dashed rgba(41,120,129,.4);border-radius:14px;padding:10px 14px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--tealD)}
+.money{font-family:var(--serif);font-size:30px;color:var(--tealD);line-height:1.1}
+.modal h2{font-size:28px}
+
+[hidden]{display:none!important}
+.nav button,.tabs button,.pill{flex:none}
+details.ficha>summary{list-style:none;cursor:pointer}
+details.ficha>summary::-webkit-details-marker{display:none}
+.chev{width:10px;height:10px;border-right:2px solid var(--tealD);border-bottom:2px solid var(--tealD);transform:rotate(45deg);margin:0 4px 4px 6px;transition:transform .2s}
+details.ficha[open] .chev{transform:rotate(-135deg);margin-bottom:-4px}
+@media(min-width:901px){.chev{display:none}details.ficha>summary{cursor:default;pointer-events:none}details.ficha>summary .btn{pointer-events:auto}}
+@media(max-width:860px){
+ body{background-attachment:scroll}
+ .login{min-height:auto;padding:28px 16px 8px;gap:18px}
+ .login .illus,.login .lead{display:none}
+ .login h1{font-size:32px;margin-top:14px!important}
+ .login .logo{font-size:38px!important}
+ .login>.card{padding:20px!important}
+}
+@media(max-width:600px){
+ .hide-m{display:none}
+ .top .wrap{gap:10px;min-height:58px;padding-block:6px}
+ .logo{font-size:26px}
+ .bell{width:40px;height:40px}
+ .top .me{margin-left:auto}
+ .top .btn.sm{padding:4px 12px}
+ main{padding-top:18px}
+ h1{font-size:30px}
+ .head{margin-bottom:16px}
+ .card{padding:18px;border-radius:20px}
+ .tabs{overflow-x:auto;scrollbar-width:none;border-radius:16px}
+ .tabs button{padding:8px 14px;min-height:40px;font-size:15px;flex:none!important;white-space:nowrap}
+ .famtabs{flex-wrap:wrap;overflow:visible}.famtabs button{flex:1 1 30%!important}
+ .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .filters label:only-child,.filters>label:first-child:has(input){grid-column:1/-1}
+ .filters select,.filters input{min-width:0;width:100%}
+ .filters>.btn,.filters>span,.filters>.check{grid-column:1/-1}
+ .g4{grid-template-columns:1fr 1fr;gap:10px}
+ .stat{padding:14px}
+ .stat .n{font-size:30px}
+ .stat .l{font-size:13px;line-height:1.35}
+ .kv{grid-template-columns:110px minmax(0,1fr)}
+ .ov{padding:0;place-items:end stretch}
+ .modal{border-radius:24px 24px 0 0;max-height:94vh;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+ .two{grid-template-columns:1fr 1fr}.two label:first-child{grid-column:1/-1}
+ .entry{padding:14px 14px 14px 18px}
+ .head>.btn{width:100%;justify-content:center}
+}
+
+/* ---- v0.3 ---- */
+.ic{flex:none}
+.d-only{}
+.m-only{display:none!important}
+.demo{font-size:12px;padding:4px 12px;letter-spacing:.2px}
+.top .wrap{position:relative}
+.avbtn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:3px 12px 3px 3px;cursor:pointer;color:var(--ink);min-height:44px}
+.avbtn .who{display:grid;text-align:left;line-height:1.2;font-size:14px}.avbtn .who span{color:var(--ink2);font-size:12px}
+.menu{position:absolute;right:max(4vw,16px);top:62px;z-index:30;background:#fffdf8;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 40px -18px rgba(34,64,60,.5);padding:8px;min-width:260px}
+.menu .mhd{display:flex;gap:10px;align-items:center;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:12px 10px;border-radius:12px;cursor:pointer;font-weight:600;color:var(--ink);text-align:left}
+.menu button:hover{background:rgba(153,223,204,.3)}
+.bell{color:var(--tealD)}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--tealD);font-weight:700;padding:6px 0;cursor:pointer;min-height:40px}
+.hero{padding:22px 24px;margin:6px 0 18px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hero h1{margin-top:6px}.hero h2{margin-top:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--ink);font-size:15px}
+.facts span{display:inline-flex;align-items:center;gap:6px}.facts .ic{color:var(--teal)}
+.facts.sm{font-size:14px;gap:6px 14px;margin-top:10px;display:grid}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.mini>div{background:rgba(153,223,204,.22);border-radius:16px;padding:10px 12px;display:grid}
+.mini b{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--tealD);line-height:1.1}.mini b.w{color:var(--warn)}
+.mini span{font-size:12px;color:var(--ink2)}
+.notice{background:rgba(246,189,79,.25);padding:10px 14px;border-radius:14px;margin:14px 0 0;font-size:14px}
+details.ficha{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+details.ficha>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:12px 0;font-weight:700;color:var(--tealD);pointer-events:auto!important}
+details.ficha>summary span:first-child{display:inline-flex;align-items:center;gap:8px}
+details.ficha .sumhint{font-weight:400;flex:1}
+details.ficha .chev{margin-left:auto;display:block!important}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px}
+.sec.first{border-top:0;margin-top:12px;padding-top:0}
+.ctabs{max-width:460px}
+.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.cnt{background:rgba(41,120,129,.15);border-radius:999px;padding:0 8px;font-size:13px}
+.fbar{display:grid;gap:10px;margin:6px 0 4px}
+.fgroup{display:grid;gap:6px;margin-bottom:6px}
+.flabel{font-size:12px;font-weight:700;color:var(--ink2);text-transform:none;letter-spacing:.2px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px}
+.chips::-webkit-scrollbar{display:none}
+.chipf{flex:none;border:1px solid rgba(34,64,60,.16);background:rgba(255,255,255,.75);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:38px;white-space:nowrap}
+.chipf[aria-pressed=true]{background:var(--tealD);border-color:var(--tealD);color:#fff}
+.count{margin:8px 2px 12px;color:var(--ink2);font-size:14px;font-weight:600}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(34,64,60,.2);border-radius:999px;padding:0 16px;margin-bottom:12px;color:var(--ink2)}
+.search input{border:0;background:none;flex:1;min-height:48px;padding:0;outline:none}
+.search:focus-within{outline:3px solid var(--amber)}
+.fsel{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--ink2)}
+.cfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.btn.link{background:none;box-shadow:none;color:var(--tealD);padding:4px 6px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+.list{display:grid;gap:8px}
+.rrow{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-radius:18px}
+.rrow.click{cursor:pointer}.rrow.click:hover{background:#fff}
+.dbox{flex:none;width:54px;min-height:52px;border-radius:14px;background:rgba(153,223,204,.35);display:grid;place-items:center;align-content:center;line-height:1.05;color:var(--tealD)}
+.dbox b{font-family:var(--serif);font-weight:500;font-size:22px}.dbox span{font-size:11px;color:var(--ink2)}
+.dbox.inst{background:rgba(246,189,79,.3)}.dbox.doc{background:rgba(41,120,129,.12)}
+.rmain{flex:1;display:grid;gap:2px}.rmain span{font-size:13px;color:var(--ink2)}
+.rend{text-align:right;display:grid;justify-items:end;gap:3px}.rend b{white-space:nowrap}
+.st{font-size:12px;font-weight:700;color:var(--tealD)}.st.ok{color:var(--ok)}.st.pe{color:var(--ink2)}.st.rv{color:var(--warn)}
+.amb2{color:#7a5310;font-weight:600}
+.mhead{display:flex;justify-content:space-between;margin:14px 4px 2px;font-weight:700;color:var(--tealD);font-size:14px;text-transform:capitalize}
+.sumc{margin:10px 0 16px}
+.sumc .big{font-family:var(--serif);font-size:52px;line-height:1;color:var(--tealD);margin:6px 0 4px}.sumc .big small{font-size:20px}
+.sbar{display:flex;height:12px;border-radius:8px;overflow:hidden;background:rgba(34,64,60,.08);margin:16px 0 12px}.sbar i{display:block;height:100%}
+.b1{background:var(--teal)}.b2{background:var(--mint)}.b3{background:var(--amber)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}.legend li{display:flex;align-items:center;gap:8px}.legend b{margin-left:auto;white-space:nowrap}.sw{width:12px;height:12px;border-radius:4px;flex:none}
+.selbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px;padding:8px 12px;background:rgba(255,255,255,.6);border-radius:16px}
+.h2s{font-size:22px;margin:4px 0 10px}
+.fab .btn{border-radius:999px}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,250,240,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(34,64,60,.1);display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bnav button{flex:1;display:grid;justify-items:center;gap:2px;border:0;background:none;color:var(--ink2);font-size:11px;font-weight:700;padding:6px 2px;border-radius:14px;cursor:pointer;position:relative;min-height:52px}
+.bnav button[aria-current=page]{color:var(--tealD);background:rgba(153,223,204,.35)}
+.bnav button b{position:absolute;top:2px;left:calc(50% + 6px);background:var(--warn);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.moregrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.moregrid button{display:grid;justify-items:center;gap:6px;padding:16px 8px;border-radius:18px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--tealD);cursor:pointer}
+@media(max-width:760px){
+ .d-only{display:none!important}
+ .m-only{display:flex!important}
+ .top .wrap{min-height:56px;padding-block:6px}
+ .avbtn{padding:3px;border:0;background:none}.avbtn .ic{display:none}
+ .menu{top:56px;right:12px;left:12px;min-width:0}
+ main{padding:14px 0 170px}
+ .fab{right:16px;bottom:calc(78px + env(safe-area-inset-bottom));left:auto}
+ .fab .btn{min-height:52px;padding:0 18px;font-size:15px}
+ .hero{padding:18px}
+ .hero h1{font-size:28px}
+ .mini b{font-size:20px}
+ .head>.btn{width:100%;justify-content:center}
+ .ctabs{max-width:none}
+ .ctabs button{flex:1 1 50%!important}
+ .rrow{padding:10px 12px;gap:10px}
+ .rrow .btn.sm{padding:4px 12px}
+ .dbox{width:48px;min-height:48px}.dbox b{font-size:19px}
+ .sumc .big{font-size:44px}
+ .modal.sheet{border-radius:24px 24px 0 0}
+ .foot{display:none}
+}
+.chv{margin-left:auto;display:inline-flex;transition:transform .2s}details.ficha[open] .chv{transform:rotate(180deg)}
+.rmain .hh{color:var(--ink);font-weight:700;white-space:nowrap}
+@media(max-width:760px){.fab .btn{width:58px;height:58px;min-height:58px;padding:0;justify-content:center;border-radius:50%}.fab .btn span{display:none}.fab .btn .ic{width:26px;height:26px}}
+/* login */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;max-width:1180px;margin:0 auto;padding:40px max(4vw,16px)}
+@media(max-width:860px){.login{grid-template-columns:minmax(0,1fr);gap:24px}}
+.tabs{display:flex;background:rgba(34,64,60,.07);border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;border-radius:999px;padding:10px;font-weight:700;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--tealD);box-shadow:0 6px 16px -10px rgba(34,64,60,.5)}
+.persona{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:18px;padding:10px 14px;cursor:pointer;margin-top:8px}
+.persona:hover{background:#fff;border-color:var(--teal)}
+.illus{position:relative;aspect-ratio:1/.9;max-width:520px;width:100%;justify-self:center}
+.foot{text-align:center;padding:10px 0 30px;font-size:14px}
+.foot button{background:none;border:0;color:var(--tealD);text-decoration:underline;cursor:pointer;font-size:14px}
+.doc h3{margin:26px 0 8px}.doc p,.doc li{max-width:75ch}
+@media(max-width:600px){.tbl{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2);font-size:12px}.stack td:empty{display:none}.stack .num{text-align:start}.me .who{display:none}}
+@media(prefers-reduced-motion:reduce){.case{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="app"><p style="padding:40px;text-align:center">Cargando el portal…</p></div>
+<script>
+{
+/* ============ DOCUMENTACIÓN Y CHANGELOG (también visible en la app, vista "Documentación") ============ */
+const DOCS={version:'0.3.0',changelog:[
+ ['0.3.0','2026-12-01','Rediseño de la experiencia: barra de navegación inferior en celular (con “Más” para el resto de secciones), encabezado limpio con menú en el avatar (documentación y salir), caso con encabezado de datos clave y ficha completa desplegable cerrada por defecto, filtros como fichas tocables en lugar de selectores, “Mis registros” con resumen del mes (barra de horas aprobadas, instancias y pendientes) y lista por fecha que incluye instancias, aprobaciones y facturación en formato lista, biblioteca con buscador, portal de familias con navegación inferior y perfil más visual.'],
+ ['0.2.1','2026-12-01','Ajustes para celular: login sin ilustración y con el formulario arriba, encabezado compacto, menú y pestañas desplazables sin superposiciones, pestañas de familia en dos filas, ficha del caso plegable, filtros en dos columnas, tarjetas de números en dos columnas, formularios como hoja inferior, botón de registrar jornada a lo ancho. Se corrigió el campo “¿Dónde fue?” que aparecía sin marcar el cambio de lugar.'],
+ ['0.2.0','2026-12-01','Pestaña "Informes y seguimiento" por caso (informes de Pacto, reuniones de equipo y devoluciones de profesionales externos, cargables por acompañante, coordinación o administración, con opción de compartir con la familia). Solicitudes de cambio de ficha (coordinación) con aprobación de administración; administración edita fichas directo. Facturación: administración carga facturas, la familia las ve y envía el comprobante, administración confirma el pago. Biblioteca de documentación para acompañantes, coordinación y administración (materiales, plantillas, manuales, libros) con niveles de acceso. Instancias grupales (covisiones, capacitaciones, talleres, reuniones) creadas por coordinación con selección de asistentes y comentarios; las horas se suman a cada asistente. Bitácora de jornada con los campos del modelo actual de Pacto y espacio de supervisión de coordinación. Seguimiento privado de coordinación y evaluación de cierre por acompañante. Regla: un acompañante puede tener N casos.'],
+ ['0.1.0','2026-12-01','Primera versión: dos portales (Equipo y Familias), roles admin / coordinador / acompañante / familia, casos con ficha, registro de jornadas con lugar por defecto y cambio de lugar, bitácora filtrable, "Necesita revisión", alertas, aprobación de horas, publicación a familia, panel general y reporte mensual de horas.']
+]};
+
+/* ============ utilidades ============ */
+const TODAY='2026-12-01';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=20261201;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const pickN=(a,n)=>{const c=[...a],o=[];while(o.length<n&&c.length)o.push(c.splice(Math.floor(rnd()*c.length),1)[0]);return o};
+const D=s=>new Date(s+'T12:00:00');
+const iso=d=>d.toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const age=s=>(D(TODAY)-D(s))/864e5;
+const DOW=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MONL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fd=s=>{const d=D(s);return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`};
+const fdl=s=>{const d=D(s);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const ymTxt=ym=>{const[y,m]=ym.split('-');return MONL[+m-1]+' '+y};
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const toT=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const dur=r=>Math.max(0,toMin(r.out)-toMin(r.inn));
+const hfmt=m=>{const h=Math.floor(m/60),mm=m%60;return mm?`${h} h ${mm}`:`${h} h`};
+const hdec=m=>(m/60).toFixed(1).replace('.',',');
+const money=n=>'$ '+Math.round(n).toLocaleString('es-UY');
+const ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('');
+const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const diasTxt=a=>{const n=[...a].sort().map(i=>DIAS[i]);return n.length>1?n.slice(0,-1).join(', ')+' y '+n.at(-1):(n[0]||'—')};
+const avColor=id=>['#297881','#1C5B63','#3E8E7E','#B7833A','#5E7F9A','#8A6BA8','#C4552F','#4F7D3A'][[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%8];
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'.');
+
+/* ============ datos ficticios ============ */
+const FN=['Sofía','Valentina','Lucía','Camila','Martina','Agustina','Florencia','Victoria','Josefina','Paula','Carolina','Ana','Julieta','Romina','Natalia','Belén','Mariana','Lorena','Inés','Rocío','Clara','Emilia','Pilar','Mateo','Santiago','Joaquín','Bruno','Facundo','Nicolás','Martín','Federico','Diego','Gonzalo','Ignacio','Rodrigo','Lucas','Agustín','Franco','Pablo','Emiliano'];
+const SN=['Rodríguez','González','Fernández','Pereira','Silva','Martínez','Sosa','Suárez','López','Méndez','Núñez','Cabrera','Díaz','Acosta','Ramírez','Olivera','Castro','Techera','Correa','Viera','Ferreira','Morales','Bentancor','Cardozo','Rivero','Píriz','Larrosa','Machado'];
+const BARRIOS=['Pocitos','Cordón','Malvín','La Blanqueada','Parque Rodó','Buceo','Prado','Unión','Punta Carretas','Tres Cruces','Carrasco','Sayago','Aguada','Palermo','Brazo Oriental','Ciudad Vieja'];
+const GROUPS={
+ nino:{edad:[4,12],cond:['TEA (nivel 1)','TEA (nivel 2)','TDAH','Trastorno del lenguaje','Dificultades de aprendizaje','Síndrome de Down','Trastorno de ansiedad'],esc:.75,inst:'Escuela',rel:['madre','padre'],ref:'maestra de clase',
+  clave:['Le ayudan las anticipaciones con pictogramas','Evitar cambios de rutina sin aviso','Referente en la escuela: maestra de clase','Dibujar le sirve como pausa','Sensibilidad a ruidos fuertes (usa auriculares)'],
+  obj:['Sostener la permanencia en el aula toda la jornada','Mejorar la interacción con pares en el recreo','Ganar autonomía en las rutinas escolares','Favorecer la comunicación funcional']},
+ ado:{edad:[13,17],cond:['TDAH','TEA (nivel 1)','Trastorno de ansiedad','Depresión','Dificultades de aprendizaje'],esc:.6,inst:'Liceo',rel:['madre','padre'],ref:'adscripta',
+  clave:['Prefiere que no se lo acompañe dentro del salón en algunas materias','Referente en el liceo: adscripta','Usa agenda en el celular','La música lo motiva'],
+  obj:['Organizar tareas y entregas','Sostener la asistencia al liceo','Ampliar vínculos con compañeros']},
+ adulto:{edad:[19,62],cond:['Esquizofrenia (estabilizada)','Trastorno bipolar','Depresión','Discapacidad intelectual','TEA (adulto)'],esc:0,rel:['madre','hermano','pareja'],
+  clave:['Toma medicación de mañana (la administra la familia)','Mejor disposición antes del mediodía','Le gusta caminar por el barrio','Contacto de emergencia: hermano'],
+  obj:['Recuperar rutinas diarias','Aumentar salidas al barrio','Sostener la adherencia al tratamiento']},
+ mayor:{edad:[66,91],cond:['Deterioro cognitivo leve','Alzheimer (etapa inicial)','Parkinson','Secuelas de ACV'],esc:0,rel:['hija','hijo'],
+  clave:['Usa bastón para caminar','Medicación a las 9 y a las 21','Le gusta conversar de fútbol y de su juventud','Contacto de emergencia: hija'],
+  obj:['Estimulación cognitiva','Prevenir caídas y acompañar traslados','Sostener el vínculo social']}
+};
+const TXT={
+ Escuela:['Buena jornada. Participó en la actividad de matemática con apoyo visual y terminó la consigna.','Costó la entrada al aula; con anticipación pudo integrarse a los 15 minutos.','En el recreo jugó con dos compañeros y sostuvo el juego por turnos.','Trabajamos la agenda del día; la usó sin ayuda en dos momentos.','Día tranquilo. La maestra comentó avances en lectura.','Se cansó hacia el final; hicimos pausas cortas fuera del aula.','Educación física: participó con ayuda en las consignas grupales.'],
+ Liceo:['Organizamos las entregas de la semana en la agenda.','Entró a todas las clases. En Historia trabajó en grupo sin apoyo.','Estuvo más callado; en el recreo conversamos sobre lo que le preocupa del escrito.','Repasamos para el escrito de Biología, buena concentración.'],
+ Domicilio:['Salimos a caminar por la rambla 40 minutos, buen ánimo.','Trabajamos rutina de higiene y orden del cuarto con apoyo verbal.','Preparamos la merienda; siguió los pasos de la receta.','Jornada tranquila, conversamos sobre la semana y sus planes.','Fuimos al almacén; manejó el dinero con apoyo mínimo.','Ejercicios de memoria y lectura del diario. Buena disposición.','Lo noté más cansado que de costumbre; según la familia durmió mal.']
+};
+const OBJ_E=['Trabajar la comunicación funcional','Anticipar la rutina del día','Sostener la tarea en el aula','Favorecer el juego compartido','Regulación ante la frustración','Autonomía en traslados y rutinas'];
+const ACT_E=['Agenda visual y sistema de fichas','Juego de cartas con emociones','Lectura compartida con pictogramas','Circuito motor en el patio','Merienda y conversación','Salida al barrio'];
+const SIT_E=['Momento de frustración al cambiar de actividad; se recompuso con pausa','Pidió ayuda verbalmente por primera vez','Se integró solo a un juego de pares','Llanto al despedirse de la familia'];
+const PART=['Alta','Media','Baja'];
+const REV=['Episodio de desregulación en el recreo, se retiró del aula 20 minutos. Sugiero revisar estrategias con la maestra.','La familia comenta cambios en la medicación; noto más somnolencia. Conviene coordinar con el equipo tratante.','Se negó a salir del cuarto en toda la jornada. Es la segunda vez esta semana.','La institución propone reducir el horario de permanencia. Necesito orientación antes de responder.','Agresión verbal hacia un compañero; se trabajó en el momento pero hay que hacer seguimiento.','Caída leve en la escalera, sin lesiones. Avisé a la familia.'];
+const CAMBIO=['Salida didáctica al Planetario','Jornada en casa de la abuela (Malvín)','Paseo al Parque Rodó','Consulta médica en el centro de salud'];
+const HOR=[[[1,3,5],'08:00','12:00'],[[2,4],'13:00','17:00'],[[1,2,3,4,5],'08:30','12:30'],[[1,4],'15:00','18:00'],[[3,5],'09:00','13:00'],[[2,4,6],'10:00','13:00']];
+const PROF=['Fonoaudióloga','Psicóloga tratante','Psicomotricista','Psiquiatra infantil','Terapeuta ocupacional','Psicopedagoga'];
+
+const users=[],cases=[],regs=[],informes=[],sols=[],facturas=[],insts=[],notas=[],evals={},biblio=[],U={},C={};
+const mkUser=(id,n,role,coord)=>{const u={id,n,role,coord,mail:slug(n)+'@pactored.uy'};users.push(u);U[id]=u;return u};
+mkUser('a1','Micaela Beker','admin');mkUser('a2','Tomás Consolandich','admin');
+const usedNames=new Set(['Micaela Beker','Tomás Consolandich']);
+const newName=()=>{let n;do{n=pick(FN)+' '+pick(SN)}while(usedNames.has(n));usedNames.add(n);return n};
+for(let i=1;i<=10;i++)mkUser('c'+i,newName(),'coord');
+for(let i=1;i<=57;i++)mkUser('p'+i,newName(),'acomp','c'+(((i-1)%10)+1));
+let cid=0;
+const mkCase=owner=>{
+ const gk=pick(['nino','nino','nino','ado','ado','adulto','mayor']),g=GROUPS[gk];
+ const edad=g.edad[0]+Math.floor(rnd()*(g.edad[1]-g.edad[0]+1));
+ const tipo=rnd()<g.esc?'Escuela':'Domicilio',barrio=pick(BARRIOS);
+ const lugar=tipo==='Escuela'?`${g.inst} Nº ${10+Math.floor(rnd()*280)} · ${barrio}`:`Domicilio · ${barrio}`;
+ const h=tipo==='Escuela'?pick(HOR.filter(x=>!x[0].includes(6))):pick(HOR),pn=pick(FN),fam=pick(FN.slice(0,23))+' '+pick(SN);
+ const id='k'+(++cid);
+ const c={id,p:pn+' '+pick(SN)[0]+'.',edad,grupo:gk,cond:pick(g.cond),tipo,inst:g.inst||'',lugar,dias:[...h[0]],ini:h[1],fin:h[2],owner,tarifa:[560,600,640,680][Math.floor(rnd()*4)],
+  fam:{n:fam,rel:pick(g.rel),tel:'099 000 '+String(100+Math.floor(rnd()*899)),mail:slug(fam.split(' ')[0])+'@ejemplo.com'},
+  clave:pickN(g.clave,3),obj:pickN(g.obj,2),inicio:'2026-'+String(3+Math.floor(rnd()*7)).padStart(2,'0')+'-'+String(1+Math.floor(rnd()*27)).padStart(2,'0'),famUser:'f'+id};
+ cases.push(c);C[id]=c;mkUser(c.famUser,fam,'familia');U[c.famUser].caso=id;return c};
+users.filter(u=>u.role==='acomp').forEach((u,i)=>{const n=i===0?3:1+Math.floor(rnd()*3);for(let k=0;k<n;k++)mkCase(u.id)});
+users.filter(u=>u.role==='coord').forEach(u=>{const n=1+Math.floor(rnd()*2);for(let k=0;k<n;k++)mkCase(u.id)});
+const coordOf=c=>U[c.owner].role==='coord'?U[c.owner]:U[U[c.owner].coord];
+
+/* jornadas */
+let rid=0;
+cases.forEach(c=>{
+ let d=c.inicio>'2026-10-01'?c.inicio:'2026-10-01';
+ while(d<=TODAY){
+  if(c.dias.includes(D(d).getDay())&&rnd()<.9){
+   const a=age(d),inn=toT(toMin(c.ini)+Math.round((rnd()-.5)*20)),out=toT(toMin(c.fin)+Math.round((rnd()-.4)*30));
+   const isRev=rnd()<.05,hasTxt=isRev||rnd()<.68,det=hasTxt&&!isRev&&rnd()<.45,cambio=!isRev&&rnd()<.03?pick(CAMBIO):'';
+   const key=c.tipo==='Escuela'?(c.inst==='Liceo'?'Liceo':'Escuela'):'Domicilio';
+   const r={id:'r'+(++rid),c:c.id,u:c.owner,d,inn,out,cambio,txt:hasTxt?(isRev?pick(REV):pick(TXT[key])):'',
+    obj:det?pick(OBJ_E):'',act:det?pick(ACT_E):'',part:det?pick(PART):'',sit:det&&rnd()<.4?pick(SIT_E):'',
+    rev:isRev,revOk:isRev&&a>6,sup:isRev&&a>6?'Hablado con la familia y la institución. Seguimos con el plan acordado.':(!isRev&&det&&rnd()<.2?'Bien la estrategia de anticipación; sostenela esta semana.':''),supBy:null,
+    ok:a>7||rnd()<.25,okBy:null,pub:false};
+   if(r.sup)r.supBy=coordOf(c).id;
+   if(r.ok)r.okBy=U[c.owner].role==='coord'?'a1':(rnd()<.8?U[c.owner].coord:'a1');
+   r.pub=hasTxt&&!isRev&&a>2&&rnd()<.65;
+   regs.push(r);
+  }
+  d=addDays(d,1);
+ }
+});
+const sortRegs=()=>regs.sort((a,b)=>b.d.localeCompare(a.d)||b.inn.localeCompare(a.inn));sortRegs();
+
+/* informes y seguimiento */
+let iid=0;
+const mkInf=o=>{const x={id:'i'+(++iid),fam:false,archivo:'',...o};informes.push(x);return x};
+cases.forEach(c=>{
+ const o=U[c.owner],co=coordOf(c),g=GROUPS[c.grupo],nm=c.p.split(' ')[0];
+ const prev=addDays(c.inicio,-6);
+ mkInf({c:c.id,tipo:'Reunión previa',fecha:prev,autor:co.id,origen:'Pacto',titulo:'Reuniones previas al inicio',
+  participantes:[co.n+' (coordinación)',c.fam.n+' ('+c.fam.rel+')',...(c.tipo==='Escuela'?['Referente de la institución']:[])],
+  secs:[['Con la familia',`Se presenta la red y el rol del acompañante. La familia describe la rutina de ${nm} y lo que más le preocupa en esta etapa.`],['Con la institución o el equipo tratante','Se acuerdan horarios, espacios de trabajo y vías de comunicación.'],['Primeros objetivos',c.obj.join('. ')+'.']]});
+ if(age(c.inicio)>35)mkInf({c:c.id,tipo:'Informe inicial',fecha:addDays(c.inicio,30),autor:o.id,origen:'Pacto',titulo:'Primer informe',fam:true,archivo:`Informe inicial - ${nm}.pdf`,
+  secs:[['Presentación',`${c.p}, ${c.edad} años. ${c.tipo==='Escuela'?'Asiste a '+c.lugar:'Acompañamiento en domicilio ('+c.lugar.split('· ')[1]+')'}. Inicio del acompañamiento: ${fdl(c.inicio)}. Frecuencia: ${diasTxt(c.dias)}.`],['Objetivos',c.obj.join('. ')+'.'],['Desempeño','Período de adaptación y construcción de vínculo. Se observan avances en la aceptación del acompañante y en la anticipación de la rutina.'],['Observaciones','Se sugiere sostener la comunicación semanal con la familia.'],['En suma','Inicio favorable del proceso.'],['Sugerencias','Mantener anticipaciones visuales y espacios de pausa acordados.']]});
+ if(rnd()<.6&&age(c.inicio)>50)mkInf({c:c.id,tipo:'Reunión de equipo',fecha:addDays(c.inicio,45+Math.floor(rnd()*40)),autor:co.id,origen:'Pacto',titulo:'Reunión de equipo interdisciplinario',
+  participantes:[o.n+' (acompañante)',co.n+' (coordinación)',pick(PROF),...(c.tipo==='Escuela'?['Referente de la institución']:[]),c.fam.n],
+  secs:[['Objetivo de la reunión','Evaluar el proceso y acordar estrategias comunes.'],['Evaluación general','El proceso avanza; persisten dificultades en momentos de transición.'],['Estrategias acordadas','Anticipar cambios con apoyo visual. Unificar la forma de nombrar las pausas entre todos los adultos.'],['Próximos pasos','Nueva reunión en dos meses. La coordinación envía el resumen a la familia.']]});
+ if(rnd()<.55)mkInf({c:c.id,tipo:'Devolución de profesional externo',fecha:addDays(TODAY,-Math.floor(rnd()*60)-3),autor:co.id,origen:'Equipo tratante',profesional:pick(PROF),titulo:'Devolución del equipo tratante',
+  secs:[['Resumen',`La profesional comparte avances en las sesiones y pide reforzar en el acompañamiento las consignas cortas y el uso de la agenda.`],['Pedidos al acompañante','Registrar en la bitácora los momentos de desregulación y qué ayudó.']]});
+ if(c.tipo==='Escuela'&&rnd()<.4)mkInf({c:c.id,tipo:'Comentario de la institución',fecha:addDays(TODAY,-Math.floor(rnd()*40)-2),autor:co.id,origen:'Institución',profesional:'Referente de la institución',titulo:`Comentario de la ${g.ref}`,
+  secs:[['Resumen','La institución destaca la mejora en la permanencia en clase y propone sumar una instancia de juego en el recreo.']]});
+ if(age(c.inicio)>110)mkInf({c:c.id,tipo:'Informe trimestral',fecha:addDays(c.inicio,105),autor:o.id,origen:'Pacto',titulo:'Informe de evaluación y seguimiento',fam:rnd()<.7,archivo:`Informe trimestral - ${nm}.pdf`,
+  secs:[['Presentación',`${c.p}, ${c.edad} años. Acompañante: ${o.n}.`],['Objetivos',c.obj.join('. ')+'.'],['Desempeño · área académica','Mayor tiempo de permanencia en la tarea con apoyos visuales.'],['Desempeño · área social','Comienza a buscar a pares en el juego.'],['Desempeño · área emocional','Menos episodios de desregulación; se recupera más rápido.'],['En suma','Avances sostenidos en los tres ejes.'],['Sugerencias','Continuar con anticipación de rutinas y refuerzo positivo.']]});
+});
+informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+
+/* solicitudes de cambio de ficha (ejemplos) */
+let sid=0;
+cases.filter(c=>U[c.owner].role==='acomp').slice(3,7).forEach((c,i)=>{
+ const by=coordOf(c).id;
+ const opts=[{campo:'lugar',de:c.lugar,a:c.lugar.replace(/Nº \d+/,'Nº '+(20+i*31)),motivo:'Cambia de escuela desde el lunes.'},{campo:'ini',de:c.ini,a:toT(toMin(c.ini)+30),motivo:'La familia pidió empezar media hora más tarde.'},{campo:'famTel',de:c.fam.tel,a:'099 000 '+(700+i),motivo:'Nuevo teléfono de la familia.'},{campo:'cond',de:c.cond,a:c.cond+' · con diagnóstico actualizado',motivo:'Nuevo informe del equipo tratante.'}];
+ sols.push({id:'s'+(++sid),c:c.id,by,fecha:addDays(TODAY,-i-1),cambios:[opts[i]],motivo:opts[i].motivo,estado:'pendiente'});
+});
+
+/* facturas */
+let fid=0;
+cases.forEach(c=>{
+ ['2026-10','2026-11'].forEach(ym=>{
+  const m=regs.filter(r=>r.c===c.id&&r.d.startsWith(ym)).reduce((a,r)=>a+dur(r),0);if(!m)return;
+  const oct=ym==='2026-10';const st=oct?(rnd()<.9?'pagada':'enviado'):(rnd()<.35?'enviado':'pendiente');
+  facturas.push({id:'F'+String(++fid).padStart(4,'0'),c:c.id,mes:ym,horas:m,monto:Math.round(m/60*c.tarifa),emision:oct?'2026-11-03':'2026-12-01',venc:oct?'2026-11-15':'2026-12-15',archivo:`Factura ${ym} - ${c.p.split(' ')[0]}.pdf`,estado:st,comp:st!=='pendiente'?{archivo:'comprobante-transferencia.pdf',fecha:oct?'2026-11-12':'2026-12-01',nota:'Transferencia BROU'}:null});
+ });
+});
+
+/* instancias grupales */
+const TEMAS=[['Covisión','Regulación emocional en el aula','Puesta en común de casos'],['Covisión','Puesta de límites','Role play por parejas'],['Covisión','Trabajo con la familia','Análisis de situaciones'],['Covisión','Autocuidado del acompañante','Mochila emocional'],['Capacitación','Comunicación aumentativa y alternativa','Taller práctico con tableros'],['Capacitación','Modificación de conducta','Exposición y casos'],['Taller','Juego como herramienta','Dinámicas grupales'],['Reunión','Cierre de semestre','Devolución grupal']];
+let nid=0;
+users.filter(u=>u.role==='coord').forEach((co,ci)=>{
+ const t=users.filter(x=>x.coord===co.id);
+ [0,1,2,3,4].forEach(k=>{
+  const f=addDays('2026-10-06',k*14+ci%5),tm=k===4?TEMAS[4+ci%4]:TEMAS[k%4];if(f>TODAY)return;
+  const asist=t.filter(()=>rnd()<.82).map(x=>x.id);
+  const com={};asist.forEach(id=>{if(rnd()<.35)com[id]=pick(['Participó mucho y compartió su caso.','Llegó con demora.','Muy buena disposición.','Propuso trabajar límites en la próxima.','Se conectó virtual.'])});
+  insts.push({id:'n'+(++nid),tipo:tm[0],tema:tm[1],act:tm[2],fecha:f,inn:'18:30',out:tm[0]==='Capacitación'?'20:30':'20:00',mod:rnd()<.7?'Presencial':'Virtual',coord:co.id,asist,com,general:pick(['Buena participación del grupo. Quedó pendiente profundizar en un caso.','Se trabajó con material de la biblioteca. Muy buena energía.','Espacio necesario; varios pidieron más instancias individuales.']),ok:age(f)>7});
+ });
+});
+insts.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+
+/* seguimiento privado de coordinación y evaluaciones */
+users.filter(u=>u.role==='acomp').forEach(u=>{
+ if(rnd()<.5)notas.push({u:u.id,by:u.coord,fecha:addDays(TODAY,-Math.floor(rnd()*80)-2),sit:pick(['Reunión 1 a 1','Falta','Informe','Consulta']),txt:pick(['Conversamos sobre límites con la familia; queda en mandar avances semanales.','Faltó lunes y martes con certificado. Se cubrió con suplente.','Entregó el informe; se le dieron sugerencias de redacción.','Consultó por estrategias para el recreo; le pasé material de la biblioteca.'])});
+ if(rnd()<.6)evals[u.id]={anio:2026,by:u.coord,fecha:addDays(TODAY,-Math.floor(rnd()*10)-1),fort:pick(['Compromiso y responsabilidad con el acompañamiento.','Escucha activa y buen trabajo en equipo con la institución.','Creatividad en las intervenciones.']),mej:pick(['Comunicación con el equipo.','Confianza al plantear sus intervenciones.','Avisar faltas con tiempo.','']),cont:pick(['Sigue con el mismo caso.','Sigue, pero quiere sumar horas.','Quiere cambiar de caso (prefiere adolescentes).','No sigue.']),evCoord:pick(['Se sintió acompañada por la coordinación.','Valora la disponibilidad de la coordinación.','']),evPacto:pick(['Pide más instancias presenciales.','Muy conforme con la red.','']),covis:pick(['Le resultaron muy útiles.','Prefiere espacios más centrados en casos.','No fue a muchas.']),capac:pick(['Le gustaron.','Algunas muy teóricas.','No fue a ninguna.']),coment:''};
+});
+
+/* biblioteca */
+const ALL=['acomp','coord','admin'],COAD=['coord','admin'];
+[['Atención','TDAH: guía para padres y educadores','PDF',ALL],['Atención','TDAH: protocolo de intervención educativa','PDF',ALL],['Atención','Ejercicios de atención para adolescentes','PDF',ALL],
+ ['Emociones','Guía: aprender a relajarse','PDF',ALL],['Emociones','Validación de emociones','PDF',ALL],['Emociones','Cuaderno de gestión de la ira y la frustración','PDF',ALL],['Emociones','Mood tracker (plantilla)','PDF',ALL],['Emociones','Botiquín de emergencia emocional','PDF',ALL],
+ ['Fonología y lenguaje','Conciencia silábica con pictogramas','PDF',ALL],['Fonología y lenguaje','Lectura global: conceptos básicos','PDF',ALL],['Fonología y lenguaje','Tarjetario de conciencia fonológica','PDF',ALL],
+ ['Apoyos visuales','Plantillas de rutinas con apoyos visuales','PDF',ALL],['Apoyos visuales','Menú con apoyos visuales','PDF',ALL],
+ ['Desarrollo cognitivo','Categorización visual de conceptos','PDF',ALL],['Conteo','Tarjetas de conteo con pictogramas','PDF',ALL],['Habilidades sociales','Entrenamiento en habilidades sociales','PDF',ALL],['Autoestima','Taller de autoestima','Documento',ALL],
+ ['Plantillas','Registro mensual de horas','Planilla',ALL],['Plantillas','Bitácora de acompañamiento','Documento',ALL],['Plantillas','Modelo de informe de evaluación y seguimiento','Documento',ALL],['Plantillas','Modelo de informe de reunión de equipo','Documento',COAD],['Plantillas','Guía de reunión de cierre con acompañantes','Documento',COAD],
+ ['Manuales','Manual de uso del portal','PDF',ALL],['Manuales','Manual del acompañante Pacto','PDF',ALL],['Manuales','Guía de coordinación de equipos','PDF',COAD],['Manuales','Protocolo ante situaciones de riesgo','PDF',ALL],
+ ['Libros','El alumno con TDAH','Libro',ALL]
+].forEach(([cat,t,tipo,niv],i)=>biblio.push({id:'b'+i,cat,t,tipo,niv,by:i%3?'a1':'a2',fecha:addDays('2026-03-01',i*9)}));
+
+/* ============ permisos y alcance ============ */
+const isAdmin=u=>u.role==='admin',isCoord=u=>u.role==='coord',isTeam=u=>u.role!=='familia';
+const team=u=>isAdmin(u)?users.filter(x=>x.role==='coord'||x.role==='acomp'):isCoord(u)?users.filter(x=>x.coord===u.id):[];
+const supervises=(u,uid)=>isAdmin(u)?uid!==u.id&&U[uid].role!=='familia':isCoord(u)&&U[uid].coord===u.id;
+const canSeeCase=(u,c)=>isAdmin(u)||c.owner===u.id||supervises(u,c.owner)||(u.role==='familia'&&u.caso===c.id);
+const ownCases=u=>cases.filter(c=>c.owner===u.id);
+const openRevs=u=>regs.filter(r=>r.rev&&!r.revOk&&supervises(u,r.u));
+const pendHours=u=>regs.filter(r=>!r.ok&&supervises(u,r.u));
+const pendInst=u=>isAdmin(u)?insts.filter(n=>!n.ok):[];
+const pendSols=()=>sols.filter(s=>s.estado==='pendiente');
+const inMonth=(r,ym)=>r.d.startsWith(ym);
+const instMin=(uid,ym,okOnly)=>insts.filter(n=>(n.asist.includes(uid)||n.coord===uid)&&(!ym||n.fecha.startsWith(ym))&&(!okOnly||n.ok)).reduce((a,n)=>a+dur(n),0);
+const myInsts=u=>insts.filter(n=>isAdmin(u)||n.coord===u.id||n.asist.includes(u.id));
+const canSeeDoc=(u,b)=>b.niv.includes(u.role);
+
+/* ============ estado ============ */
+const S={u:null,tab:'equipo',view:null,caseId:null,personId:null,f:{},ct:'bita',modal:null,hist:[]};
+const go=(view,extra={})=>{S.hist.push({view:S.view,caseId:S.caseId,personId:S.personId,ct:S.ct});Object.assign(S,{view,f:{},ct:'bita',fichaOpen:false,menu:false},extra);render();scrollTo(0,0)};
+let toastT;const toast=m=>{clearTimeout(toastT);let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;toastT=setTimeout(()=>t.remove(),2600)};
+
+/* ============ piezas ============ */
+const IC={casos:'<path d="M4 8h16v11H4z"/><path d="M9 8V5h6v3"/>',registros:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',instancias:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><path d="M16 15c2.5 0 5 1.4 5 4"/>',biblio:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',equipo:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>',revisiones:'<path d="M12 4l9 15H3z"/><path d="M12 10v4M12 17h.01"/>',aprob:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/>',panel:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',mas:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',facturas:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',solicitudes:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',reportes:'<path d="M5 20V11M12 20V4M19 20v-7"/>',perfil:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>',bitacora:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/>',informes:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',jornadas:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',pagos:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/>',pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',down:'<path d="M6 9l6 6 6-6"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',out:'<path d="M10 5H5v14h5"/><path d="M14 8l4 4-4 4M18 12H9"/>'};
+const ico=(k,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||''}</svg>`;
+const sel=(key,label,opts,val)=>`<label class="fsel">${label}<select data-f="${key}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${String(val??'')===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const chips=(key,label,opts,val)=>`<div class="fgroup">${label?`<span class="flabel">${label}</span>`:''}<div class="chips" role="group" aria-label="${esc(label||key)}">${opts.map(([v,t])=>`<button class="chipf" aria-pressed="${String(val??'')===String(v)}" data-a="setf" data-k="${key}" data-v="${esc(v)}">${esc(t)}</button>`).join('')}</div></div>`;
+const monthOpts=[['','Todos'],['2026-12','Diciembre 2026'],['2026-11','Noviembre 2026'],['2026-10','Octubre 2026']];
+const monthChips=[['','Todo'],['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']];
+const kv=rows=>`<dl class="kv">${rows.filter(Boolean).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const stBadge=r=>(r.ok?'<span class="st ok">Aprobada</span>':'<span class="st pe">Pendiente</span>')+(r.rev&&!r.revOk?'<span class="st rv">Revisión</span>':'');
+function regRow(r,o={}){const c=C[r.c],d=D(r.d);
+ return `<div class="rrow ${o.click?'click':''}" ${o.click?`data-a="openCase" data-id="${r.c}" role="button" tabindex="0"`:''}>${o.check?`<input type="checkbox" class="rk cb" value="${r.id}" aria-label="Seleccionar jornada">`:''}
+ <div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div>
+ <div class="rmain"><b>${o.who?esc(U[r.u].n):esc(c.p)}</b><span>${DOW[d.getDay()]} · ${r.inn}–${r.out}${o.approve?' · <b class="hh">'+hfmt(dur(r))+'</b>':''}${o.who?' · '+esc(c.p):''}${r.cambio?' · <span class="amb2">'+esc(r.cambio)+'</span>':''}</span></div>
+ ${o.approve?'':`<div class="rend"><b>${hfmt(dur(r))}</b>${stBadge(r)}</div>`}${o.approve?`<button class="btn sm" data-a="approve" data-id="${r.id}">Aprobar</button>`:''}</div>`}
+function instRow(n,o={}){const d=D(n.fecha);
+ return `<div class="rrow click" data-a="viewInst" data-id="${n.id}" role="button" tabindex="0"><div class="dbox inst"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div>
+ <div class="rmain"><b>${esc(n.tipo)} · ${esc(n.tema)}</b><span>${DOW[d.getDay()]} · ${n.inn}–${n.out}${o.approve?' · <b class="hh">'+hfmt(dur(n))+' c/u</b>':''} · ${o.coord?esc(U[n.coord].n)+' · '+n.asist.length+' asistentes':esc(n.mod)}</span></div>
+ ${o.approve?'':`<div class="rend"><b>${hfmt(dur(n))}</b>${n.ok?'<span class="st ok">Aprobada</span>':'<span class="st pe">Pendiente</span>'}</div>`}${o.approve?`<button class="btn sm" data-a="approveInst" data-id="${n.id}">Aprobar</button>`:''}</div>`}
+const av=(u,cls='')=>`<span class="av ${cls}" style="background:${avColor(u.id)}" aria-hidden="true">${esc(ini(u.n))}</span>`;
+const roleName={admin:'Administración',coord:'Coordinación',acomp:'Acompañante',familia:'Familia'};
+const lugarDe=r=>r.cambio?`${esc(r.cambio)} <span class="chip amb">Cambio de lugar</span>`:esc(C[r.c].lugar);
+const caseStats=c=>{const rs=regs.filter(r=>r.c===c.id);const mes=rs.filter(r=>inMonth(r,'2026-11'));return{last:rs[0],min:mes.reduce((a,r)=>a+dur(r),0),rev:rs.filter(r=>r.rev&&!r.revOk).length,n:rs.length}};
+const fileChip=n=>n?`<span class="chip gray" title="Archivo adjunto">📎 ${esc(n)}</span>`:'';
+
+function caseCard(c,showOwner){
+ const s=caseStats(c),o=U[c.owner],ps=sols.some(x=>x.c===c.id&&x.estado==='pendiente');
+ return `<article class="card case" data-a="openCase" data-id="${c.id}" tabindex="0" role="button" aria-label="Abrir caso de ${esc(c.p)}">
+  <div class="row" style="justify-content:space-between"><span class="chip">${c.tipo==='Escuela'?esc(c.inst):'Domicilio'}</span><span class="row">${ps?'<span class="chip amb">Cambio de ficha pendiente</span>':''}${s.rev?`<span class="chip warn">${s.rev} por revisar</span>`:''}</span></div>
+  <h3>${esc(c.p)}, ${c.edad} años</h3><div class="muted small">${esc(c.cond)}</div>
+  <div class="facts sm"><span>${ico('pin',16)}${esc(c.lugar)}</span><span>${ico('clock',16)}${diasTxt(c.dias)} · ${c.ini}–${c.fin}</span>${showOwner?`<span>${ico('user',16)}${esc(o.n)}</span>`:''}</div>
+  <div class="cfoot"><span><b>${hfmt(s.min)}</b> en noviembre</span><span class="muted">Última: ${s.last?fd(s.last.d):'—'}</span></div>
+ </article>`}
+function entry(r,{showCase=false,fam=false}={}){
+ const u=S.u,c=C[r.c],sup=!fam&&supervises(u,r.u),own=!fam&&r.u===u.id,m=dur(r);
+ const chips=[];
+ if(!fam){chips.push(r.ok?`<span class="chip ok">Horas aprobadas</span>`:`<span class="chip gray">Horas pendientes</span>`);
+  if(r.rev)chips.push(r.revOk?`<span class="chip">Revisión resuelta</span>`:`<span class="chip warn">Necesita revisión</span>`);
+  if(r.pub)chips.push(`<span class="chip amb">Visible para la familia</span>`);}
+ const acts=[];
+ if(sup&&!r.ok)acts.push(`<button class="btn sm" data-a="approve" data-id="${r.id}">Aprobar horas</button>`);
+ if(sup)acts.push(`<button class="btn sm ${r.rev&&!r.revOk?'warn':'ghost'}" data-a="supervise" data-id="${r.id}">${r.rev&&!r.revOk?'Supervisar y resolver':(r.sup?'Editar supervisión':'Agregar supervisión')}</button>`);
+ if(sup&&r.txt)acts.push(`<button class="btn sm ghost" data-a="pub" data-id="${r.id}" ${r.rev&&!r.revOk?'disabled title="Primero resolvé la revisión"':''}>${r.pub?'Ocultar a la familia':'Publicar a la familia'}</button>`);
+ if(own&&r.txt&&!r.revOk&&(r.rev||age(r.d)<=14))acts.push(`<button class="btn sm link" data-a="flag" data-id="${r.id}">${r.rev?'Quitar “Necesita revisión”':'Marcar “Necesita revisión”'}</button>`);
+ const det=[['Objetivo',r.obj],['Actividades',r.act],['Participación',r.part],['Situaciones significativas',r.sit]].filter(x=>x[1]);
+ return `<div class="entry ${r.rev&&!r.revOk&&!fam?'rev':''}">
+  <div class="row" style="justify-content:space-between"><span class="when">${fd(r.d)} · ${r.inn}–${r.out} <span class="muted">(${hfmt(m)})</span></span><span class="row">${chips.join('')}</span></div>
+  <div class="small muted" style="margin-top:4px">${showCase?`<b style="color:var(--ink)">${esc(c.p)}</b> · `:''}${lugarDe(r)}${fam||U[r.u].id!==u.id?` · ${esc(U[r.u].n)}`:''}</div>
+  ${det.length?`<dl class="kv det">${det.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
+  ${r.txt?`<p>${esc(r.txt)}</p>`:(det.length?'':`<p class="muted small"><i>Sin comentario de la jornada</i></p>`)}
+  ${r.sup&&!fam?`<p class="small supn"><b>Supervisión (${esc(U[r.supBy]?.n||'coordinación')}):</b> ${esc(r.sup)}</p>`:''}
+  ${acts.length?`<div class="acts">${acts.join('')}</div>`:''}
+ </div>`}
+
+/* ============ navegación ============ */
+function navItems(){
+ const u=S.u,it=[];
+ if(isAdmin(u))it.push(['panel','Panel general'],['casos','Casos'],['equipo','Equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones'],['solicitudes','Fichas'],['facturas','Facturación'],['instancias','Instancias'],['reportes','Reportes'],['biblio','Biblioteca']);
+ else{it.push(['casos','Mis casos'],['registros','Mis registros']);if(isCoord(u))it.push(['equipo','Mi equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones']);it.push(['instancias','Instancias'],['biblio','Biblioteca'])}
+ return it}
+const SHORT={panel:'Panel',casos:'Casos',registros:'Registros',equipo:'Equipo',revisiones:'Revisiones',aprob:'Aprobar',solicitudes:'Fichas',facturas:'Facturas',instancias:'Instancias',reportes:'Reportes',biblio:'Biblioteca'};
+const mobPrimary=u=>isAdmin(u)?['panel','casos','revisiones','aprob']:isCoord(u)?['casos','equipo','revisiones','aprob']:['casos','registros','instancias','biblio'];
+const badge=k=>{const u=S.u;const n=k==='solicitudes'?pendSols().length:k==='aprob'?pendHours(u).length+pendInst(u).length:0;return n?` <span class="nb">${n}</span>`:''};
+
+/* ============ vistas equipo ============ */
+function vCasos(){
+ const u=S.u;
+ if(isAdmin(u)){
+  const q=(S.f.q||'').toLowerCase(),co=S.f.coord||'',ti=S.f.tipo||'';
+  const list=cases.filter(c=>(!q||(c.p+' '+U[c.owner].n+' '+c.cond+' '+c.lugar).toLowerCase().includes(q))&&(!co||coordOf(c).id===co)&&(!ti||c.tipo===ti));
+  return `<div class="head"><div><div class="eyebrow">Todos los casos</div><h1>${list.length} casos activos</h1></div></div>
+  <div class="search">${ico('doc',18)}<input data-f="q" value="${esc(S.f.q||'')}" placeholder="Buscar por nombre, condición o barrio" aria-label="Buscar casos"></div>
+  ${chips('tipo','Modalidad',[['','Todas'],['Escuela','Institución educativa'],['Domicilio','Domicilio']],ti)}
+  ${chips('coord','Coordinación',[['','Todas'],...users.filter(isCoord).map(c=>[c.id,c.n.split(' ')[0]+' '+c.n.split(' ')[1][0]+'.'])],co)}
+  <div class="grid g3" style="margin-top:6px">${list.slice(0,30).map(c=>caseCard(c,true)).join('')||'<div class="card empty">Sin resultados.</div>'}</div>
+  ${list.length>30?`<p class="muted small">Mostrando 30 de ${list.length}. Usá la búsqueda o los filtros.</p>`:''}`}
+ const own=ownCases(u);
+ return `<div class="head"><div><span class="hand">¡Hola, ${esc(u.n.split(' ')[0])}!</span><h1>Tus casos</h1><p class="muted">${own.length} ${own.length===1?'caso activo':'casos activos'}. Entrá a un caso para ver su bitácora o registrar una jornada.</p></div></div>
+ <div class="grid g3">${own.map(c=>caseCard(c)).join('')||'<div class="card empty">Todavía no tenés casos asignados.</div>'}</div>
+ ${isCoord(u)?`<div class="card" style="margin-top:20px"><div class="row" style="justify-content:space-between"><div><h3>Tu equipo hoy</h3><p class="muted small" style="margin:4px 0 0">${team(u).length} acompañantes · ${openRevs(u).length} por revisar · ${pendHours(u).length} jornadas por aprobar</p></div><button class="btn ghost sm" data-a="nav" data-v="equipo">Ver mi equipo</button></div></div>`:''}`}
+function vCaso(){
+ const u=S.u,c=C[S.caseId];if(!c||!canSeeCase(u,c))return '<div class="card empty">No tenés acceso a este caso.</div>';
+ const o=U[c.owner],co=coordOf(c),ps=sols.filter(s=>s.c===c.id&&s.estado==='pendiente');
+ const fichaBtn=isAdmin(u)?`<button class="btn ghost sm" data-a="ficha" data-id="${c.id}">Editar ficha</button>`:supervises(u,c.owner)||(isCoord(u)&&c.owner===u.id)?`<button class="btn ghost sm" data-a="ficha" data-id="${c.id}">Solicitar cambio en la ficha</button>`:'';
+ const infs=informes.filter(i=>i.c===c.id),s=caseStats(c);
+ return `<button class="back" data-a="back">${ico('back',18)} Volver</button>
+ <section class="card hero">
+  <div class="hrow"><div><div class="eyebrow">${esc(c.cond)}</div><h1>${esc(c.p)}, ${c.edad} años</h1></div>
+  ${c.owner===u.id?`<button class="btn d-only" data-a="newReg" data-id="${c.id}">${ico('plus',18)} Registrar jornada</button>`:''}</div>
+  <div class="facts"><span>${ico('pin',16)}${esc(c.lugar)}</span><span>${ico('clock',16)}${diasTxt(c.dias)} · ${c.ini}–${c.fin}</span><span>${ico('user',16)}${esc(o.n)}${co.id!==o.id?' · coord. '+esc(co.n):''}</span></div>
+  <div class="mini"><div><b>${hfmt(s.min)}</b><span>en noviembre</span></div><div><b>${s.n}</b><span>jornadas</span></div><div><b class="${s.rev?'w':''}">${s.rev}</b><span>por revisar</span></div></div>
+  ${ps.length?`<p class="notice">Hay ${ps.length===1?'un cambio':'cambios'} de ficha esperando aprobación de administración.${isAdmin(u)?` <button class="linkb" data-a="nav" data-v="solicitudes">Revisar</button>`:''}</p>`:''}
+  <details class="ficha" ${S.fichaOpen?'open':''}><summary><span>${ico('doc',18)} Ficha completa</span><span class="muted small sumhint d-only">Info clave, objetivos, contacto de la familia</span><span class="chv">${ico('down',20)}</span></summary>
+   <div class="fgrid">
+    <div>${kv([['Modalidad',c.tipo==='Escuela'?esc(c.inst):'Domicilio'],['Lugar habitual',esc(c.lugar)],['Horario',`${diasTxt(c.dias)} · ${c.ini}–${c.fin}`],['Desde',fdl(c.inicio)]])}
+     <div class="sec"><h4>Contacto de la familia</h4><div>${esc(c.fam.n)} <span class="muted">(${esc(c.fam.rel)})</span></div><div class="small">${esc(c.fam.tel)} · ${esc(c.fam.mail)}</div></div></div>
+    <div><div class="sec first"><h4>Info clave</h4><ul class="clean">${c.clave.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+     <div class="sec"><h4>Objetivos</h4><ul class="clean">${c.obj.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+   </div>${fichaBtn?`<div style="margin-top:14px">${fichaBtn}</div>`:''}
+  </details>
+ </section>
+ <div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${S.ct==='bita'}" data-a="ct" data-v="bita">${ico('bitacora',18)} Bitácora</button><button role="tab" aria-selected="${S.ct==='inf'}" data-a="ct" data-v="inf">${ico('informes',18)} Informes <span class="cnt">${infs.length}</span></button></div>
+ ${S.ct==='inf'?informesTab(c,infs):bitacoraTab(c)}`}
+function bitacoraTab(c){
+ const f=S.f;let rs=regs.filter(r=>r.c===c.id);
+ if(f.mes)rs=rs.filter(r=>inMonth(r,f.mes));
+ const t=f.tipo;if(t==='txt')rs=rs.filter(r=>r.txt||r.obj);if(t==='rev')rs=rs.filter(r=>r.rev);if(t==='pub')rs=rs.filter(r=>r.pub);if(t==='pend')rs=rs.filter(r=>!r.ok);if(t==='sup')rs=rs.filter(r=>r.sup);if(t==='cam')rs=rs.filter(r=>r.cambio);
+ const tot=rs.reduce((a,r)=>a+dur(r),0);
+ return `<div class="fbar">${chips('mes','Mes',monthChips,f.mes||'')}${chips('tipo','Mostrar',[['','Todas'],['txt','Con registro'],['rev','Necesita revisión'],['sup','Con supervisión'],['pub','Visibles a la familia'],['pend','Horas pendientes'],['cam','Cambio de lugar']],f.tipo||'')}</div>
+ <p class="count">${rs.length} ${rs.length===1?'jornada':'jornadas'} · ${hfmt(tot)}</p>
+ ${rs.slice(0,40).map(r=>entry(r)).join('')||'<div class="card empty">No hay jornadas con estos filtros.</div>'}
+ ${rs.length>40?`<p class="muted small">Mostrando las 40 más recientes de ${rs.length}.</p>`:''}`}
+function informesTab(c,infs){
+ const f=S.f.orig||'';const list=infs.filter(i=>!f||i.origen===f);
+ return `<div class="hrow" style="margin-bottom:6px"><p class="muted small" style="margin:0;max-width:52ch">Todo el seguimiento desde el inicio: informes de Pacto, reuniones de equipo y devoluciones de la institución o del equipo tratante.</p><button class="btn sm" data-a="newInf" data-id="${c.id}">${ico('plus',16)} Cargar informe</button></div>
+ <div class="fbar">${chips('orig','Origen',[['','Todos'],['Pacto','Pacto'],['Institución','Institución'],['Equipo tratante','Equipo tratante'],['Familia','Familia']],f)}</div>
+ <ol class="tl">${list.map(i=>`<li><button class="tlc" data-a="viewInf" data-id="${i.id}">
+  <span class="hrow" style="gap:6px"><b>${esc(i.titulo)}</b><span class="muted small">${fdl(i.fecha)}</span></span>
+  <span class="row" style="margin-top:6px"><span class="chip ${i.origen==='Pacto'?'':'amb'}">${esc(i.tipo)}</span>${i.profesional?`<span class="chip gray">${esc(i.profesional)}</span>`:''}${i.fam?'<span class="chip ok">Compartido con la familia</span>':''}${fileChip(i.archivo)}</span>
+  <span class="small muted" style="display:block;margin-top:6px">Cargado por ${esc(U[i.autor].n)} · ${roleName[U[i.autor].role]}</span></button></li>`).join('')}
+ <li><div class="tlc" style="cursor:default"><b>Inicio del acompañamiento</b><span class="muted small" style="display:block">${fdl(c.inicio)}</span></div></li></ol>`}
+function vRegistros(){
+ const u=S.u,f=S.f,mes=f.mes??'2026-11';
+ const own=ownCases(u);
+ let rs=regs.filter(r=>r.u===u.id&&(!mes||inMonth(r,mes)));
+ const ins=insts.filter(n=>(n.asist.includes(u.id)||n.coord===u.id)&&(!mes||n.fecha.startsWith(mes)));
+ const S_=a=>a.reduce((x,r)=>x+dur(r),0);
+ const okJ=S_(rs.filter(r=>r.ok)),peJ=S_(rs.filter(r=>!r.ok)),okI=S_(ins.filter(n=>n.ok)),peI=S_(ins.filter(n=>!n.ok)),tot=okJ+peJ+okI+peI||1;
+ let list=rs;if(f.caso)list=list.filter(r=>r.c===f.caso);if(f.est==='ok')list=list.filter(r=>r.ok);if(f.est==='pend')list=list.filter(r=>!r.ok);if(f.est==='rev')list=list.filter(r=>r.rev);
+ let items=list.map(r=>({d:r.d,k:'r',x:r}));
+ if(!f.caso&&f.est!=='rev'&&f.est!=='inst')items=items.concat(ins.filter(n=>!f.est||(f.est==='ok'?n.ok:!n.ok)).map(n=>({d:n.fecha,k:'n',x:n})));
+ if(f.est==='inst')items=ins.map(n=>({d:n.fecha,k:'n',x:n}));
+ items.sort((a,b)=>b.d.localeCompare(a.d));
+ let html='',cur='';
+ items.slice(0,150).forEach(it=>{const ym=it.d.slice(0,7);if(ym!==cur){cur=ym;const m=items.filter(z=>z.d.startsWith(ym)).reduce((a,z)=>a+dur(z.x),0);html+=`<div class="mhead"><span>${ymTxt(ym)}</span><span>${hfmt(m)}</span></div>`}html+=it.k==='r'?regRow(it.x,{click:true}):instRow(it.x)});
+ return `<div class="head"><div><div class="eyebrow">Registro de horas</div><h1>Mis registros</h1></div></div>
+ ${chips('mes','',monthChips,mes)}
+ <section class="card sumc">
+  <span class="flabel">${mes?ymTxt(mes):'Todo el período'}</span>
+  <div class="big">${hdec(okJ+peJ+okI+peI)} <small>horas</small></div>
+  <div class="muted small">${rs.length} ${rs.length===1?'jornada':'jornadas'} · ${ins.length} ${ins.length===1?'instancia grupal':'instancias grupales'}</div>
+  <div class="sbar" role="img" aria-label="Distribución de horas"><i class="b1" style="width:${okJ/tot*100}%"></i><i class="b2" style="width:${okI/tot*100}%"></i><i class="b3" style="width:${(peJ+peI)/tot*100}%"></i></div>
+  <ul class="legend"><li><span class="sw b1"></span>Jornadas aprobadas<b>${hfmt(okJ)}</b></li><li><span class="sw b2"></span>Instancias aprobadas<b>${hfmt(okI)}</b></li><li><span class="sw b3"></span>Pendientes de aprobación<b>${hfmt(peJ+peI)}</b></li></ul>
+ </section>
+ <div class="fbar">${own.length>1?chips('caso','Caso',[['','Todos'],...own.map(c=>[c.id,c.p])],f.caso||''):''}${chips('est','Estado',[['','Todo'],['ok','Aprobadas'],['pend','Pendientes'],['rev','Con revisión'],['inst','Instancias']],f.est||'')}</div>
+ <div class="list">${html||'<div class="card empty">Sin registros con estos filtros.</div>'}</div>`}
+function personCard(p){
+ const cs=ownCases(p),mes=regs.filter(r=>r.u===p.id&&inMonth(r,'2026-11')).reduce((a,r)=>a+dur(r),0);
+ const rv=regs.filter(r=>r.u===p.id&&r.rev&&!r.revOk).length,pe=regs.filter(r=>r.u===p.id&&!r.ok).length;
+ return `<article class="card case" data-a="openPerson" data-id="${p.id}" tabindex="0" role="button">
+  <div class="row">${av(p)}<div><h3 style="margin:0">${esc(p.n)}</h3><div class="small muted">${roleName[p.role]} · ${cs.length} ${cs.length===1?'caso':'casos'}</div></div></div>
+  <div class="small" style="margin-top:12px">${cs.map(c=>esc(c.p)).join(' · ')||'<span class="muted">Sin casos</span>'}</div>
+  <div class="row" style="margin-top:12px"><span class="chip">${hfmt(mes)} en nov.</span>${pe?`<span class="chip gray">${pe} por aprobar</span>`:''}${rv?`<span class="chip warn">${rv} por revisar</span>`:''}</div>
+ </article>`}
+
+function vEquipo(){
+ const u=S.u;
+ if(isAdmin(u)){
+  const co=S.f.coord||'';const coords=users.filter(isCoord).filter(c=>!co||c.id===co);
+  return `<div class="head"><div><div class="eyebrow">Equipo completo</div><h1>${users.filter(isCoord).length} coordinadores · ${users.filter(x=>x.role==='acomp').length} acompañantes</h1></div></div>
+  ${chips('coord','Coordinación',[['','Todas'],...users.filter(isCoord).map(c=>[c.id,c.n.split(' ')[0]+' '+c.n.split(' ')[1][0]+'.'])],co)}
+  ${coords.map(c=>`<section style="margin:18px 0 26px"><div class="row" style="margin-bottom:12px">${av(c)}<h2 style="font-size:24px">${esc(c.n)}</h2><button class="btn ghost sm" data-a="openPerson" data-id="${c.id}">Ver perfil</button></div><div class="grid g3">${team({role:'coord',id:c.id}).map(personCard).join('')}</div></section>`).join('')}`}
+ return `<div class="head"><div><div class="eyebrow">Coordinación</div><h1>Mi equipo</h1><p class="muted">${team(u).length} acompañantes a tu cargo.</p></div></div><div class="grid g3">${team(u).map(personCard).join('')}</div>`}
+function vPersona(){
+ const u=S.u,p=U[S.personId];if(!p||!supervises(u,p.id))return '<div class="card empty">Sin acceso.</div>';
+ const rs=regs.filter(r=>r.u===p.id),ns=notas.filter(n=>n.u===p.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),ev=evals[p.id];
+ const evRows=ev?[['Fortalezas',ev.fort],['A mejorar',ev.mej],['Continuidad',ev.cont],['Evaluación de la coordinación',ev.evCoord],['Evaluación de Pacto',ev.evPacto],['Covisiones',ev.covis],['Capacitaciones',ev.capac],['Comentarios',ev.coment]].filter(x=>x[1]):[];
+ return `<button class="btn ghost sm" data-a="back">← Volver</button>
+ <div class="head" style="margin-top:14px"><div class="row">${av(p,'lg')}<div><div class="eyebrow">${roleName[p.role]}${p.coord?' · coord. '+esc(U[p.coord].n):''}</div><h1>${esc(p.n)}</h1><p class="muted small">${esc(p.mail)} · ${hdec(instMin(p.id,'2026-11'))} h en instancias en noviembre</p></div></div></div>
+ <div class="grid g3">${ownCases(p).map(c=>caseCard(c)).join('')}</div>
+ ${p.role==='acomp'?`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:24px">
+  <div class="card"><div class="row" style="justify-content:space-between"><h3>Seguimiento de coordinación</h3><button class="btn ghost sm" data-a="newNota" data-id="${p.id}">+ Nota</button></div><p class="small muted" style="margin:4px 0 10px">Privado: solo coordinación y administración. Faltas, reuniones 1 a 1, informes, consultas.</p>
+   ${ns.map(n=>`<div class="note"><div class="row" style="justify-content:space-between"><span class="chip gray">${esc(n.sit)}</span><span class="small muted">${fdl(n.fecha)} · ${esc(U[n.by].n)}</span></div><p style="margin:6px 0 0">${esc(n.txt)}</p></div>`).join('')||'<p class="muted small">Sin notas todavía.</p>'}</div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3>Evaluación de cierre 2026</h3><button class="btn ghost sm" data-a="evalEdit" data-id="${p.id}">${ev?'Editar':'Completar'}</button></div><p class="small muted" style="margin:4px 0 0">Privado: la ve administración y la coordinación del acompañante.</p>
+   ${ev?`<dl class="kv ev">${evRows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small muted">${esc(U[ev.by].n)} · ${fdl(ev.fecha)}</p>`:'<p class="muted small">Todavía no se hizo la reunión de cierre.</p>'}</div>
+ </div>`:''}
+ <h2 style="margin:28px 0 12px">Últimas jornadas</h2>${rs.slice(0,10).map(r=>entry(r,{showCase:true})).join('')}`}
+
+function vRevisiones(){
+ const u=S.u,tab=S.f.tab||'pend';
+ const all=regs.filter(r=>r.rev&&supervises(u,r.u));const rs=all.filter(r=>tab==='pend'?!r.revOk:r.revOk);
+ return `<div class="head"><div><div class="eyebrow">Alertas</div><h1>Comentarios que necesitan revisión</h1><p class="muted">Lo que tu equipo marcó como importante. Dejá tu supervisión y resolvelo para poder publicarlo a la familia.</p></div></div>
+ <div class="tabs" style="max-width:420px" role="tablist"><button role="tab" aria-selected="${tab==='pend'}" data-a="setf" data-k="tab" data-v="pend">Pendientes (${all.filter(r=>!r.revOk).length})</button><button role="tab" aria-selected="${tab==='ok'}" data-a="setf" data-k="tab" data-v="ok">Resueltas (${all.filter(r=>r.revOk).length})</button></div>
+ ${rs.map(r=>entry(r,{showCase:true})+`<div style="margin:-6px 0 16px 6px"><button class="btn ghost sm" data-a="openCase" data-id="${r.c}">Ver caso de ${esc(C[r.c].p)}</button></div>`).join('')||'<div class="card empty">Nada pendiente. <span class="hand" style="font-size:22px">¡Buen trabajo!</span></div>'}`}
+
+function vAprob(){
+ const u=S.u,f=S.f;let rs=pendHours(u);const ins=pendInst(u);
+ const people=[...new Set(rs.map(r=>r.u))].map(id=>U[id]).sort((a,b)=>a.n.localeCompare(b.n));
+ if(f.p)rs=rs.filter(r=>r.u===f.p);
+ const tot=rs.reduce((a,r)=>a+dur(r),0);
+ return `<div class="head"><div><div class="eyebrow">Horas</div><h1>Por aprobar</h1><p class="muted">${rs.length} jornadas · ${hfmt(tot)}${isAdmin(u)?` · ${ins.length} instancias grupales`:''}</p></div></div>
+ ${isAdmin(u)&&ins.length?`<h2 class="h2s">Instancias grupales</h2><p class="muted small" style="margin:-4px 0 10px">Al aprobar, las horas se suman a cada asistente.</p><div class="list" style="margin-bottom:22px">${ins.map(n=>instRow(n,{approve:true,coord:true})).join('')}</div><h2 class="h2s">Jornadas</h2>`:''}
+ <div class="filters">${sel('p','Colaborador',[['','Todos'],...people.map(p=>[p.id,p.n])],f.p)}</div>
+ <div class="selbar"><label class="check"><input type="checkbox" id="allchk" class="cb" data-a="checkAll"> Seleccionar todas</label><button class="btn sm" data-a="approveSel">Aprobar seleccionadas</button></div>
+ <div class="list">${rs.slice(0,150).map(r=>regRow(r,{check:true,who:true,approve:true})).join('')||'<div class="card empty">No hay horas pendientes.</div>'}</div>`}
+const FICHA=[['cond','Condición / motivo de consulta'],['tipo','Modalidad'],['lugar','Lugar habitual'],['dias','Días'],['ini','Hora de inicio'],['fin','Hora de fin'],['clave','Info clave'],['obj','Objetivos'],['famN','Contacto de la familia'],['famTel','Teléfono de la familia'],['famMail','Email de la familia']];
+const FL=Object.fromEntries(FICHA);
+const getF=(c,k)=>k==='famN'?c.fam.n:k==='famTel'?c.fam.tel:k==='famMail'?c.fam.mail:k==='dias'?diasTxt(c.dias):Array.isArray(c[k])?c[k].join(' · '):c[k];
+const setF=(c,k,v)=>{if(k==='famN')c.fam.n=v;else if(k==='famTel')c.fam.tel=v;else if(k==='famMail')c.fam.mail=v;else if(k==='dias')c.dias=v;else if(k==='clave'||k==='obj')c[k]=v;else c[k]=v};
+const showV=(k,v)=>Array.isArray(v)?(k==='dias'?diasTxt(v):v.join(' · ')):v;
+
+function vSolicitudes(){
+ const tab=S.f.tab||'pendiente';const list=sols.filter(s=>tab==='pendiente'?s.estado==='pendiente':s.estado!=='pendiente').sort((a,b)=>b.fecha.localeCompare(a.fecha));
+ return `<div class="head"><div><div class="eyebrow">Fichas de los acompañados</div><h1>Cambios de ficha</h1><p class="muted">Coordinación propone cambios; administración los aprueba o rechaza. Desde cada caso, administración también puede editar la ficha directo.</p></div></div>
+ <div class="tabs" style="max-width:420px" role="tablist"><button role="tab" aria-selected="${tab==='pendiente'}" data-a="setf" data-k="tab" data-v="pendiente">Pendientes (${pendSols().length})</button><button role="tab" aria-selected="${tab!=='pendiente'}" data-a="setf" data-k="tab" data-v="hist">Historial</button></div>
+ ${list.map(s=>{const c=C[s.c];return `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${esc(c.p)}</h3><div class="small muted">Pedido por ${esc(U[s.by].n)} · ${fdl(s.fecha)}</div></div>${s.estado==='pendiente'?`<div class="row"><button class="btn sm ghost" data-a="solRes" data-id="${s.id}" data-v="rechazada">Rechazar</button><button class="btn sm" data-a="solRes" data-id="${s.id}" data-v="aprobada">Aprobar y aplicar</button></div>`:`<span class="chip ${s.estado==='aprobada'?'ok':'warn'}">${s.estado==='aprobada'?'Aprobada':'Rechazada'} · ${esc(U[s.resBy]?.n||'')}</span>`}</div>
+  <table class="tbl" style="margin-top:12px"><thead><tr><th>Campo</th><th>Antes</th><th>Después</th></tr></thead><tbody>${s.cambios.map(x=>`<tr><td>${esc(FL[x.campo])}</td><td class="muted"><s>${esc(showV(x.campo,x.de))}</s></td><td><b>${esc(showV(x.campo,x.a))}</b></td></tr>`).join('')}</tbody></table>
+  ${s.motivo?`<p class="small" style="margin:10px 0 0"><b>Motivo:</b> ${esc(s.motivo)}</p>`:''}<button class="linkb small" data-a="openCase" data-id="${c.id}" style="margin-top:8px">Ver caso</button></div>`}).join('')||'<div class="card empty">No hay solicitudes acá.</div>'}`}
+
+const estF={pendiente:['Pendiente de pago','gray'],enviado:['Comprobante recibido','amb'],pagada:['Pagada','ok']};
+function vFacturas(){
+ const f=S.f,mes=f.mes||'2026-11',est=f.est||'';
+ const list=facturas.filter(x=>x.mes===mes&&(!est||x.estado===est));
+ const all=facturas.filter(x=>x.mes===mes);const sum=k=>all.filter(x=>!k||x.estado===k).reduce((a,x)=>a+x.monto,0);
+ return `<div class="head"><div><div class="eyebrow">Facturación a familias</div><h1>Facturas de ${ymTxt(mes)}</h1><p class="muted">Montos de ejemplo: horas aprobadas × tarifa del caso.</p></div><button class="btn" data-a="newFact">${ico('plus',18)} Cargar factura</button></div>
+ <div class="fbar">${chips('mes','Mes',[['2026-11','Noviembre'],['2026-10','Octubre']],mes)}${chips('est','Estado',[['','Todas'],['pendiente','Pendientes'],['enviado','Comprobante recibido'],['pagada','Pagadas']],est)}</div>
+ <div class="grid g4" style="margin-bottom:18px"><div class="card stat"><div class="n">${money(sum())}</div><div class="l">facturado · ${all.length} facturas</div></div><div class="card stat"><div class="n">${money(sum('pagada'))}</div><div class="l">cobrado</div></div><div class="card stat"><div class="n" style="color:#7a5310">${all.filter(x=>x.estado==='enviado').length}</div><div class="l">comprobantes por confirmar</div></div><div class="card stat"><div class="n">${money(sum('pendiente'))}</div><div class="l">pendiente de pago</div></div></div>
+ <div class="list">${list.slice(0,120).map(x=>{const c=C[x.c];return `<div class="rrow"><div class="rmain"><b>${esc(c.fam.n)}</b><span>${x.id} · ${esc(c.p)} · ${hdec(x.horas)} h · vence ${fd(x.venc)}</span>${x.comp?`<span>📎 ${esc(x.comp.archivo)}</span>`:''}</div><div class="rend"><b>${money(x.monto)}</b><span class="chip ${estF[x.estado][1]}">${estF[x.estado][0]}</span></div>${x.estado==='enviado'?`<button class="btn sm" data-a="factPaid" data-id="${x.id}">Confirmar</button>`:''}</div>`}).join('')||'<div class="card empty">Sin facturas con estos filtros.</div>'}</div>`}
+function vInstancias(){
+ const u=S.u,f=S.f;let list=myInsts(u);if(f.tipo)list=list.filter(n=>n.tipo===f.tipo);
+ const canCreate=isCoord(u)||isAdmin(u);
+ return `<div class="head"><div><div class="eyebrow">Covisiones, capacitaciones, talleres y reuniones</div><h1>Instancias grupales</h1><p class="muted">Son horas pagas: se suman a cada persona que asistió${isAdmin(u)?'':', una vez que administración las aprueba'}.${!canCreate?` En noviembre sumaste <b>${hfmt(instMin(u.id,'2026-11'))}</b>.`:''}</p></div>${canCreate?`<button class="btn" data-a="newInst">${ico('plus',18)} Registrar instancia</button>`:''}</div>
+ ${chips('tipo','',[['','Todas'],['Covisión','Covisiones'],['Capacitación','Capacitaciones'],['Taller','Talleres'],['Reunión','Reuniones']],f.tipo||'')}
+ <div class="grid g3" style="margin-top:8px">${list.slice(0,60).map(n=>{const me=n.asist.includes(u.id);return `<article class="card case" data-a="viewInst" data-id="${n.id}" tabindex="0" role="button">
+  <div class="row" style="justify-content:space-between"><span class="chip">${esc(n.tipo)}</span>${n.ok?'<span class="chip ok">Horas aprobadas</span>':'<span class="chip gray">Por aprobar</span>'}</div>
+  <h3>${esc(n.tema)}</h3>
+  <div class="facts sm"><span>${ico('jornadas',16)}${fd(n.fecha)} · ${n.inn}–${n.out}</span><span>${ico('user',16)}${esc(U[n.coord].n)} · ${esc(n.mod)}</span></div>
+  <div class="cfoot"><span><b>${hfmt(dur(n))}</b> c/u · ${n.asist.length} asistentes</span>${!canCreate?(me?'<span class="st ok">Asististe</span>':'<span class="st pe">No asististe</span>'):''}</div>
+ </article>`}).join('')||'<div class="card empty">No hay instancias.</div>'}</div>`}
+function vBiblio(){
+ const u=S.u,q=(S.f.q||'').toLowerCase(),cat=S.f.cat||'';
+ const vis=biblio.filter(b=>canSeeDoc(u,b));const cats=[...new Set(vis.map(b=>b.cat))];
+ const list=vis.filter(b=>(!cat||b.cat===cat)&&(!q||(b.t+' '+b.cat).toLowerCase().includes(q)));
+ return `<div class="head"><div><div class="eyebrow">Documentación</div><h1>Biblioteca</h1><p class="muted">Materiales, plantillas, manuales y libros.</p></div>${isAdmin(u)||isCoord(u)?`<button class="btn" data-a="newDoc">${ico('plus',18)} Subir documento</button>`:''}</div>
+ <div class="search">${ico('biblio',18)}<input data-f="q" value="${esc(S.f.q||'')}" placeholder="Buscar un material" aria-label="Buscar en la biblioteca"></div>
+ ${chips('cat','',[['','Todo ('+vis.length+')'],...cats.map(c=>[c,c])],cat)}
+ <div class="list" style="margin-top:8px">${list.map(b=>`<div class="rrow click" data-a="dl" data-id="${b.id}" role="button" tabindex="0"><div class="dbox doc">${ico('doc',20)}</div><div class="rmain"><b>${esc(b.t)}</b><span>${esc(b.cat)} · ${esc(b.tipo)}${b.niv.length<3?' · solo '+b.niv.map(n=>roleName[n].toLowerCase()).join(' y '):''}</span></div><div class="rend"><span class="st">Abrir</span></div></div>`).join('')||'<div class="card empty">No hay documentos con esa búsqueda.</div>'}</div>`}
+function vPanel(){
+ const u=S.u,mes=regs.filter(r=>inMonth(r,'2026-11'));const mm=mes.reduce((a,r)=>a+dur(r),0);
+ const esc_=cases.filter(c=>c.tipo==='Escuela').length;
+ const coords=users.filter(isCoord).map(c=>{const t=team(c),ids=new Set([c.id,...t.map(x=>x.id)]);const rs=mes.filter(r=>ids.has(r.u));return{c,t,cases:cases.filter(k=>ids.has(k.owner)).length,min:rs.reduce((a,r)=>a+dur(r),0),pend:regs.filter(r=>!r.ok&&ids.has(r.u)).length,rev:regs.filter(r=>r.rev&&!r.revOk&&ids.has(r.u)).length}}).sort((a,b)=>b.rev-a.rev||b.pend-a.pend);
+ const maxM=Math.max(...coords.map(x=>x.min));const fN=facturas.filter(x=>x.mes==='2026-11');
+ return `<div class="head"><div><span class="hand">Buen día, ${esc(u.n.split(' ')[0])}</span><h1>La red, <span class="hl">de un vistazo</span></h1><p class="muted">Noviembre 2026 · datos de ejemplo</p></div></div>
+ <div class="grid g4"><div class="card stat"><div class="n">${cases.length}</div><div class="l">casos activos · ${esc_} en instituciones, ${cases.length-esc_} en domicilio</div></div>
+ <div class="card stat"><div class="n">${Math.round(mm/60).toLocaleString('es-UY')}</div><div class="l">horas de acompañamiento en noviembre (${mes.length} jornadas)</div></div>
+ <div class="card stat" data-a="nav" data-v="revisiones" style="cursor:pointer"><div class="n" style="color:var(--warn)">${openRevs(u).length}</div><div class="l">comentarios por revisar · ${pendHours(u).length} jornadas y ${pendInst(u).length} instancias por aprobar</div></div>
+ <div class="card stat" data-a="nav" data-v="facturas" style="cursor:pointer"><div class="n">${facturas.filter(x=>x.estado==='enviado').length}</div><div class="l">comprobantes de pago por confirmar · ${fN.filter(x=>x.estado==='pendiente').length} facturas de noviembre sin pagar · ${pendSols().length} cambios de ficha</div></div></div>
+ <h2 style="margin:30px 0 12px">Por coordinación</h2>
+ <div class="card scroll tw"><table class="tbl stack"><thead><tr><th>Coordinación</th><th class="num">Acomp.</th><th class="num">Casos</th><th style="width:28%">Horas nov.</th><th class="num">Por aprobar</th><th class="num">Por revisar</th></tr></thead><tbody>
+ ${coords.map(x=>`<tr class="click" data-a="openPerson" data-id="${x.c.id}"><td><b>${esc(x.c.n)}</b></td><td class="num">${x.t.length}</td><td class="num">${x.cases}</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${(x.min/maxM*100).toFixed(0)}%"></i></div><span style="white-space:nowrap">${hdec(x.min)} h</span></div></td><td class="num">${x.pend}</td><td class="num">${x.rev?`<span class="chip warn">${x.rev}</span>`:'0'}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h2 style="margin:30px 0 12px">Últimas alertas</h2>${openRevs(u).slice(0,4).map(r=>entry(r,{showCase:true})).join('')||'<div class="card empty">Sin alertas abiertas.</div>'}`}
+
+function vReportes(){
+ const ym=S.f.mes||'2026-11';const rs=regs.filter(r=>inMonth(r,ym));
+ const rows=users.filter(x=>x.role==='acomp'||x.role==='coord').map(p=>{const m=rs.filter(r=>r.u===p.id);return{p,j:m.length,ok:m.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),pe:m.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),ins:instMin(p.id,ym,true),cs:ownCases(p).length}}).filter(x=>x.j||x.ins).sort((a,b)=>(b.ok+b.ins)-(a.ok+a.ins));
+ const T=rows.reduce((a,x)=>({j:a.j+x.j,ok:a.ok+x.ok,pe:a.pe+x.pe,ins:a.ins+x.ins}),{j:0,ok:0,pe:0,ins:0});
+ S._csv=['Colaborador;Rol;Coordinación;Casos;Jornadas;Horas jornada aprobadas;Horas instancias aprobadas;Total a liquidar;Horas pendientes',...rows.map(x=>[x.p.n,roleName[x.p.role],x.p.coord?U[x.p.coord].n:'',x.cs,x.j,hdec(x.ok),hdec(x.ins),hdec(x.ok+x.ins),hdec(x.pe)].join(';'))].join('\n');
+ return `<div class="head"><div><div class="eyebrow">Gestión de pagos</div><h1>Horas por colaborador · ${ymTxt(ym)}</h1><p class="muted">${T.j} jornadas · ${hdec(T.ok)} h de jornada y ${hdec(T.ins)} h de instancias aprobadas · ${hdec(T.pe)} h pendientes</p></div><button class="btn" data-a="copyCsv">Copiar como CSV</button></div>
+ <div class="filters">${sel('mes','Mes',monthOpts.slice(1),ym)}</div>
+ <div class="card scroll tw"><table class="tbl stack"><thead><tr><th>Colaborador</th><th>Coordinación</th><th class="num">Casos</th><th class="num">Jornadas</th><th class="num">Jornada (h)</th><th class="num">Instancias (h)</th><th class="num">Total a liquidar</th><th class="num">Pendientes</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr class="click" data-a="openPerson" data-id="${x.p.id}"><td><b>${esc(x.p.n)}</b>${x.p.role==='coord'?' <span class="chip">Coord.</span>':''}</td><td>${x.p.coord?esc(U[x.p.coord].n):'—'}</td><td class="num">${x.cs}</td><td class="num">${x.j}</td><td class="num">${hdec(x.ok)}</td><td class="num">${x.ins?hdec(x.ins):'—'}</td><td class="num"><b>${hdec(x.ok+x.ins)}</b></td><td class="num">${x.pe?hdec(x.pe):'—'}</td></tr>`).join('')}
+ </tbody></table></div>`}
+
+function vDocs(){
+ return `<button class="btn ghost sm" data-a="back">← Volver</button><div class="doc" style="margin-top:14px">
+ <div class="eyebrow">Versión ${DOCS.version}</div><h1>Documentación del prototipo</h1>
+ <p>Maqueta navegable del portal de gestión de Pacto. Corre entera en el navegador con datos ficticios generados al cargar (2 admins, 10 coordinadores, 57 acompañantes, ${cases.length} casos, ${regs.length} jornadas desde octubre, ${informes.length} informes, ${insts.length} instancias grupales, ${facturas.length} facturas). Los cambios que hagas se pierden al recargar. Sirve para validar pantallas, flujos y reglas antes de construir el producto real. Las estructuras de bitácora, informes, instancias y evaluación de cierre siguen los modelos que Pacto usa hoy, sin ningún dato real.</p>
+ <h3>Portales y roles</h3>
+ <div class="card scroll tw"><table class="tbl stack"><thead><tr><th>Rol</th><th>Portal</th><th>Ve</th><th>Puede</th></tr></thead><tbody>
+ <tr><td>Acompañante</td><td>Equipo</td><td>Sus casos, su bitácora, informes de sus casos, sus registros e instancias, biblioteca</td><td>Registrar jornadas (con campos de bitácora), cambiar el lugar del día, marcar “Necesita revisión”, cargar informes de sus casos</td></tr>
+ <tr><td>Coordinación</td><td>Equipo</td><td>Lo mismo que un acompañante + casos, registros, seguimiento y evaluación de su equipo</td><td>Aprobar horas, supervisar jornadas, resolver revisiones, publicar a la familia, cargar informes y devoluciones externas, solicitar cambios de ficha, registrar instancias grupales con asistentes, subir documentos a la biblioteca</td></tr>
+ <tr><td>Administración</td><td>Equipo</td><td>Todo</td><td>Todo lo anterior + editar fichas, aprobar cambios de ficha, aprobar horas de instancias, facturación, panel general, reporte de horas para pagos</td></tr>
+ <tr><td>Familia</td><td>Familias</td><td>Ficha del acompañado, contactos, jornadas, comentarios e informes que coordinación comparte, facturas</td><td>Consultar y enviar el comprobante de pago</td></tr></tbody></table></div>
+ <h3>Reglas de negocio implementadas</h3><ul>
+ <li>Un caso tiene un solo responsable (acompañante o coordinador). Un acompañante puede tener N casos.</li>
+ <li>Cada jornada guarda fecha, entrada, salida, lugar, y opcionalmente objetivo, actividades, nivel de participación, situaciones significativas y comentario (modelo de bitácora de Pacto). El lugar viene de la ficha; si cambia ese día, se marca y se describe en texto libre.</li>
+ <li>El acompañante marca “Necesita revisión”: llega como alerta a su coordinación y a administración. Coordinación deja su supervisión en la jornada (equivale al “espacio para supervisión” de la bitácora actual).</li>
+ <li>Las horas de jornada quedan pendientes hasta que las aprueba coordinación o administración. Las horas de los coordinadores sobre sus casos las aprueba administración.</li>
+ <li>Instancias grupales: coordinación registra tipo, fecha, horario, modalidad, tema, actividad, asistentes y comentarios. Las horas se suman a cada asistente y a quien coordina, cuando administración las aprueba. Aparecen en “Mis registros” y en el reporte de pagos.</li>
+ <li>Ningún comentario ni informe llega a la familia salvo que coordinación o administración lo comparta. Un comentario con revisión pendiente no se puede publicar.</li>
+ <li>Fichas: coordinación solicita cambios (se guarda antes y después + motivo); administración aprueba, rechaza o edita directo.</li>
+ <li>Facturas: administración las carga por caso y mes; la familia envía el comprobante; administración confirma el pago.</li>
+ <li>Biblioteca: cada documento tiene niveles de acceso (acompañante, coordinación, administración).</li>
+ <li>Seguimiento de coordinación y evaluación de cierre: privados, solo coordinación del acompañante y administración.</li></ul>
+ <h3>Modelo de datos (propuesto para el producto real)</h3><ul>
+ <li><b>usuarios</b>: id, nombre, email, rol, coordinador_id</li>
+ <li><b>casos</b>: id, acompañado, edad, condición, modalidad, lugar_habitual, días, hora_inicio, hora_fin, responsable_id, contacto_familia, info_clave[], objetivos[], fecha_inicio, tarifa_hora</li>
+ <li><b>jornadas</b>: id, caso_id, usuario_id, fecha, entrada, salida, cambio_lugar, objetivo, actividades, participación, situaciones, comentario, necesita_revision, revision_resuelta, supervisión, supervisado_por, horas_aprobadas, aprobado_por, visible_familia</li>
+ <li><b>informes</b>: id, caso_id, tipo, fecha, origen (Pacto · Institución · Equipo tratante · Familia), profesional, título, secciones / notas, participantes[], archivo, cargado_por, compartido_familia</li>
+ <li><b>solicitudes_ficha</b>: id, caso_id, pedido_por, fecha, cambios[{campo, antes, después}], motivo, estado, resuelto_por</li>
+ <li><b>facturas</b>: id, caso_id, mes, horas, monto, emisión, vencimiento, archivo, estado, comprobante{archivo, fecha, nota}</li>
+ <li><b>instancias</b>: id, tipo, fecha, inicio, fin, modalidad, tema, actividad, coordinador_id, asistentes[], comentario_por_asistente{}, comentario_general, aprobada</li>
+ <li><b>documentos</b>: id, categoría, título, tipo, niveles[], archivo, subido_por, fecha</li>
+ <li><b>notas_coordinación</b> y <b>evaluaciones_cierre</b>: por acompañante, privadas</li></ul>
+ <h3>Para pasar a producción</h3><ul>
+ <li>Stack sugerido: Next.js + Supabase (Postgres, auth, Row Level Security, Storage para archivos) en Vercel.</li>
+ <li>Datos de salud = datos sensibles (Ley 18.331): registro ante URCDP, consentimiento informado, doble factor para coordinación y administración, registro de accesos, respaldos y archivos con acceso firmado. Validar con asesoría legal.</li>
+ <li>Pendiente de definir: tarifas por colaborador para liquidación, numeración fiscal de facturas (o integración con el sistema de facturación electrónica que usen), notificaciones por email o WhatsApp, migración de las planillas y carpetas actuales.</li></ul>
+ <h3>Historial de cambios</h3>
+ <div class="card scroll tw"><table class="tbl stack"><thead><tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr></thead><tbody>${DOCS.changelog.map(([v,d,t])=>`<tr><td>${v}</td><td style="white-space:nowrap">${d}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></div></div>`}
+
+/* ============ portal familias ============ */
+function vFamilia(){
+ const u=S.u,c=C[u.caso],o=U[c.owner],co=coordOf(c),tab=S.f.tab||'perfil';
+ const rs=regs.filter(r=>r.c===c.id),pub=rs.filter(r=>r.pub),mesR=rs.filter(r=>inMonth(r,'2026-11'));
+ const infs=informes.filter(i=>i.c===c.id&&i.fam),fs=facturas.filter(x=>x.c===c.id).sort((a,b)=>b.mes.localeCompare(a.mes));
+ let body='';
+ if(tab==='perfil')body=`<section class="card hero"><div class="eyebrow">${esc(c.cond)}</div><h2>${esc(c.p)}, ${c.edad} años</h2>
+  <div class="facts"><span>${ico('pin',16)}${esc(c.lugar)}</span><span>${ico('clock',16)}${diasTxt(c.dias)} · ${c.ini}–${c.fin}</span><span>${ico('jornadas',16)}Desde ${fdl(c.inicio)}</span></div>
+  <div class="mini"><div><b>${mesR.length}</b><span>jornadas en nov.</span></div><div><b>${hdec(mesR.reduce((a,r)=>a+dur(r),0))} h</b><span>en noviembre</span></div><div><b>${infs.length}</b><span>informes</span></div></div></section>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px">
+  <div class="card"><h3>Objetivos del acompañamiento</h3><ul class="clean" style="margin-top:10px">${c.obj.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="sec"><h4>Info clave</h4><ul class="clean">${c.clave.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <div class="card"><h3>Quiénes acompañan</h3><div class="row" style="margin-top:12px">${av(o)}<div><b>${esc(o.n)}</b><div class="small muted">${roleName[o.role]} · ${esc(o.mail)}</div></div></div>${co.id!==o.id?`<div class="row" style="margin-top:10px">${av(co)}<div><b>${esc(co.n)}</b><div class="small muted">Coordinación · ${esc(co.mail)}</div></div></div>`:''}<p class="small muted" style="margin-bottom:0">WhatsApp de Pacto: +598 99 152 614</p></div></div>`;
+ if(tab==='bitacora')body=`<p class="muted">Comentarios que el equipo de coordinación compartió con ustedes.</p>${pub.slice(0,30).map(r=>entry(r,{fam:true})).join('')||'<div class="card empty">Todavía no hay comentarios compartidos.</div>'}`;
+ if(tab==='informes')body=`<p class="muted">Informes de seguimiento que Pacto compartió con ustedes.</p><ol class="tl">${infs.map(i=>`<li><button class="tlc" data-a="viewInf" data-id="${i.id}"><span class="hrow" style="gap:6px"><b>${esc(i.titulo)}</b><span class="muted small">${fdl(i.fecha)}</span></span><span class="row" style="margin-top:6px"><span class="chip">${esc(i.tipo)}</span>${fileChip(i.archivo)}</span></button></li>`).join('')}</ol>${infs.length?'':'<div class="card empty">Todavía no hay informes compartidos.</div>'}`;
+ if(tab==='jornadas'){let cur='',h='';rs.slice(0,60).forEach(r=>{const ym=r.d.slice(0,7);if(ym!==cur){cur=ym;h+=`<div class="mhead"><span>${ymTxt(ym)}</span><span>${hfmt(rs.filter(z=>z.d.startsWith(ym)).reduce((a,z)=>a+dur(z),0))}</span></div>`}const d=D(r.d);h+=`<div class="rrow"><div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><div class="rmain"><b>${DOW[d.getDay()]} · ${r.inn}–${r.out}</b><span>${r.cambio?esc(r.cambio):esc(c.lugar)}</span></div><div class="rend"><b>${hfmt(dur(r))}</b></div></div>`});body=`<div class="list">${h}</div>`}
+ if(tab==='pagos')body=`<p class="muted">Después de pagar, enviá el comprobante desde acá y administración lo confirma.</p>${fs.map(x=>`<div class="card" style="margin-bottom:14px"><div class="hrow"><div><div class="eyebrow">Factura ${x.id}</div><h3 style="margin-top:4px">${ymTxt(x.mes)[0].toUpperCase()+ymTxt(x.mes).slice(1)}</h3></div><div style="text-align:right"><div class="money">${money(x.monto)}</div><span class="chip ${estF[x.estado][1]}">${estF[x.estado][0]}</span></div></div>
+  ${kv([['Horas',hdec(x.horas)+' h'],['Emitida',fdl(x.emision)],['Vence',fdl(x.venc)],x.comp&&['Comprobante',`📎 ${esc(x.comp.archivo)} · ${fdl(x.comp.fecha)}`]])}
+  <div class="row" style="margin-top:12px"><button class="btn sm ghost" data-a="dl">Descargar factura</button>${x.estado==='pendiente'?`<button class="btn sm" data-a="sendComp" data-id="${x.id}">Enviar comprobante</button>`:''}</div></div>`).join('')||'<div class="card empty">No hay facturas.</div>'}`;
+ return `<div class="head"><div><span class="hand">Hola, ${esc(u.n.split(' ')[0])}</span><h1>El acompañamiento de <span class="hl">${esc(c.p.split(' ')[0])}</span></h1></div></div>
+ <div class="tabs famtabs d-only" role="tablist">${FAMT.map(([k,t])=>`<button role="tab" aria-selected="${tab===k}" data-a="setf" data-k="tab" data-v="${k}">${ico(k,18)} ${t}${k==='pagos'&&famPend(u)?` <span class="nb">${famPend(u)}</span>`:''}</button>`).join('')}</div>${body}`}
+const FAMT=[['perfil','Perfil'],['bitacora','Bitácora'],['informes','Informes'],['jornadas','Jornadas'],['pagos','Pagos']];
+const famPend=u=>facturas.filter(x=>x.c===u.caso&&x.estado==='pendiente').length;
+/* ============ login ============ */
+function vLogin(){
+ const coordP='c1',acompP=users.find(x=>x.role==='acomp'&&x.coord==='c1'&&ownCases(x).length===3)?.id||'p1';
+ const famP=cases.filter(c=>c.grupo==='nino'&&c.tipo==='Escuela'&&informes.some(i=>i.c===c.id&&i.fam)&&facturas.some(f=>f.c===c.id&&f.estado==='pendiente')).sort((a,b)=>regs.filter(r=>r.c===b.id&&r.pub).length-regs.filter(r=>r.c===a.id&&r.pub).length)[0]?.famUser||cases[0].famUser;
+ const ps=S.tab==='equipo'?[['a1','Administración'],[coordP,'Coordinación'],[acompP,'Acompañante']]:[[famP,'Familia de '+C[U[famP].caso].p]];
+ return `<div class="login">
+ <div><div class="logo" style="font-size:44px">pacto<small></small></div>
+  <h1 style="margin-top:26px">Acompañando procesos, <span class="hl">ahora en red.</span></h1>
+  <p class="muted lead" style="font-size:18px;max-width:46ch">El portal donde el equipo registra cada jornada y las familias siguen el proceso de quien acompañamos.</p>
+  <div class="illus" aria-hidden="true">${illus()}</div></div>
+ <div class="card" style="padding:28px;border-radius:28px">
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab==='equipo'}" data-a="tab" data-v="equipo">Portal Equipo</button><button role="tab" aria-selected="${S.tab==='familias'}" data-a="tab" data-v="familias">Portal Familias</button></div>
+  <form id="lf" style="display:grid;gap:12px"><label class="fl">Email<input type="email" id="lmail" autocomplete="off" placeholder="${S.tab==='equipo'?'nombre@pactored.uy':'tu@email.com'}"></label>
+  <label class="fl">Contraseña<input type="password" id="lpass" autocomplete="off" placeholder="••••••••"></label>
+  <button class="btn" type="submit" style="justify-content:center">Ingresar</button></form>
+  <div class="sec"><h4>Prototipo: entrá directo como…</h4>${ps.map(([id,lab])=>`<button class="persona" data-a="login" data-id="${id}">${av(U[id])}<span><b>${esc(U[id].n)}</b><br><span class="small muted">${esc(lab)}</span></span></button>`).join('')}</div>
+  <p class="hand" style="margin:18px 0 0;text-align:center;font-size:24px">¿Y si hacemos un pacto?</p>
+ </div></div><div class="foot"><span class="muted">Prototipo v${DOCS.version} · datos ficticios ·</span> <button data-a="docs">Documentación</button></div>`}
+function illus(){return `<svg viewBox="0 0 520 470" width="100%" height="100%">
+ <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fdf6ea"/></linearGradient></defs>
+ <ellipse cx="270" cy="440" rx="210" ry="16" fill="rgba(34,64,60,.08)"/>
+ <g transform="rotate(-4 260 240)"><rect x="90" y="40" width="340" height="390" rx="26" fill="url(#gb)" stroke="rgba(34,64,60,.12)"/>
+ <rect x="230" y="22" width="80" height="34" rx="6" fill="#F6BD4F" opacity=".85"/>
+ <text x="120" y="100" font-family="Fraunces,serif" font-size="26" fill="#22403C">Bitácora</text>
+ ${[0,1,2,3].map(i=>`<g transform="translate(120 ${130+i*70})"><rect width="280" height="56" rx="14" fill="${i===2?'rgba(196,85,47,.1)':'rgba(153,223,204,.35)'}"/><rect x="0" y="10" width="4" height="36" rx="2" fill="${i===2?'#C4552F':'#297881'}"/><rect x="18" y="14" width="${[120,90,140,100][i]}" height="9" rx="4" fill="#22403C" opacity=".75"/><rect x="18" y="32" width="${[220,180,200,160][i]}" height="7" rx="3.5" fill="#22403C" opacity=".25"/><circle cx="256" cy="28" r="${i===2?8:0}" fill="#C4552F"/></g>`).join('')}
+ </g><text x="300" y="462" font-family="Caveat,cursive" font-size="28" fill="#22403C" transform="rotate(-3 300 462)">cada jornada cuenta</text></svg>`}
+
+/* ============ modales ============ */
+const ov=(title,inner,sub='')=>`<div class="ov" data-a="closeOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">${title}</h2>${sub?`<p class="muted small" style="margin:4px 0 0">${sub}</p>`:''}${inner}</div></div>`;
+const btns=(ok='Guardar')=>`<div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-a="closeM">Cancelar</button><button class="btn" type="submit">${ok}</button></div>`;
+function modal(){
+ const m=S.modal;if(!m)return '';const u=S.u;
+ if(m.type==='more'){const prim=mobPrimary(u);return `<div class="ov" data-a="closeOv"><div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Más secciones</h2><div class="moregrid">${navItems().filter(([k])=>!prim.includes(k)).map(([k,t])=>`<button data-a="navb" data-v="${k}">${ico(k,24)}<span>${t}</span>${badge(k)}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-a="closeM">Cerrar</button></div></div></div>`}
+ if(m.type==='supervise'){const r=regs.find(x=>x.id===m.id);return ov('Supervisión de la jornada',`<div class="entry" style="margin-top:12px"><div class="small muted">${fd(r.d)} · ${esc(U[r.u].n)} · ${esc(C[r.c].p)}</div><p>${esc(r.txt||r.obj||'Sin comentario')}</p></div><form id="supf"><label>Supervisión / devolución al acompañante<textarea id="supt" placeholder="Qué se hizo, qué se acordó, sugerencias…">${esc(r.sup)}</textarea></label>${r.rev&&!r.revOk?'<label class="check"><input type="checkbox" id="supres" checked> Marcar la revisión como resuelta</label>':''}${btns()}</form>`)}
+ if(m.type==='viewInf'){const i=informes.find(x=>x.id===m.id),c=C[i.c],canShare=isAdmin(u)||(isCoord(u)&&canSeeCase(u,c));
+  return ov(esc(i.titulo),`<div class="row" style="margin:10px 0 4px"><span class="chip">${esc(i.tipo)}</span>${i.profesional?`<span class="chip gray">${esc(i.profesional)}</span>`:''}${fileChip(i.archivo)}</div>
+  ${kv([['Acompañado',`${esc(c.p)}, ${c.edad} años`],['Fecha',fdl(i.fecha)],['Origen',esc(i.origen)],['Cargado por',esc(U[i.autor].n)],i.participantes&&['Participantes',i.participantes.map(esc).join(' · ')]])}
+  ${(i.secs||[]).map(([h,t])=>`<div class="sec"><h4>${esc(h)}</h4><p style="margin:0">${esc(t)}</p></div>`).join('')}
+  <div class="row" style="justify-content:space-between;margin-top:18px">${canShare&&isTeam(u)?`<button class="btn sm ghost" data-a="infShare" data-id="${i.id}">${i.fam?'Dejar de compartir con la familia':'Compartir con la familia'}</button>`:'<span></span>'}<button class="btn" data-a="closeM">Cerrar</button></div>`)}
+ if(m.type==='newInf'){const c=C[m.caseId],canShare=isAdmin(u)||isCoord(u);
+  return ov('Cargar informe o comentario',`<form id="inff"><div class="two2"><label>Tipo<select id="it">${['Informe inicial','Informe trimestral','Informe de situación','Informe de fin de año','Reunión de equipo','Reunión previa','Devolución de profesional externo','Comentario de la institución','Comentario de la familia'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Fecha<input type="date" id="idt" value="${TODAY}" max="${TODAY}"></label></div>
+  <div class="two2"><label>Origen<select id="io"><option>Pacto</option><option>Institución</option><option>Equipo tratante</option><option>Familia</option></select></label><label>Profesional (si es externo)<input id="ip" placeholder="Ej.: fonoaudióloga, maestra"></label></div>
+  <label>Título<input id="iti" required placeholder="Ej.: Devolución de la psicomotricista"></label>
+  <label>Notas o resumen<textarea id="inn" placeholder="Lo principal del informe o de la reunión, acuerdos y próximos pasos"></textarea></label>
+  <label>Archivo (PDF, Word o imagen)<input type="file" id="if" accept=".pdf,.doc,.docx,.jpg,.png"></label>
+  ${canShare?'<label class="check"><input type="checkbox" id="ifam"> Compartir con la familia</label>':'<p class="small muted" style="margin:0">Coordinación decide si se comparte con la familia.</p>'}${btns('Guardar en el caso')}</form>`,`Queda en el historial de ${esc(c.p)}.`)}
+ if(m.type==='ficha'){const c=C[m.caseId],adm=isAdmin(u);
+  return ov(adm?'Editar ficha':'Solicitar cambio de ficha',`<form id="fichaf">
+  <label>Condición / motivo<input id="f_cond" value="${esc(c.cond)}"></label>
+  <div class="two2"><label>Modalidad<select id="f_tipo"><option ${c.tipo==='Escuela'?'selected':''}>Escuela</option><option ${c.tipo==='Domicilio'?'selected':''}>Domicilio</option></select></label><label>Lugar habitual<input id="f_lugar" value="${esc(c.lugar)}"></label></div>
+  <fieldset class="days"><legend>Días</legend>${[1,2,3,4,5,6].map(d=>`<label class="check"><input type="checkbox" class="f_dia" value="${d}" ${c.dias.includes(d)?'checked':''}> ${DIAS[d]}</label>`).join('')}</fieldset>
+  <div class="two2"><label>Inicio<input type="time" id="f_ini" value="${c.ini}"></label><label>Fin<input type="time" id="f_fin" value="${c.fin}"></label></div>
+  <label>Info clave (una por línea)<textarea id="f_clave">${esc(c.clave.join('\n'))}</textarea></label>
+  <label>Objetivos (uno por línea)<textarea id="f_obj">${esc(c.obj.join('\n'))}</textarea></label>
+  <div class="two2"><label>Contacto de la familia<input id="f_famN" value="${esc(c.fam.n)}"></label><label>Teléfono<input id="f_famTel" value="${esc(c.fam.tel)}"></label></div>
+  <label>Email de la familia<input id="f_famMail" value="${esc(c.fam.mail)}"></label>
+  ${adm?'':'<label>Motivo del cambio<input id="f_mot" placeholder="Ej.: cambió de escuela"></label>'}${btns(adm?'Guardar cambios':'Enviar a administración')}</form>`,adm?'Los cambios se aplican al momento.':'Administración revisa y aprueba el cambio antes de que se aplique.')}
+ if(m.type==='newFact'){const opts=cases.slice().sort((a,b)=>a.fam.n.localeCompare(b.fam.n));
+  return ov('Cargar factura',`<form id="factf"><label>Caso / familia<select id="fc">${opts.map(c=>`<option value="${c.id}">${esc(c.fam.n)} · ${esc(c.p)}</option>`).join('')}</select></label>
+  <div class="two2"><label>Mes<select id="fm"><option value="2026-11">Noviembre 2026</option><option value="2026-12">Diciembre 2026</option></select></label><label>Vencimiento<input type="date" id="fv" value="2026-12-15"></label></div>
+  <div class="default" id="fcalc"></div><label>Monto ($)<input type="number" id="fmo" min="0" step="1"></label>
+  <label>Archivo de la factura<input type="file" id="ff" accept=".pdf,.jpg,.png"></label>${btns('Cargar y avisar a la familia')}</form>`,'La familia la ve en su portal, en Pagos.')}
+ if(m.type==='sendComp'){const x=facturas.find(f=>f.id===m.id);
+  return ov('Enviar comprobante',`<form id="compf"><div class="default" style="margin-top:12px">Factura ${x.id} · ${ymTxt(x.mes)} · <b>${money(x.monto)}</b></div><label>Comprobante de pago<input type="file" id="cf" accept=".pdf,.jpg,.png" required></label><label>Nota (opcional)<input id="cn" placeholder="Ej.: transferencia desde BROU"></label>${btns('Enviar')}</form>`)}
+ if(m.type==='newInst'){const people=isAdmin(u)?users.filter(x=>x.role==='acomp'||x.role==='coord'):team(u);
+  return ov('Registrar instancia grupal',`<form id="instf"><div class="two2"><label>Tipo<select id="nt"><option>Covisión</option><option>Capacitación</option><option>Taller</option><option>Reunión</option></select></label><label>Modalidad<select id="nm"><option>Presencial</option><option>Virtual</option></select></label></div>
+  <div class="two"><label>Fecha<input type="date" id="nd" value="${TODAY}" max="${TODAY}"></label><label>Inicio<input type="time" id="ni" value="18:30"></label><label>Fin<input type="time" id="no" value="20:00"></label></div>
+  <label>Tema<input id="ntm" required placeholder="Ej.: puesta de límites"></label><label>Actividad<input id="na" placeholder="Ej.: role play por parejas"></label>
+  <fieldset class="att"><legend>Asistentes (${people.length}) <button type="button" class="linkb" data-a="attAll">Marcar todos</button></legend>${people.map(p=>`<label class="check"><input type="checkbox" class="natt" value="${p.id}"> ${esc(p.n)}</label>`).join('')}</fieldset>
+  <label>Comentarios de la sesión<textarea id="ng" placeholder="Cómo fue, temas pendientes, comentarios sobre participantes"></textarea></label>${btns('Guardar instancia')}</form>`,'Las horas se suman a cada asistente cuando administración las aprueba.')}
+ if(m.type==='viewInst'){const n=insts.find(x=>x.id===m.id),canEdit=isAdmin(u)||n.coord===u.id;const vis=canEdit||isCoord(u);
+  return ov(`${esc(n.tipo)}: ${esc(n.tema)}`,`${kv([['Fecha',`${fdl(n.fecha)} · ${n.inn}–${n.out}`],['Modalidad',esc(n.mod)],['Actividad',esc(n.act)],['Coordina',esc(U[n.coord].n)],['Horas c/u',hfmt(dur(n))],['Estado',n.ok?'Horas aprobadas':'Por aprobar']])}
+  <div class="sec"><h4>Asistentes (${n.asist.length})</h4>${n.asist.map(id=>`<div class="row" style="margin:6px 0">${av(U[id])}<div><b>${esc(U[id].n)}</b>${canEdit&&n.com[id]?`<div class="small muted">${esc(n.com[id])}</div>`:''}</div></div>`).join('')}</div>
+  ${vis&&n.general?`<div class="sec"><h4>Comentarios de la sesión</h4><p style="margin:0">${esc(n.general)}</p></div>`:''}
+  <div class="row" style="justify-content:flex-end;margin-top:16px">${isAdmin(u)&&!n.ok?`<button class="btn ghost" data-a="approveInst" data-id="${n.id}">Aprobar horas</button>`:''}<button class="btn" data-a="closeM">Cerrar</button></div>`)}
+ if(m.type==='newDoc')return ov('Subir documento',`<form id="docf"><label>Título<input id="dt" required></label><div class="two2"><label>Categoría<select id="dc">${[...new Set(biblio.map(b=>b.cat))].map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label>Tipo<select id="dty"><option>PDF</option><option>Documento</option><option>Planilla</option><option>Libro</option><option>Video</option></select></label></div>
+  <fieldset class="days"><legend>Quién lo ve</legend>${[['acomp','Acompañantes'],['coord','Coordinación'],['admin','Administración']].map(([k,t])=>`<label class="check"><input type="checkbox" class="dn" value="${k}" checked> ${t}</label>`).join('')}</fieldset>
+  <label>Archivo<input type="file" id="dfile"></label>${btns('Subir')}</form>`);
+ if(m.type==='newNota')return ov('Nota de seguimiento',`<form id="notaf"><label>Situación<select id="ns"><option>Reunión 1 a 1</option><option>Falta</option><option>Informe</option><option>Consulta</option><option>Incidente</option><option>Otro</option></select></label><label>Comentario<textarea id="nx" required></textarea></label>${btns()}</form>`,'Privado: solo coordinación y administración.');
+ if(m.type==='evalEdit'){const e=evals[m.id]||{};const F=[['fort','Fortalezas'],['mej','Aspectos a mejorar'],['cont','Continuidad'],['evCoord','Evaluación de la coordinación (lo que dijo el acompañante)'],['evPacto','Evaluación de Pacto'],['covis','Covisiones'],['capac','Capacitaciones'],['coment','Comentarios']];
+  return ov('Evaluación de cierre 2026',`<form id="evf">${F.map(([k,l])=>`<label>${l}<textarea class="evx" data-k="${k}" style="min-height:64px">${esc(e[k]||'')}</textarea></label>`).join('')}${btns()}</form>`,esc(U[m.id].n)+' · privado')}
+ // registrar jornada
+ const own=ownCases(u),c=C[m.caseId]||own[0];
+ return ov('Registrar jornada',`<form id="jf">
+  <label>Caso<select id="jcase">${own.map(k=>`<option value="${k.id}" ${k.id===c.id?'selected':''}>${esc(k.p)} · ${esc(k.lugar)}</option>`).join('')}</select></label>
+  <div class="two"><label>Fecha<input type="date" id="jd" value="${TODAY}" max="${TODAY}" required></label><label>Entrada<input type="time" id="ji" value="${c.ini}" required></label><label>Salida<input type="time" id="jo" value="${c.fin}" required></label></div>
+  <div class="small muted" id="hcalc">Duración: ${hfmt(toMin(c.fin)-toMin(c.ini))}</div>
+  <div><div style="font-weight:600;font-size:14px;margin-bottom:4px">Lugar</div><div class="default" id="jlugar">${esc(c.lugar)} <span class="muted small">(según la ficha)</span></div></div>
+  <label class="check"><input type="checkbox" id="jcam" data-a="togCam"> Hoy fue en otro lugar</label>
+  <label id="jcamw" hidden>¿Dónde fue?<input id="jcamt" placeholder="Ej.: salida didáctica al Planetario"></label>
+  <details class="more"><summary>Bitácora detallada (opcional)</summary><div style="display:grid;gap:12px;margin-top:12px">
+   <label>Objetivo del encuentro<input id="jobj" placeholder="Ej.: trabajar la comunicación funcional"></label>
+   <label>Actividades realizadas<input id="jact" placeholder="Ej.: agenda visual y sistema de fichas"></label>
+   <label>Nivel de participación<select id="jpart"><option value="">—</option>${PART.map(p=>`<option>${p}</option>`).join('')}</select></label>
+   <label>Situaciones significativas<input id="jsit" placeholder="Algo que pasó y vale la pena registrar"></label></div></details>
+  <label>Comentario de la jornada (opcional)<textarea id="jt" placeholder="Cómo estuvo, qué funcionó, algo a tener en cuenta…"></textarea></label>
+  <label class="check"><input type="checkbox" id="jrev"> <span><b>Necesita revisión</b><br><span class="small muted">Avisa a tu coordinación. No se comparte con la familia.</span></span></label>
+  ${btns('Guardar jornada')}</form>`,'Las horas quedan pendientes hasta que coordinación las apruebe.')}
+
+/* ============ shell ============ */
+function userMenu(u){return S.menu?`<div class="menu" role="menu"><div class="mhd">${av(u)}<div><b>${esc(u.n)}</b><div class="small muted">${roleName[u.role]}</div></div></div><button role="menuitem" data-a="docs">${ico('doc',18)} Documentación del prototipo</button><button role="menuitem" data-a="logout">${ico('out',18)} Salir</button></div>`:''}
+function topbar(u,label,withBell){
+ const nRev=withBell?openRevs(u).length:0;
+ return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap"><div class="logo">pacto<small></small></div><span class="portal d-only">${label}</span><span style="flex:1"></span>
+ ${withBell?`<button class="bell" data-a="nav" data-v="revisiones" aria-label="${nRev} comentarios por revisar">${ico('revisiones',20)}${nRev?`<b>${nRev}</b>`:''}</button>`:''}
+ <button class="avbtn" data-a="menu" aria-haspopup="true" aria-expanded="${!!S.menu}">${av(u)}<span class="who d-only"><b>${esc(u.n)}</b><span>${roleName[u.role]}</span></span>${ico('down',16)}</button>${userMenu(u)}
+ ${S.u.role!=='familia'?`<nav class="nav d-only" aria-label="Secciones">${navItems().map(([k,t])=>`<button data-a="nav" data-v="${k}" ${S.view===k||(k==='casos'&&S.view==='caso')?'aria-current="page"':''}>${t}${badge(k)}</button>`).join('')}</nav>`:''}
+ </div></header>`}
+function bottomNav(items,cur,act,key){return `<nav class="bnav m-only" aria-label="Navegación">${items.map(([k,t,b])=>`<button data-a="${act}" ${key?`data-k="${key}"`:''} data-v="${k}" ${cur===k?'aria-current="page"':''}>${ico(k,22)}<span>${t}</span>${b?`<b>${b}</b>`:''}</button>`).join('')}</nav>`}
+function shell(){
+ const u=S.u;
+ if(S._guest)return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap"><div class="logo">pacto<small></small></div><span class="portal">Documentación</span></div></header><main class="wrap">${vDocs()}</main>`;
+ if(u.role==='familia'){const tab=S.f.tab||'perfil';return topbar(u,'Portal Familias',false)+`<main class="wrap">${S.view==='docs'?vDocs():vFamilia()}</main>${S.view==='docs'?'':bottomNav(FAMT.map(([k,t])=>[k,t,k==='pagos'?famPend(u):0]),tab,'setf','tab')}`}
+ const V={casos:vCasos,caso:vCaso,registros:vRegistros,equipo:vEquipo,persona:vPersona,revisiones:vRevisiones,aprob:vAprob,solicitudes:vSolicitudes,facturas:vFacturas,instancias:vInstancias,biblio:vBiblio,panel:vPanel,reportes:vReportes,docs:vDocs}[S.view]||vCasos;
+ const prim=mobPrimary(u),all=navItems();const curNav=S.view==='caso'?'casos':S.view==='persona'?'equipo':S.view;
+ const bItems=prim.map(k=>[k,SHORT[k],k==='revisiones'?openRevs(u).length:k==='aprob'?pendHours(u).length+pendInst(u).length:0]);
+ if(all.length>prim.length)bItems.push(['mas','Más',k=>0]);
+ const fabCase=S.view==='caso'&&C[S.caseId]?.owner===u.id?S.caseId:'';
+ const showFab=ownCases(u).length&&['casos','caso','registros',undefined,null].includes(S.view);
+ return topbar(u,'Portal Equipo',isAdmin(u)||isCoord(u))+`<main class="wrap">${V()}</main>
+ ${showFab?`<div class="fab ${S.view==='caso'?'m-only':''}"><button class="btn" data-a="newReg" data-id="${fabCase}" aria-label="Registrar jornada">${ico('plus',20)}<span>Registrar jornada</span></button></div>`:''}
+ ${bottomNav(bItems.map(x=>[x[0],x[1],typeof x[2]==='number'?x[2]:0]),prim.includes(curNav)?curNav:(curNav&&!prim.includes(curNav)?'mas':''),'navb')}`}
+function render(){ $('#app').innerHTML=(S.u?shell():vLogin())+modal(); }
+const openM=(o,focus)=>{S.modal=o;render();if(focus)setTimeout(()=>$(focus)?.focus(),30)};
+const closeM=()=>{S.modal=null;render()};
+
+/* ============ acciones ============ */
+const A={
+ tab:d=>{S.tab=d.v;render()},
+ menu:()=>{S.menu=!S.menu;render()},
+ navb:d=>{if(d.v==='mas'){S.menu=false;openM({type:'more'});return}S.modal=null;go(d.v)},
+ login:d=>{S.u=U[d.id];S._guest=false;S.view=isAdmin(S.u)?'panel':'casos';S.hist=[];S.f={};render();scrollTo(0,0)},
+ logout:()=>{S.u=null;S.modal=null;S.menu=false;render();scrollTo(0,0)},
+ nav:d=>{S.modal=null;go(d.v)},
+ back:()=>{if(S._guest){S._guest=false;S.u=null;S.view=null;S.hist=[];render();return}const h=S.hist.pop();if(h)Object.assign(S,h,{f:{}});else S.view=isAdmin(S.u)?'panel':'casos';render()},
+ docs:()=>{S.menu=false;S.modal=null;if(!S.u){S.u={id:'x',n:'Invitado',role:'acomp'};S._guest=true}go('docs')},
+ openCase:d=>{S.modal=null;go('caso',{caseId:d.id})},
+ openPerson:d=>go('persona',{personId:d.id}),
+ setf:d=>{S.f[d.k]=d.v;render();if(d.k==='tab'&&S.u?.role==='familia')scrollTo(0,0)},
+ ct:d=>{S.ct=d.v;S.f={};render()},
+ approve:d=>{const r=regs.find(x=>x.id===d.id);r.ok=true;r.okBy=S.u.id;render();toast('Horas aprobadas')},
+ approveSel:()=>{const ids=[...document.querySelectorAll('.rk:checked')].map(x=>x.value);if(!ids.length)return toast('Seleccioná al menos una jornada');regs.forEach(r=>{if(ids.includes(r.id)){r.ok=true;r.okBy=S.u.id}});render();toast(`${ids.length} jornadas aprobadas`)},
+ approveInst:d=>{const n=insts.find(x=>x.id===d.id);n.ok=true;S.modal=null;render();toast(`Horas sumadas a ${n.asist.length} asistentes`)},
+ checkAll:(d,t)=>document.querySelectorAll('.rk').forEach(x=>x.checked=t.checked),
+ attAll:()=>{const b=[...document.querySelectorAll('.natt')];const all=b.every(x=>x.checked);b.forEach(x=>x.checked=!all)},
+ supervise:d=>openM({type:'supervise',id:d.id},'#supt'),
+ pub:d=>{const r=regs.find(x=>x.id===d.id);if(r.rev&&!r.revOk)return;r.pub=!r.pub;render();toast(r.pub?'Publicado a la familia':'Oculto para la familia')},
+ flag:d=>{const r=regs.find(x=>x.id===d.id);r.rev=!r.rev;if(r.rev)r.pub=false;render();toast(r.rev?'Marcado: avisamos a tu coordinación':'Se quitó la marca')},
+ newReg:d=>openM({type:'reg',caseId:d.id},'#ji'),
+ newInf:d=>openM({type:'newInf',caseId:d.id},'#it'),
+ viewInf:d=>openM({type:'viewInf',id:d.id}),
+ infShare:d=>{const i=informes.find(x=>x.id===d.id);i.fam=!i.fam;render();toast(i.fam?'Compartido con la familia':'Ya no se comparte con la familia')},
+ ficha:d=>openM({type:'ficha',caseId:d.id},'#f_cond'),
+ solRes:d=>{const s=sols.find(x=>x.id===d.id);s.estado=d.v;s.resBy=S.u.id;if(d.v==='aprobada')s.cambios.forEach(x=>setF(C[s.c],x.campo,x.a));render();toast(d.v==='aprobada'?'Cambio aplicado a la ficha':'Solicitud rechazada')},
+ newFact:()=>{openM({type:'newFact'});factCalc()},
+ factPaid:d=>{const x=facturas.find(f=>f.id===d.id);x.estado='pagada';render();toast('Pago confirmado')},
+ sendComp:d=>openM({type:'sendComp',id:d.id}),
+ newInst:()=>openM({type:'newInst'},'#ntm'),
+ viewInst:d=>openM({type:'viewInst',id:d.id}),
+ newDoc:()=>openM({type:'newDoc'},'#dt'),
+ newNota:d=>openM({type:'newNota',id:d.id},'#nx'),
+ evalEdit:d=>openM({type:'evalEdit',id:d.id}),
+ dl:()=>toast('En el portal real se abre o descarga el archivo'),
+ closeM,
+ closeOv:(d,t,e)=>{if(e.target===t)closeM()},
+ togCam:(d,t)=>{$('#jcamw').hidden=!t.checked;if(t.checked)$('#jcamt').focus()},
+ copyCsv:async()=>{try{await navigator.clipboard.writeText(S._csv);toast('CSV copiado: pegalo en una planilla')}catch(e){toast('No se pudo copiar desde este visor')}}
+};
+function factCalc(){const c=C[$('#fc')?.value],ym=$('#fm')?.value;if(!c)return;const m=regs.filter(r=>r.c===c.id&&r.d.startsWith(ym)&&r.ok).reduce((a,r)=>a+dur(r),0);$('#fcalc').innerHTML=`${hdec(m)} h aprobadas × ${money(c.tarifa)} la hora = <b>${money(m/60*c.tarifa)}</b>`;$('#fmo').value=Math.round(m/60*c.tarifa);$('#fcalc').dataset.h=m}
+document.addEventListener('click',e=>{if(S.menu&&!e.target.closest('.menu,.avbtn')){S.menu=false;render();if(!e.target.closest('[data-a]'))return}const t=e.target.closest('[data-a]');if(!t)return;const fn=A[t.dataset.a];if(fn)fn(t.dataset,t,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal)closeM();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){S.f[t.dataset.f]=t.value;render();document.querySelector(`[data-f="${t.dataset.f}"]`)?.focus()}
+ if(t.id==='jcase'){const c=C[t.value];$('#ji').value=c.ini;$('#jo').value=c.fin;$('#jlugar').innerHTML=esc(c.lugar)+' <span class="muted small">(según la ficha)</span>';calc()}
+ if(t.id==='fc'||t.id==='fm')factCalc()});
+const calc=()=>{const a=$('#ji')?.value,b=$('#jo')?.value;if(!a||!b)return;const m=toMin(b)-toMin(a);$('#hcalc').textContent=m>0?'Duración: '+hfmt(m):'La salida tiene que ser después de la entrada'};
+document.addEventListener('toggle',e=>{if(e.target.matches?.('details.ficha'))S.fichaOpen=e.target.open},true);
+document.addEventListener('input',e=>{if(e.target.id==='ji'||e.target.id==='jo')calc()});
+const fname=id=>$(id)?.files?.[0]?.name||'';
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,u=S.u,v=id=>($(id)?.value||'').trim();
+ if(f.id==='lf'){const mail=v('#lmail').toLowerCase();const x=users.find(y=>y.mail===mail&&(S.tab==='equipo'?y.role!=='familia':y.role==='familia'));if(x)A.login({id:x.id});else toast('Prototipo: usá uno de los accesos directos de abajo');return}
+ if(f.id==='supf'){const r=regs.find(x=>x.id===S.modal.id);r.sup=v('#supt');r.supBy=u.id;if($('#supres')?.checked)r.revOk=true;closeM();toast('Supervisión guardada');return}
+ if(f.id==='inff'){if(!v('#iti'))return toast('Poné un título');const notes=v('#inn');informes.unshift({id:'i'+(++iid),c:S.modal.caseId,tipo:v('#it'),fecha:v('#idt')||TODAY,autor:u.id,origen:v('#io'),profesional:v('#ip'),titulo:v('#iti'),secs:notes?[['Notas',notes]]:[],archivo:fname('#if'),fam:!!$('#ifam')?.checked});informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast('Guardado en el seguimiento del caso');return}
+ if(f.id==='fichaf'){const c=C[S.modal.caseId];const nv={cond:v('#f_cond'),tipo:v('#f_tipo'),lugar:v('#f_lugar'),dias:[...document.querySelectorAll('.f_dia:checked')].map(x=>+x.value),ini:v('#f_ini'),fin:v('#f_fin'),clave:v('#f_clave').split('\n').map(s=>s.trim()).filter(Boolean),obj:v('#f_obj').split('\n').map(s=>s.trim()).filter(Boolean),famN:v('#f_famN'),famTel:v('#f_famTel'),famMail:v('#f_famMail')};
+  const cur=k=>k==='famN'?c.fam.n:k==='famTel'?c.fam.tel:k==='famMail'?c.fam.mail:c[k];
+  const cambios=Object.keys(nv).filter(k=>JSON.stringify(nv[k])!==JSON.stringify(cur(k))).map(k=>({campo:k,de:Array.isArray(cur(k))?[...cur(k)]:cur(k),a:nv[k]}));
+  if(!cambios.length)return toast('No cambiaste nada');
+  if(isAdmin(u)){cambios.forEach(x=>setF(c,x.campo,x.a));sols.push({id:'s'+(++sid),c:c.id,by:u.id,fecha:TODAY,cambios,motivo:'Edición directa de administración',estado:'aprobada',resBy:u.id});closeM();toast('Ficha actualizada')}
+  else{sols.push({id:'s'+(++sid),c:c.id,by:u.id,fecha:TODAY,cambios,motivo:v('#f_mot'),estado:'pendiente'});closeM();toast('Solicitud enviada a administración')}return}
+ if(f.id==='factf'){const c=C[v('#fc')],ym=v('#fm');facturas.push({id:'F'+String(++fid).padStart(4,'0'),c:c.id,mes:ym,horas:+($('#fcalc').dataset.h||0),monto:+v('#fmo')||0,emision:TODAY,venc:v('#fv')||'2026-12-15',archivo:fname('#ff')||`Factura ${ym}.pdf`,estado:'pendiente',comp:null});S.f.mes=ym;closeM();toast('Factura cargada: la familia ya la ve en su portal');return}
+ if(f.id==='compf'){const x=facturas.find(y=>y.id===S.modal.id);x.comp={archivo:fname('#cf')||'comprobante.pdf',fecha:TODAY,nota:v('#cn')};x.estado='enviado';closeM();toast('Comprobante enviado. Administración lo va a confirmar.');return}
+ if(f.id==='instf'){const asist=[...document.querySelectorAll('.natt:checked')].map(x=>x.value);if(!v('#ntm'))return toast('Poné el tema');if(!asist.length)return toast('Seleccioná al menos un asistente');if(toMin(v('#no'))<=toMin(v('#ni')))return toast('Revisá el horario');
+  insts.unshift({id:'n'+(++nid),tipo:v('#nt'),tema:v('#ntm'),act:v('#na'),fecha:v('#nd')||TODAY,inn:v('#ni'),out:v('#no'),mod:v('#nm'),coord:u.id,asist,com:{},general:v('#ng'),ok:isAdmin(u)});closeM();toast(`Instancia guardada · ${asist.length} asistentes`);return}
+ if(f.id==='docf'){const niv=[...document.querySelectorAll('.dn:checked')].map(x=>x.value);if(!v('#dt'))return;biblio.unshift({id:'b'+Date.now(),cat:v('#dc'),t:v('#dt'),tipo:v('#dty'),niv:niv.length?niv:['admin'],by:u.id,fecha:TODAY});closeM();toast('Documento publicado');return}
+ if(f.id==='notaf'){notas.push({u:S.modal.id,by:u.id,fecha:TODAY,sit:v('#ns'),txt:v('#nx')});closeM();toast('Nota guardada');return}
+ if(f.id==='evf'){const e={anio:2026,by:u.id,fecha:TODAY};document.querySelectorAll('.evx').forEach(x=>e[x.dataset.k]=x.value.trim());evals[S.modal.id]=e;closeM();toast('Evaluación guardada');return}
+ if(f.id==='jf'){const inn=v('#ji'),out=v('#jo');if(toMin(out)<=toMin(inn))return toast('Revisá el horario');
+  const cam=$('#jcam').checked?v('#jcamt'):'';if($('#jcam').checked&&!cam){$('#jcamt').focus();return toast('Contanos dónde fue la jornada')}
+  const r={id:'r'+(++rid),c:v('#jcase'),u:u.id,d:v('#jd'),inn,out,cambio:cam,txt:v('#jt'),obj:v('#jobj'),act:v('#jact'),part:v('#jpart'),sit:v('#jsit'),rev:$('#jrev').checked,revOk:false,sup:'',supBy:null,ok:false,okBy:null,pub:false};
+  regs.unshift(r);sortRegs();S.modal=null;
+  S.hist.push({view:S.view,caseId:S.caseId,personId:S.personId,ct:S.ct});S.view='caso';S.caseId=r.c;S.ct='bita';S.f={};render();scrollTo(0,0);
+  toast(r.rev?'Jornada guardada. Avisamos a tu coordinación.':'Jornada guardada')}
+});
+render();
+}
+</script>
+</body>
+</html>
