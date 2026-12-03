@@ -2,6 +2,10 @@
 
 Todas las versiones del prototipo del Portal Pacto. El mismo historial está dentro de la app, en **Menú del avatar → Documentación del prototipo**.
 
+## 0.4.0 — 2026-12-02
+
+Altas: administración crea casos nuevos (con invitación a la familia) e invita colaboradores; login con “Continuar con Google” y acceso por link al email. Nombres completos (nombre y apellido) en todo el portal, con títulos más chicos. Perfil de colaborador con profesión, email, celular con acceso directo a WhatsApp y resumen de actividad por mes. Administración edita y elimina documentos de la biblioteca, jornadas de la bitácora, informes e instancias. Comentarios e informes quedan ocultos para la familia por defecto. Facturación: ver factura, ver comprobante, confirmar, rechazar, editar y eliminar. Recibos de sueldo: carga masiva con asignación automática por nombre del archivo, carga individual y “Mis recibos” para cada colaborador. Reportes con detalle de horas por día para auditar, filtrable por colaborador, estado y tipo, y exportable. Logo, favicon e ilustración de pactored.uy.
+
 ## 0.3.0 — 2026-12-01
 
 Rediseño de la experiencia: barra de navegación inferior en celular (con “Más” para el resto de secciones), encabezado limpio con menú en el avatar (documentación y salir), caso con encabezado de datos clave y ficha completa desplegable cerrada por defecto, filtros como fichas tocables en lugar de selectores, “Mis registros” con resumen del mes (barra de horas aprobadas, instancias y pendientes) y lista por fecha que incluye instancias, aprobaciones y facturación en formato lista, biblioteca con buscador, portal de familias con navegación inferior y perfil más visual.

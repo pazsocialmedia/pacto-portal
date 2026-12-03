@@ -4,26 +4,27 @@ Prototipo navegable del portal de gestión de **Pacto**, una red de acompañante
 
 Sirve para validar pantallas, flujos y reglas con el equipo antes de construir el producto real. **Todos los datos son ficticios.** Se generan al abrir la página y nada se guarda al recargar.
 
-Versión actual: **0.3.0** · ver [CHANGELOG.md](CHANGELOG.md)
+Versión actual: **0.4.0** · ver [CHANGELOG.md](CHANGELOG.md)
 
 ## Cómo verlo
 
-Es un único archivo HTML sin dependencias de build.
+Es un archivo HTML sin dependencias de build, más la carpeta `assets/` con el logo, el favicon y la ilustración.
 
-- **En tu computadora:** descargá `index.html` y abrilo en el navegador.
+- **En tu computadora:** descargá el repo (Code → Download ZIP) y abrí `index.html` en el navegador.
 - **Publicado con GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → `main` / `root`. Queda en `https://pazsocialmedia.github.io/pacto-portal/`.
 
 En la pantalla de entrada hay accesos directos para probar cada rol sin usuario ni contraseña.
 
 ## Qué incluye
 
-Dos portales con cuatro roles:
+Dos portales con cuatro roles. Acceso con Google, link al email o contraseña propia (administración invita, nunca define contraseñas).
+
 
 | Rol | Portal | Qué hace |
 | --- | --- | --- |
 | Acompañante | Equipo | Ve sus casos (N), registra jornadas con bitácora (lugar por defecto de la ficha, cambio de lugar, objetivo, actividades, participación, situaciones significativas, comentario), marca “Necesita revisión”, carga informes, ve sus horas e instancias, usa la biblioteca |
 | Coordinación | Equipo | Lo anterior + su equipo, alertas de revisión, supervisión de jornadas, aprobación de horas, publicación de comentarios e informes a la familia, solicitudes de cambio de ficha, instancias grupales con asistentes, seguimiento privado y evaluación de cierre de cada acompañante |
-| Administración | Equipo | Todo + panel general, edición y aprobación de fichas, aprobación de horas de instancias, facturación a familias, reporte mensual de horas para pagos |
+| Administración | Equipo | Todo + alta de casos e invitaciones, panel general, edición y aprobación de fichas, edición y eliminación de jornadas, informes, documentos e instancias, aprobación de horas de instancias, facturación a familias, recibos de sueldo, reporte mensual y detalle diario de horas |
 | Familia | Familias | Perfil del acompañado, comentarios e informes compartidos, jornadas, facturas y envío de comprobante de pago |
 
 La documentación completa (roles, permisos, reglas de negocio, modelo de datos propuesto y pasos para producción) está **dentro de la app**: menú del avatar → *Documentación del prototipo*.
@@ -32,6 +33,7 @@ La documentación completa (roles, permisos, reglas de negocio, modelo de datos 
 
 `index.html` contiene todo:
 
+- `assets/`: `logo.png`, `iso.png` (favicon) y `acompanando.webp` (ilustración del inicio).
 - `<style>`: estilos con la línea visual de pactored.uy (Fraunces, Hanken Grotesk, Caveat; crema, teal y ámbar). Diseño responsive con navegación inferior en celular.
 - `<script>`:
   - `DOCS`: versión e historial de cambios.

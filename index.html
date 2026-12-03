@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal Pacto · Prototipo</title>
+<link rel="icon" type="image/png" href="assets/iso.png">
+<link rel="apple-touch-icon" href="assets/iso.png">
 <!--
   PORTAL PACTO — PROTOTIPO NAVEGABLE
-  Versión: 0.3.0 (2026-12-01)
+  Versión: 0.4.0 (2026-12-02)
   Qué es: maqueta funcional del portal de gestión de Pacto (red de acompañantes).
   Todo corre en el navegador con datos ficticios generados al cargar; nada se guarda al recargar.
   La documentación completa (roles, permisos, modelo de datos, reglas y changelog)
@@ -293,6 +295,30 @@ details.ficha .chev{margin-left:auto;display:block!important}
 .chv{margin-left:auto;display:inline-flex;transition:transform .2s}details.ficha[open] .chv{transform:rotate(180deg)}
 .rmain .hh{color:var(--ink);font-weight:700;white-space:nowrap}
 @media(max-width:760px){.fab .btn{width:58px;height:58px;min-height:58px;padding:0;justify-content:center;border-radius:50%}.fab .btn span{display:none}.fab .btn .ic{width:26px;height:26px}}
+/* ---- v0.4 ---- */
+.logoimg{height:32px;width:auto;display:block}
+.logoimg.big{height:58px}
+.illimg{width:100%;max-width:560px;height:auto;display:block;margin:22px auto 0}
+.illm{grid-column:1/-1;justify-content:center}.illm .illimg{max-width:420px;margin:0 auto}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:999px;border:1px solid rgba(34,64,60,.2);background:#fff;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.gbtn:hover{border-color:var(--teal)}
+.or{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13px;margin:14px 0 6px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.ibtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.85);display:inline-grid;place-items:center;cursor:pointer;color:var(--tealD);flex:none;padding:0}
+.ibtn:hover{background:#fff;border-color:var(--teal)}.ibtn.del{color:var(--warn)}.ibtn.del:hover{border-color:var(--warn)}
+.wa{display:inline-flex;align-items:center;gap:6px;background:#1FA855;color:#fff!important;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;text-decoration:none;min-height:36px;flex:none}
+.wa.sm{padding:0;width:38px;height:38px;justify-content:center}
+.wa:hover{background:#178a45}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;font-size:15px}.contact>a:not(.wa),.contact>span{display:inline-flex;align-items:center;gap:6px}
+.contact .ic{color:var(--teal)}
+.case h3{font-size:18px;font-family:var(--sans);font-weight:700;margin:8px 0 2px}
+.hero h1,.pname{font-size:clamp(24px,2.8vw,32px)!important}
+.fsec{margin:6px 0 -4px;font-size:13px;color:var(--tealD);text-transform:uppercase;letter-spacing:.6px}
+.preview{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px;font-size:14px}
+.preview .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--teal);padding-bottom:10px;margin-bottom:6px}
+.mtable{width:100%;border-collapse:collapse;font-size:14px}.mtable td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}.mtable select{min-height:38px;font-size:14px;padding:4px 8px;width:100%}
+.dayhead{display:flex;justify-content:space-between;gap:8px;margin:16px 4px 4px;font-weight:700;color:var(--tealD);font-size:14px}
+.entry .acts .ibtn{width:36px;height:36px}
+@media(max-width:760px){.logoimg{height:28px}.logoimg.big{height:46px}.illm{display:block!important}}
 /* login */
 .login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;max-width:1180px;margin:0 auto;padding:40px max(4vw,16px)}
 @media(max-width:860px){.login{grid-template-columns:minmax(0,1fr);gap:24px}}
@@ -315,7 +341,8 @@ details.ficha .chev{margin-left:auto;display:block!important}
 <script>
 {
 /* ============ DOCUMENTACIÓN Y CHANGELOG (también visible en la app, vista "Documentación") ============ */
-const DOCS={version:'0.3.0',changelog:[
+const DOCS={version:'0.4.0',changelog:[
+ ['0.4.0','2026-12-02','Altas: administración crea casos nuevos (con invitación a la familia) e invita colaboradores; login con “Continuar con Google” y acceso por link al email. Nombres completos (nombre y apellido) en todo el portal, con títulos más chicos. Perfil de colaborador con profesión, email, celular con acceso directo a WhatsApp y resumen de actividad por mes. Administración edita y elimina documentos de la biblioteca, jornadas de la bitácora, informes e instancias. Comentarios e informes quedan ocultos para la familia por defecto. Facturación: ver factura, ver comprobante, confirmar, rechazar, editar y eliminar. Recibos de sueldo: carga masiva con asignación automática por nombre del archivo, carga individual y “Mis recibos” para cada colaborador. Reportes con detalle de horas por día para auditar, filtrable por colaborador, estado y tipo, y exportable. Logo, favicon e ilustración de pactored.uy.'],
  ['0.3.0','2026-12-01','Rediseño de la experiencia: barra de navegación inferior en celular (con “Más” para el resto de secciones), encabezado limpio con menú en el avatar (documentación y salir), caso con encabezado de datos clave y ficha completa desplegable cerrada por defecto, filtros como fichas tocables en lugar de selectores, “Mis registros” con resumen del mes (barra de horas aprobadas, instancias y pendientes) y lista por fecha que incluye instancias, aprobaciones y facturación en formato lista, biblioteca con buscador, portal de familias con navegación inferior y perfil más visual.'],
  ['0.2.1','2026-12-01','Ajustes para celular: login sin ilustración y con el formulario arriba, encabezado compacto, menú y pestañas desplazables sin superposiciones, pestañas de familia en dos filas, ficha del caso plegable, filtros en dos columnas, tarjetas de números en dos columnas, formularios como hoja inferior, botón de registrar jornada a lo ancho. Se corrigió el campo “¿Dónde fue?” que aparecía sin marcar el cambio de lugar.'],
  ['0.2.0','2026-12-01','Pestaña "Informes y seguimiento" por caso (informes de Pacto, reuniones de equipo y devoluciones de profesionales externos, cargables por acompañante, coordinación o administración, con opción de compartir con la familia). Solicitudes de cambio de ficha (coordinación) con aprobación de administración; administración edita fichas directo. Facturación: administración carga facturas, la familia las ve y envía el comprobante, administración confirma el pago. Biblioteca de documentación para acompañantes, coordinación y administración (materiales, plantillas, manuales, libros) con niveles de acceso. Instancias grupales (covisiones, capacitaciones, talleres, reuniones) creadas por coordinación con selección de asistentes y comentarios; las horas se suman a cada asistente. Bitácora de jornada con los campos del modelo actual de Pacto y espacio de supervisión de coordinación. Seguimiento privado de coordinación y evaluación de cierre por acompañante. Regla: un acompañante puede tener N casos.'],
@@ -383,12 +410,14 @@ const HOR=[[[1,3,5],'08:00','12:00'],[[2,4],'13:00','17:00'],[[1,2,3,4,5],'08:30
 const PROF=['Fonoaudióloga','Psicóloga tratante','Psicomotricista','Psiquiatra infantil','Terapeuta ocupacional','Psicopedagoga'];
 
 const users=[],cases=[],regs=[],informes=[],sols=[],facturas=[],insts=[],notas=[],evals={},biblio=[],U={},C={};
-const mkUser=(id,n,role,coord)=>{const u={id,n,role,coord,mail:slug(n)+'@pactored.uy'};users.push(u);U[id]=u;return u};
+const mkUser=(id,n,role,coord)=>{const u={id,n,role,coord,mail:slug(n)+'@pactored.uy',estado:'activo',tel:'',prof:''};users.push(u);U[id]=u;return u};
 mkUser('a1','Micaela Beker','admin');mkUser('a2','Tomás Consolandich','admin');
 const usedNames=new Set(['Micaela Beker','Tomás Consolandich']);
 const newName=()=>{let n;do{n=pick(FN)+' '+pick(SN)}while(usedNames.has(n));usedNames.add(n);return n};
 for(let i=1;i<=10;i++)mkUser('c'+i,newName(),'coord');
 for(let i=1;i<=57;i++)mkUser('p'+i,newName(),'acomp','c'+(((i-1)%10)+1));
+const PROFS=['Lic. en Psicología','Estudiante de Psicología','Estudiante de Psicología','Docente','Lic. en Psicopedagogía','Técnico/a en acompañamiento terapéutico','Estudiante de Psicomotricidad','Lic. en Fonoaudiología','Educador/a social'];
+users.forEach(u=>{u.tel='099 000 '+String(100+Math.floor(rnd()*899));u.prof=u.role==='admin'?'Lic. en Psicología · Cofundación':u.role==='coord'?'Lic. en Psicología':pick(PROFS)});
 let cid=0;
 const mkCase=owner=>{
  const gk=pick(['nino','nino','nino','ado','ado','adulto','mayor']),g=GROUPS[gk];
@@ -397,10 +426,10 @@ const mkCase=owner=>{
  const lugar=tipo==='Escuela'?`${g.inst} Nº ${10+Math.floor(rnd()*280)} · ${barrio}`:`Domicilio · ${barrio}`;
  const h=tipo==='Escuela'?pick(HOR.filter(x=>!x[0].includes(6))):pick(HOR),pn=pick(FN),fam=pick(FN.slice(0,23))+' '+pick(SN);
  const id='k'+(++cid);
- const c={id,p:pn+' '+pick(SN)[0]+'.',edad,grupo:gk,cond:pick(g.cond),tipo,inst:g.inst||'',lugar,dias:[...h[0]],ini:h[1],fin:h[2],owner,tarifa:[560,600,640,680][Math.floor(rnd()*4)],
+ const c={id,p:pn+' '+pick(SN),edad,grupo:gk,cond:pick(g.cond),tipo,inst:g.inst||'',lugar,dias:[...h[0]],ini:h[1],fin:h[2],owner,tarifa:[560,600,640,680][Math.floor(rnd()*4)],
   fam:{n:fam,rel:pick(g.rel),tel:'099 000 '+String(100+Math.floor(rnd()*899)),mail:slug(fam.split(' ')[0])+'@ejemplo.com'},
   clave:pickN(g.clave,3),obj:pickN(g.obj,2),inicio:'2026-'+String(3+Math.floor(rnd()*7)).padStart(2,'0')+'-'+String(1+Math.floor(rnd()*27)).padStart(2,'0'),famUser:'f'+id};
- cases.push(c);C[id]=c;mkUser(c.famUser,fam,'familia');U[c.famUser].caso=id;return c};
+ cases.push(c);C[id]=c;mkUser(c.famUser,fam,'familia');Object.assign(U[c.famUser],{caso:id,mail:c.fam.mail,tel:c.fam.tel,prof:'Familia'});return c};
 users.filter(u=>u.role==='acomp').forEach((u,i)=>{const n=i===0?3:1+Math.floor(rnd()*3);for(let k=0;k<n;k++)mkCase(u.id)});
 users.filter(u=>u.role==='coord').forEach(u=>{const n=1+Math.floor(rnd()*2);for(let k=0;k<n;k++)mkCase(u.id)});
 const coordOf=c=>U[c.owner].role==='coord'?U[c.owner]:U[U[c.owner].coord];
@@ -420,7 +449,7 @@ cases.forEach(c=>{
     ok:a>7||rnd()<.25,okBy:null,pub:false};
    if(r.sup)r.supBy=coordOf(c).id;
    if(r.ok)r.okBy=U[c.owner].role==='coord'?'a1':(rnd()<.8?U[c.owner].coord:'a1');
-   r.pub=hasTxt&&!isRev&&a>2&&rnd()<.65;
+   r.pub=hasTxt&&!isRev&&a>2&&rnd()<.3;
    regs.push(r);
   }
   d=addDays(d,1);
@@ -437,7 +466,7 @@ cases.forEach(c=>{
  mkInf({c:c.id,tipo:'Reunión previa',fecha:prev,autor:co.id,origen:'Pacto',titulo:'Reuniones previas al inicio',
   participantes:[co.n+' (coordinación)',c.fam.n+' ('+c.fam.rel+')',...(c.tipo==='Escuela'?['Referente de la institución']:[])],
   secs:[['Con la familia',`Se presenta la red y el rol del acompañante. La familia describe la rutina de ${nm} y lo que más le preocupa en esta etapa.`],['Con la institución o el equipo tratante','Se acuerdan horarios, espacios de trabajo y vías de comunicación.'],['Primeros objetivos',c.obj.join('. ')+'.']]});
- if(age(c.inicio)>35)mkInf({c:c.id,tipo:'Informe inicial',fecha:addDays(c.inicio,30),autor:o.id,origen:'Pacto',titulo:'Primer informe',fam:true,archivo:`Informe inicial - ${nm}.pdf`,
+ if(age(c.inicio)>35)mkInf({c:c.id,tipo:'Informe inicial',fecha:addDays(c.inicio,30),autor:o.id,origen:'Pacto',titulo:'Primer informe',fam:rnd()<.5,archivo:`Informe inicial - ${nm}.pdf`,
   secs:[['Presentación',`${c.p}, ${c.edad} años. ${c.tipo==='Escuela'?'Asiste a '+c.lugar:'Acompañamiento en domicilio ('+c.lugar.split('· ')[1]+')'}. Inicio del acompañamiento: ${fdl(c.inicio)}. Frecuencia: ${diasTxt(c.dias)}.`],['Objetivos',c.obj.join('. ')+'.'],['Desempeño','Período de adaptación y construcción de vínculo. Se observan avances en la aceptación del acompañante y en la anticipación de la rutina.'],['Observaciones','Se sugiere sostener la comunicación semanal con la familia.'],['En suma','Inicio favorable del proceso.'],['Sugerencias','Mantener anticipaciones visuales y espacios de pausa acordados.']]});
  if(rnd()<.6&&age(c.inicio)>50)mkInf({c:c.id,tipo:'Reunión de equipo',fecha:addDays(c.inicio,45+Math.floor(rnd()*40)),autor:co.id,origen:'Pacto',titulo:'Reunión de equipo interdisciplinario',
   participantes:[o.n+' (acompañante)',co.n+' (coordinación)',pick(PROF),...(c.tipo==='Escuela'?['Referente de la institución']:[]),c.fam.n],
@@ -489,6 +518,10 @@ users.filter(u=>u.role==='acomp').forEach(u=>{
  if(rnd()<.6)evals[u.id]={anio:2026,by:u.coord,fecha:addDays(TODAY,-Math.floor(rnd()*10)-1),fort:pick(['Compromiso y responsabilidad con el acompañamiento.','Escucha activa y buen trabajo en equipo con la institución.','Creatividad en las intervenciones.']),mej:pick(['Comunicación con el equipo.','Confianza al plantear sus intervenciones.','Avisar faltas con tiempo.','']),cont:pick(['Sigue con el mismo caso.','Sigue, pero quiere sumar horas.','Quiere cambiar de caso (prefiere adolescentes).','No sigue.']),evCoord:pick(['Se sintió acompañada por la coordinación.','Valora la disponibilidad de la coordinación.','']),evPacto:pick(['Pide más instancias presenciales.','Muy conforme con la red.','']),covis:pick(['Le resultaron muy útiles.','Prefiere espacios más centrados en casos.','No fue a muchas.']),capac:pick(['Le gustaron.','Algunas muy teóricas.','No fue a ninguna.']),coment:''};
 });
 
+/* recibos de sueldo */
+const recibos=[];let rcid=0;
+users.filter(u=>u.role==='acomp'||u.role==='coord').forEach(u=>recibos.push({id:'rc'+(++rcid),u:u.id,mes:'2026-10',archivo:`Recibo octubre 2026 - ${u.n}.pdf`,fecha:'2026-11-05',by:'a1',visto:rnd()<.75}));
+
 /* biblioteca */
 const ALL=['acomp','coord','admin'],COAD=['coord','admin'];
 [['Atención','TDAH: guía para padres y educadores','PDF',ALL],['Atención','TDAH: protocolo de intervención educativa','PDF',ALL],['Atención','Ejercicios de atención para adolescentes','PDF',ALL],
@@ -529,6 +562,13 @@ const chips=(key,label,opts,val)=>`<div class="fgroup">${label?`<span class="fla
 const monthOpts=[['','Todos'],['2026-12','Diciembre 2026'],['2026-11','Noviembre 2026'],['2026-10','Octubre 2026']];
 const monthChips=[['','Todo'],['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']];
 const kv=rows=>`<dl class="kv">${rows.filter(Boolean).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+Object.assign(IC,{edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',wa:'<path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9.2 8.6c.3 2.7 2.5 5 5.3 5.4l.9-1.3 1.9.8c-.2 1.3-1.2 2-2.6 1.9-3.5-.4-6.3-3.2-6.7-6.6-.1-1.4.6-2.4 1.9-2.6l.8 1.9z"/>',recibos:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'});
+const waLink=t=>'https://wa.me/598'+String(t||'').replace(/\D/g,'').replace(/^0/,'');
+const waBtn=(t,sm)=>t?`<a class="wa ${sm?'sm':''}" href="${waLink(t)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(t)}">${ico('wa',18)}${sm?'':'WhatsApp'}</a>`:'';
+const ibtn=(act,id,k,label,cls='')=>`<button class="ibtn ${cls}" data-a="${act}" data-id="${id}" aria-label="${label}" title="${label}">${ico(k,18)}</button>`;
+const estUser=u=>u.estado==='invitado'?'<span class="chip amb">Invitación enviada</span>':'';
+const GOOGLE='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4-13.6-9.6l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
+const logoImg=(cls='logoimg')=>`<img class="${cls}" src="assets/logo.png" alt="pacto">`;
 const stBadge=r=>(r.ok?'<span class="st ok">Aprobada</span>':'<span class="st pe">Pendiente</span>')+(r.rev&&!r.revOk?'<span class="st rv">Revisión</span>':'');
 function regRow(r,o={}){const c=C[r.c],d=D(r.d);
  return `<div class="rrow ${o.click?'click':''}" ${o.click?`data-a="openCase" data-id="${r.c}" role="button" tabindex="0"`:''}>${o.check?`<input type="checkbox" class="rk cb" value="${r.id}" aria-label="Seleccionar jornada">`:''}
@@ -564,6 +604,7 @@ function entry(r,{showCase=false,fam=false}={}){
  if(sup)acts.push(`<button class="btn sm ${r.rev&&!r.revOk?'warn':'ghost'}" data-a="supervise" data-id="${r.id}">${r.rev&&!r.revOk?'Supervisar y resolver':(r.sup?'Editar supervisión':'Agregar supervisión')}</button>`);
  if(sup&&r.txt)acts.push(`<button class="btn sm ghost" data-a="pub" data-id="${r.id}" ${r.rev&&!r.revOk?'disabled title="Primero resolvé la revisión"':''}>${r.pub?'Ocultar a la familia':'Publicar a la familia'}</button>`);
  if(own&&r.txt&&!r.revOk&&(r.rev||age(r.d)<=14))acts.push(`<button class="btn sm link" data-a="flag" data-id="${r.id}">${r.rev?'Quitar “Necesita revisión”':'Marcar “Necesita revisión”'}</button>`);
+ if(isAdmin(u)&&!fam){acts.push(ibtn('editReg',r.id,'edit','Editar jornada'));acts.push(ibtn('askDel',r.id,'del','Eliminar jornada','del" data-k="reg'))}
  const det=[['Objetivo',r.obj],['Actividades',r.act],['Participación',r.part],['Situaciones significativas',r.sit]].filter(x=>x[1]);
  return `<div class="entry ${r.rev&&!r.revOk&&!fam?'rev':''}">
   <div class="row" style="justify-content:space-between"><span class="when">${fd(r.d)} · ${r.inn}–${r.out} <span class="muted">(${hfmt(m)})</span></span><span class="row">${chips.join('')}</span></div>
@@ -577,10 +618,10 @@ function entry(r,{showCase=false,fam=false}={}){
 /* ============ navegación ============ */
 function navItems(){
  const u=S.u,it=[];
- if(isAdmin(u))it.push(['panel','Panel general'],['casos','Casos'],['equipo','Equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones'],['solicitudes','Fichas'],['facturas','Facturación'],['instancias','Instancias'],['reportes','Reportes'],['biblio','Biblioteca']);
- else{it.push(['casos','Mis casos'],['registros','Mis registros']);if(isCoord(u))it.push(['equipo','Mi equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones']);it.push(['instancias','Instancias'],['biblio','Biblioteca'])}
+ if(isAdmin(u))it.push(['panel','Panel general'],['casos','Casos'],['equipo','Equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones'],['solicitudes','Fichas'],['facturas','Facturación'],['instancias','Instancias'],['reportes','Reportes'],['recibos','Recibos'],['biblio','Biblioteca']);
+ else{it.push(['casos','Mis casos'],['registros','Mis registros']);if(isCoord(u))it.push(['equipo','Mi equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones']);it.push(['instancias','Instancias'],['biblio','Biblioteca'],['recibos','Mis recibos'])}
  return it}
-const SHORT={panel:'Panel',casos:'Casos',registros:'Registros',equipo:'Equipo',revisiones:'Revisiones',aprob:'Aprobar',solicitudes:'Fichas',facturas:'Facturas',instancias:'Instancias',reportes:'Reportes',biblio:'Biblioteca'};
+const SHORT={panel:'Panel',casos:'Casos',registros:'Registros',equipo:'Equipo',revisiones:'Revisiones',aprob:'Aprobar',solicitudes:'Fichas',facturas:'Facturas',instancias:'Instancias',reportes:'Reportes',biblio:'Biblioteca',recibos:'Recibos'};
 const mobPrimary=u=>isAdmin(u)?['panel','casos','revisiones','aprob']:isCoord(u)?['casos','equipo','revisiones','aprob']:['casos','registros','instancias','biblio'];
 const badge=k=>{const u=S.u;const n=k==='solicitudes'?pendSols().length:k==='aprob'?pendHours(u).length+pendInst(u).length:0;return n?` <span class="nb">${n}</span>`:''};
 
@@ -590,10 +631,10 @@ function vCasos(){
  if(isAdmin(u)){
   const q=(S.f.q||'').toLowerCase(),co=S.f.coord||'',ti=S.f.tipo||'';
   const list=cases.filter(c=>(!q||(c.p+' '+U[c.owner].n+' '+c.cond+' '+c.lugar).toLowerCase().includes(q))&&(!co||coordOf(c).id===co)&&(!ti||c.tipo===ti));
-  return `<div class="head"><div><div class="eyebrow">Todos los casos</div><h1>${list.length} casos activos</h1></div></div>
+  return `<div class="head"><div><div class="eyebrow">Todos los casos</div><h1>${list.length} casos activos</h1></div><button class="btn" data-a="newCase">${ico('plus',18)} Nuevo caso</button></div>
   <div class="search">${ico('doc',18)}<input data-f="q" value="${esc(S.f.q||'')}" placeholder="Buscar por nombre, condición o barrio" aria-label="Buscar casos"></div>
   ${chips('tipo','Modalidad',[['','Todas'],['Escuela','Institución educativa'],['Domicilio','Domicilio']],ti)}
-  ${chips('coord','Coordinación',[['','Todas'],...users.filter(isCoord).map(c=>[c.id,c.n.split(' ')[0]+' '+c.n.split(' ')[1][0]+'.'])],co)}
+  ${chips('coord','Coordinación',[['','Todas'],...users.filter(isCoord).map(c=>[c.id,c.n])],co)}
   <div class="grid g3" style="margin-top:6px">${list.slice(0,30).map(c=>caseCard(c,true)).join('')||'<div class="card empty">Sin resultados.</div>'}</div>
   ${list.length>30?`<p class="muted small">Mostrando 30 de ${list.length}. Usá la búsqueda o los filtros.</p>`:''}`}
  const own=ownCases(u);
@@ -615,7 +656,7 @@ function vCaso(){
   <details class="ficha" ${S.fichaOpen?'open':''}><summary><span>${ico('doc',18)} Ficha completa</span><span class="muted small sumhint d-only">Info clave, objetivos, contacto de la familia</span><span class="chv">${ico('down',20)}</span></summary>
    <div class="fgrid">
     <div>${kv([['Modalidad',c.tipo==='Escuela'?esc(c.inst):'Domicilio'],['Lugar habitual',esc(c.lugar)],['Horario',`${diasTxt(c.dias)} · ${c.ini}–${c.fin}`],['Desde',fdl(c.inicio)]])}
-     <div class="sec"><h4>Contacto de la familia</h4><div>${esc(c.fam.n)} <span class="muted">(${esc(c.fam.rel)})</span></div><div class="small">${esc(c.fam.tel)} · ${esc(c.fam.mail)}</div></div></div>
+     <div class="sec"><h4>Contacto de la familia</h4><div class="row" style="flex-wrap:nowrap"><div style="flex:1">${esc(c.fam.n)} <span class="muted">(${esc(c.fam.rel)})</span><div class="small">${esc(c.fam.tel)} · ${esc(c.fam.mail)}</div></div>${waBtn(c.fam.tel,true)}</div>${isAdmin(u)?`<div class="row small" style="margin-top:8px">Acceso al portal: ${U[c.famUser].estado==='invitado'?`<span class="chip amb">Invitación enviada</span> <button class="linkb" data-a="reinvite" data-id="${c.famUser}">Reenviar</button>`:'<span class="chip ok">Activo</span>'}</div>`:''}</div></div>
     <div><div class="sec first"><h4>Info clave</h4><ul class="clean">${c.clave.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
      <div class="sec"><h4>Objetivos</h4><ul class="clean">${c.obj.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
    </div>${fichaBtn?`<div style="margin-top:14px">${fichaBtn}</div>`:''}
@@ -670,34 +711,49 @@ function personCard(p){
  const cs=ownCases(p),mes=regs.filter(r=>r.u===p.id&&inMonth(r,'2026-11')).reduce((a,r)=>a+dur(r),0);
  const rv=regs.filter(r=>r.u===p.id&&r.rev&&!r.revOk).length,pe=regs.filter(r=>r.u===p.id&&!r.ok).length;
  return `<article class="card case" data-a="openPerson" data-id="${p.id}" tabindex="0" role="button">
-  <div class="row">${av(p)}<div><h3 style="margin:0">${esc(p.n)}</h3><div class="small muted">${roleName[p.role]} · ${cs.length} ${cs.length===1?'caso':'casos'}</div></div></div>
-  <div class="small" style="margin-top:12px">${cs.map(c=>esc(c.p)).join(' · ')||'<span class="muted">Sin casos</span>'}</div>
-  <div class="row" style="margin-top:12px"><span class="chip">${hfmt(mes)} en nov.</span>${pe?`<span class="chip gray">${pe} por aprobar</span>`:''}${rv?`<span class="chip warn">${rv} por revisar</span>`:''}</div>
+  <div class="row" style="flex-wrap:nowrap">${av(p)}<div style="flex:1"><h3 style="margin:0">${esc(p.n)}</h3><div class="small muted">${esc(p.prof)}</div></div>${waBtn(p.tel,true)}</div>
+  <div class="row" style="margin-top:10px">${estUser(p)}<span class="chip gray">${cs.length} ${cs.length===1?'caso':'casos'}</span></div>
+  <div class="small" style="margin-top:8px">${cs.map(c=>esc(c.p)).join(' · ')||'<span class="muted">Sin casos</span>'}</div>
+  <div class="cfoot"><span><b>${hfmt(mes)}</b> en noviembre</span><span class="row">${pe?`<span class="st pe">${pe} por aprobar</span>`:''}${rv?`<span class="st rv">${rv} por revisar</span>`:''}</span></div>
  </article>`}
-
 function vEquipo(){
  const u=S.u;
  if(isAdmin(u)){
   const co=S.f.coord||'';const coords=users.filter(isCoord).filter(c=>!co||c.id===co);
-  return `<div class="head"><div><div class="eyebrow">Equipo completo</div><h1>${users.filter(isCoord).length} coordinadores · ${users.filter(x=>x.role==='acomp').length} acompañantes</h1></div></div>
-  ${chips('coord','Coordinación',[['','Todas'],...users.filter(isCoord).map(c=>[c.id,c.n.split(' ')[0]+' '+c.n.split(' ')[1][0]+'.'])],co)}
-  ${coords.map(c=>`<section style="margin:18px 0 26px"><div class="row" style="margin-bottom:12px">${av(c)}<h2 style="font-size:24px">${esc(c.n)}</h2><button class="btn ghost sm" data-a="openPerson" data-id="${c.id}">Ver perfil</button></div><div class="grid g3">${team({role:'coord',id:c.id}).map(personCard).join('')}</div></section>`).join('')}`}
+  return `<div class="head"><div><div class="eyebrow">Equipo completo</div><h1>${users.filter(isCoord).length} coordinadores · ${users.filter(x=>x.role==='acomp').length} acompañantes</h1></div><button class="btn" data-a="invite">${ico('plus',18)} Invitar colaborador</button></div>
+  ${chips('coord','Coordinación',[['','Todas'],...users.filter(isCoord).map(c=>[c.id,c.n])],co)}
+  ${coords.map(c=>`<section style="margin:18px 0 26px"><div class="row" style="margin-bottom:12px">${av(c)}<div style="flex:1"><h2 style="font-size:22px">${esc(c.n)}</h2><div class="small muted">Coordinación · ${esc(c.prof)}</div></div>${waBtn(c.tel,true)}<button class="btn ghost sm" data-a="openPerson" data-id="${c.id}">Ver perfil</button></div><div class="grid g3">${team({role:'coord',id:c.id}).map(personCard).join('')}</div></section>`).join('')}`}
  return `<div class="head"><div><div class="eyebrow">Coordinación</div><h1>Mi equipo</h1><p class="muted">${team(u).length} acompañantes a tu cargo.</p></div></div><div class="grid g3">${team(u).map(personCard).join('')}</div>`}
 function vPersona(){
  const u=S.u,p=U[S.personId];if(!p||!supervises(u,p.id))return '<div class="card empty">Sin acceso.</div>';
- const rs=regs.filter(r=>r.u===p.id),ns=notas.filter(n=>n.u===p.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),ev=evals[p.id];
+ const ym=S.f.mes||'2026-11';
+ const rsAll=regs.filter(r=>r.u===p.id),rs=rsAll.filter(r=>inMonth(r,ym)),ns=notas.filter(n=>n.u===p.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),ev=evals[p.id];
+ const okJ=rs.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),peJ=rs.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),iM=instMin(p.id,ym),iN=insts.filter(n=>(n.asist.includes(p.id)||n.coord===p.id)&&n.fecha.startsWith(ym)).length;
+ const rec=recibos.find(x=>x.u===p.id&&x.mes===ym);
  const evRows=ev?[['Fortalezas',ev.fort],['A mejorar',ev.mej],['Continuidad',ev.cont],['Evaluación de la coordinación',ev.evCoord],['Evaluación de Pacto',ev.evPacto],['Covisiones',ev.covis],['Capacitaciones',ev.capac],['Comentarios',ev.coment]].filter(x=>x[1]):[];
- return `<button class="btn ghost sm" data-a="back">← Volver</button>
- <div class="head" style="margin-top:14px"><div class="row">${av(p,'lg')}<div><div class="eyebrow">${roleName[p.role]}${p.coord?' · coord. '+esc(U[p.coord].n):''}</div><h1>${esc(p.n)}</h1><p class="muted small">${esc(p.mail)} · ${hdec(instMin(p.id,'2026-11'))} h en instancias en noviembre</p></div></div></div>
- <div class="grid g3">${ownCases(p).map(c=>caseCard(c)).join('')}</div>
+ return `<button class="back" data-a="back">${ico('back',18)} Volver</button>
+ <section class="card hero">
+  <div class="hrow"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${av(p,'lg')}<div><div class="eyebrow">${roleName[p.role]}${p.coord?' · coord. '+esc(U[p.coord].n):''}</div><h1 class="pname">${esc(p.n)}</h1><div class="muted">${esc(p.prof)}</div></div></div>
+  ${isAdmin(u)?`<button class="btn ghost sm" data-a="editPerson" data-id="${p.id}">${ico('edit',16)} Editar datos</button>`:''}</div>
+  <div class="contact"><a href="mailto:${esc(p.mail)}">${ico('mail',18)}${esc(p.mail)}</a><span>${ico('phone',18)}${esc(p.tel)}</span>${waBtn(p.tel)}${estUser(p)}</div>
+ </section>
+ <div class="hrow" style="align-items:center;margin-bottom:6px"><h2 class="h2s" style="margin:0">Actividad del mes</h2>${chips('mes','',[['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']],ym)}</div>
+ <div class="grid g4">
+  <div class="card stat"><div class="n">${hdec(okJ+peJ+iM)}</div><div class="l">horas en ${ymTxt(ym)}</div></div>
+  <div class="card stat"><div class="n">${rs.length}</div><div class="l">jornadas · ${hfmt(okJ)} aprobadas</div></div>
+  <div class="card stat"><div class="n">${hdec(peJ)}</div><div class="l">horas pendientes de aprobación</div></div>
+  <div class="card stat"><div class="n">${iN}</div><div class="l">instancias grupales · ${hfmt(iM)}</div></div>
+ </div>
+ <div class="row" style="margin:12px 0 4px">${isAdmin(u)?`<button class="btn ghost sm" data-a="audit" data-id="${p.id}" data-v="${ym}">${ico('registros',16)} Ver detalle por día</button>`:''}<span class="chip ${rec?'ok':'gray'}">${rec?'Recibo de '+ymTxt(ym)+' cargado':'Sin recibo de '+ymTxt(ym)}</span>${rsAll.filter(r=>r.rev&&!r.revOk).length?`<span class="chip warn">${rsAll.filter(r=>r.rev&&!r.revOk).length} por revisar</span>`:''}</div>
+ <h2 class="h2s" style="margin-top:22px">Casos</h2>
+ <div class="grid g3">${ownCases(p).map(c=>caseCard(c)).join('')||'<div class="card empty">Sin casos asignados.</div>'}</div>
  ${p.role==='acomp'?`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:24px">
-  <div class="card"><div class="row" style="justify-content:space-between"><h3>Seguimiento de coordinación</h3><button class="btn ghost sm" data-a="newNota" data-id="${p.id}">+ Nota</button></div><p class="small muted" style="margin:4px 0 10px">Privado: solo coordinación y administración. Faltas, reuniones 1 a 1, informes, consultas.</p>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3>Seguimiento de coordinación</h3><button class="btn ghost sm" data-a="newNota" data-id="${p.id}">+ Nota</button></div><p class="small muted" style="margin:4px 0 10px">Privado: solo coordinación y administración.</p>
    ${ns.map(n=>`<div class="note"><div class="row" style="justify-content:space-between"><span class="chip gray">${esc(n.sit)}</span><span class="small muted">${fdl(n.fecha)} · ${esc(U[n.by].n)}</span></div><p style="margin:6px 0 0">${esc(n.txt)}</p></div>`).join('')||'<p class="muted small">Sin notas todavía.</p>'}</div>
-  <div class="card"><div class="row" style="justify-content:space-between"><h3>Evaluación de cierre 2026</h3><button class="btn ghost sm" data-a="evalEdit" data-id="${p.id}">${ev?'Editar':'Completar'}</button></div><p class="small muted" style="margin:4px 0 0">Privado: la ve administración y la coordinación del acompañante.</p>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3>Evaluación de cierre 2026</h3><button class="btn ghost sm" data-a="evalEdit" data-id="${p.id}">${ev?'Editar':'Completar'}</button></div><p class="small muted" style="margin:4px 0 0">Privado: administración y la coordinación del acompañante.</p>
    ${ev?`<dl class="kv ev">${evRows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small muted">${esc(U[ev.by].n)} · ${fdl(ev.fecha)}</p>`:'<p class="muted small">Todavía no se hizo la reunión de cierre.</p>'}</div>
  </div>`:''}
- <h2 style="margin:28px 0 12px">Últimas jornadas</h2>${rs.slice(0,10).map(r=>entry(r,{showCase:true})).join('')}`}
-
+ <h2 class="h2s" style="margin-top:26px">Últimas jornadas</h2><div class="list">${rsAll.slice(0,10).map(r=>regRow(r,{click:true})).join('')}</div>`}
 function vRevisiones(){
  const u=S.u,tab=S.f.tab||'pend';
  const all=regs.filter(r=>r.rev&&supervises(u,r.u));const rs=all.filter(r=>tab==='pend'?!r.revOk:r.revOk);
@@ -734,29 +790,30 @@ function vFacturas(){
  const f=S.f,mes=f.mes||'2026-11',est=f.est||'';
  const list=facturas.filter(x=>x.mes===mes&&(!est||x.estado===est));
  const all=facturas.filter(x=>x.mes===mes);const sum=k=>all.filter(x=>!k||x.estado===k).reduce((a,x)=>a+x.monto,0);
- return `<div class="head"><div><div class="eyebrow">Facturación a familias</div><h1>Facturas de ${ymTxt(mes)}</h1><p class="muted">Montos de ejemplo: horas aprobadas × tarifa del caso.</p></div><button class="btn" data-a="newFact">${ico('plus',18)} Cargar factura</button></div>
- <div class="fbar">${chips('mes','Mes',[['2026-11','Noviembre'],['2026-10','Octubre']],mes)}${chips('est','Estado',[['','Todas'],['pendiente','Pendientes'],['enviado','Comprobante recibido'],['pagada','Pagadas']],est)}</div>
+ return `<div class="head"><div><div class="eyebrow">Facturación a familias</div><h1>Facturas de ${ymTxt(mes)}</h1><p class="muted">Tocá una factura para verla, revisar el comprobante, confirmarla o editarla.</p></div><button class="btn" data-a="newFact">${ico('plus',18)} Cargar factura</button></div>
+ <div class="fbar">${chips('mes','Mes',[['2026-11','Noviembre'],['2026-10','Octubre']],mes)}${chips('est','Estado',[['','Todas'],['enviado','Comprobante recibido'],['pendiente','Pendientes'],['pagada','Pagadas']],est)}</div>
  <div class="grid g4" style="margin-bottom:18px"><div class="card stat"><div class="n">${money(sum())}</div><div class="l">facturado · ${all.length} facturas</div></div><div class="card stat"><div class="n">${money(sum('pagada'))}</div><div class="l">cobrado</div></div><div class="card stat"><div class="n" style="color:#7a5310">${all.filter(x=>x.estado==='enviado').length}</div><div class="l">comprobantes por confirmar</div></div><div class="card stat"><div class="n">${money(sum('pendiente'))}</div><div class="l">pendiente de pago</div></div></div>
- <div class="list">${list.slice(0,120).map(x=>{const c=C[x.c];return `<div class="rrow"><div class="rmain"><b>${esc(c.fam.n)}</b><span>${x.id} · ${esc(c.p)} · ${hdec(x.horas)} h · vence ${fd(x.venc)}</span>${x.comp?`<span>📎 ${esc(x.comp.archivo)}</span>`:''}</div><div class="rend"><b>${money(x.monto)}</b><span class="chip ${estF[x.estado][1]}">${estF[x.estado][0]}</span></div>${x.estado==='enviado'?`<button class="btn sm" data-a="factPaid" data-id="${x.id}">Confirmar</button>`:''}</div>`}).join('')||'<div class="card empty">Sin facturas con estos filtros.</div>'}</div>`}
+ <div class="list">${list.slice(0,150).map(x=>{const c=C[x.c];return `<div class="rrow click" data-a="viewFact" data-id="${x.id}" role="button" tabindex="0"><div class="rmain"><b>${esc(c.fam.n)}</b><span>${x.id} · ${esc(c.p)} · ${hdec(x.horas)} h · vence ${fd(x.venc)}</span>${x.comp?`<span>📎 Comprobante del ${fd(x.comp.fecha)}</span>`:''}</div><div class="rend"><b>${money(x.monto)}</b><span class="chip ${estF[x.estado][1]}">${estF[x.estado][0]}</span></div></div>`}).join('')||'<div class="card empty">Sin facturas con estos filtros.</div>'}</div>`}
 function vInstancias(){
  const u=S.u,f=S.f;let list=myInsts(u);if(f.tipo)list=list.filter(n=>n.tipo===f.tipo);
  const canCreate=isCoord(u)||isAdmin(u);
  return `<div class="head"><div><div class="eyebrow">Covisiones, capacitaciones, talleres y reuniones</div><h1>Instancias grupales</h1><p class="muted">Son horas pagas: se suman a cada persona que asistió${isAdmin(u)?'':', una vez que administración las aprueba'}.${!canCreate?` En noviembre sumaste <b>${hfmt(instMin(u.id,'2026-11'))}</b>.`:''}</p></div>${canCreate?`<button class="btn" data-a="newInst">${ico('plus',18)} Registrar instancia</button>`:''}</div>
  ${chips('tipo','',[['','Todas'],['Covisión','Covisiones'],['Capacitación','Capacitaciones'],['Taller','Talleres'],['Reunión','Reuniones']],f.tipo||'')}
- <div class="grid g3" style="margin-top:8px">${list.slice(0,60).map(n=>{const me=n.asist.includes(u.id);return `<article class="card case" data-a="viewInst" data-id="${n.id}" tabindex="0" role="button">
-  <div class="row" style="justify-content:space-between"><span class="chip">${esc(n.tipo)}</span>${n.ok?'<span class="chip ok">Horas aprobadas</span>':'<span class="chip gray">Por aprobar</span>'}</div>
+ <div class="grid g3" style="margin-top:8px">${list.slice(0,60).map(n=>{const me=n.asist.includes(u.id),ed=isAdmin(u)||n.coord===u.id;return `<article class="card case" data-a="viewInst" data-id="${n.id}" tabindex="0" role="button">
+  <div class="row" style="justify-content:space-between"><span class="chip">${esc(n.tipo)}</span><span class="row">${n.ok?'<span class="chip ok">Horas aprobadas</span>':'<span class="chip gray">Por aprobar</span>'}${ed?ibtn('editInst',n.id,'edit','Editar instancia'):''}</span></div>
   <h3>${esc(n.tema)}</h3>
   <div class="facts sm"><span>${ico('jornadas',16)}${fd(n.fecha)} · ${n.inn}–${n.out}</span><span>${ico('user',16)}${esc(U[n.coord].n)} · ${esc(n.mod)}</span></div>
   <div class="cfoot"><span><b>${hfmt(dur(n))}</b> c/u · ${n.asist.length} asistentes</span>${!canCreate?(me?'<span class="st ok">Asististe</span>':'<span class="st pe">No asististe</span>'):''}</div>
  </article>`}).join('')||'<div class="card empty">No hay instancias.</div>'}</div>`}
 function vBiblio(){
- const u=S.u,q=(S.f.q||'').toLowerCase(),cat=S.f.cat||'';
+ const u=S.u,q=(S.f.q||'').toLowerCase(),cat=S.f.cat||'',adm=isAdmin(u);
  const vis=biblio.filter(b=>canSeeDoc(u,b));const cats=[...new Set(vis.map(b=>b.cat))];
  const list=vis.filter(b=>(!cat||b.cat===cat)&&(!q||(b.t+' '+b.cat).toLowerCase().includes(q)));
- return `<div class="head"><div><div class="eyebrow">Documentación</div><h1>Biblioteca</h1><p class="muted">Materiales, plantillas, manuales y libros.</p></div>${isAdmin(u)||isCoord(u)?`<button class="btn" data-a="newDoc">${ico('plus',18)} Subir documento</button>`:''}</div>
+ return `<div class="head"><div><div class="eyebrow">Documentación</div><h1>Biblioteca</h1><p class="muted">Materiales, plantillas, manuales y libros.</p></div>${adm||isCoord(u)?`<button class="btn" data-a="newDoc">${ico('plus',18)} Subir documento</button>`:''}</div>
  <div class="search">${ico('biblio',18)}<input data-f="q" value="${esc(S.f.q||'')}" placeholder="Buscar un material" aria-label="Buscar en la biblioteca"></div>
  ${chips('cat','',[['','Todo ('+vis.length+')'],...cats.map(c=>[c,c])],cat)}
- <div class="list" style="margin-top:8px">${list.map(b=>`<div class="rrow click" data-a="dl" data-id="${b.id}" role="button" tabindex="0"><div class="dbox doc">${ico('doc',20)}</div><div class="rmain"><b>${esc(b.t)}</b><span>${esc(b.cat)} · ${esc(b.tipo)}${b.niv.length<3?' · solo '+b.niv.map(n=>roleName[n].toLowerCase()).join(' y '):''}</span></div><div class="rend"><span class="st">Abrir</span></div></div>`).join('')||'<div class="card empty">No hay documentos con esa búsqueda.</div>'}</div>`}
+ <div class="list" style="margin-top:8px">${list.map(b=>`<div class="rrow"><div class="dbox doc">${ico('doc',20)}</div><div class="rmain"><b>${esc(b.t)}</b><span>${esc(b.cat)} · ${esc(b.tipo)}${b.niv.length<3?' · solo '+b.niv.map(n=>roleName[n].toLowerCase()).join(' y '):''}</span></div>
+  <div class="row" style="flex-wrap:nowrap;gap:6px">${ibtn('dl',b.id,'eye','Abrir')}${adm?ibtn('editDoc',b.id,'edit','Editar')+ibtn('askDel',b.id,'del','Eliminar','del" data-k="doc'):''}</div></div>`).join('')||'<div class="card empty">No hay documentos con esa búsqueda.</div>'}</div>`}
 function vPanel(){
  const u=S.u,mes=regs.filter(r=>inMonth(r,'2026-11'));const mm=mes.reduce((a,r)=>a+dur(r),0);
  const esc_=cases.filter(c=>c.tipo==='Escuela').length;
@@ -774,16 +831,33 @@ function vPanel(){
  <h2 style="margin:30px 0 12px">Últimas alertas</h2>${openRevs(u).slice(0,4).map(r=>entry(r,{showCase:true})).join('')||'<div class="card empty">Sin alertas abiertas.</div>'}`}
 
 function vReportes(){
- const ym=S.f.mes||'2026-11';const rs=regs.filter(r=>inMonth(r,ym));
+ const f=S.f,ym=f.mes||'2026-11',rt=f.rt||'res';
+ const tabs=`<div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${rt==='res'}" data-a="setf" data-k="rt" data-v="res">${ico('reportes',18)} Resumen por persona</button><button role="tab" aria-selected="${rt==='det'}" data-a="setf" data-k="rt" data-v="det">${ico('jornadas',18)} Detalle por día</button></div>`;
+ if(rt==='det')return vAuditoria(ym,tabs);
+ const rs=regs.filter(r=>inMonth(r,ym));
  const rows=users.filter(x=>x.role==='acomp'||x.role==='coord').map(p=>{const m=rs.filter(r=>r.u===p.id);return{p,j:m.length,ok:m.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),pe:m.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),ins:instMin(p.id,ym,true),cs:ownCases(p).length}}).filter(x=>x.j||x.ins).sort((a,b)=>(b.ok+b.ins)-(a.ok+a.ins));
  const T=rows.reduce((a,x)=>({j:a.j+x.j,ok:a.ok+x.ok,pe:a.pe+x.pe,ins:a.ins+x.ins}),{j:0,ok:0,pe:0,ins:0});
  S._csv=['Colaborador;Rol;Coordinación;Casos;Jornadas;Horas jornada aprobadas;Horas instancias aprobadas;Total a liquidar;Horas pendientes',...rows.map(x=>[x.p.n,roleName[x.p.role],x.p.coord?U[x.p.coord].n:'',x.cs,x.j,hdec(x.ok),hdec(x.ins),hdec(x.ok+x.ins),hdec(x.pe)].join(';'))].join('\n');
- return `<div class="head"><div><div class="eyebrow">Gestión de pagos</div><h1>Horas por colaborador · ${ymTxt(ym)}</h1><p class="muted">${T.j} jornadas · ${hdec(T.ok)} h de jornada y ${hdec(T.ins)} h de instancias aprobadas · ${hdec(T.pe)} h pendientes</p></div><button class="btn" data-a="copyCsv">Copiar como CSV</button></div>
- <div class="filters">${sel('mes','Mes',monthOpts.slice(1),ym)}</div>
- <div class="card scroll tw"><table class="tbl stack"><thead><tr><th>Colaborador</th><th>Coordinación</th><th class="num">Casos</th><th class="num">Jornadas</th><th class="num">Jornada (h)</th><th class="num">Instancias (h)</th><th class="num">Total a liquidar</th><th class="num">Pendientes</th></tr></thead><tbody>
- ${rows.map(x=>`<tr class="click" data-a="openPerson" data-id="${x.p.id}"><td><b>${esc(x.p.n)}</b>${x.p.role==='coord'?' <span class="chip">Coord.</span>':''}</td><td>${x.p.coord?esc(U[x.p.coord].n):'—'}</td><td class="num">${x.cs}</td><td class="num">${x.j}</td><td class="num">${hdec(x.ok)}</td><td class="num">${x.ins?hdec(x.ins):'—'}</td><td class="num"><b>${hdec(x.ok+x.ins)}</b></td><td class="num">${x.pe?hdec(x.pe):'—'}</td></tr>`).join('')}
- </tbody></table></div>`}
-
+ return `<div class="head"><div><div class="eyebrow">Gestión de pagos</div><h1>Horas · ${ymTxt(ym)}</h1><p class="muted">${T.j} jornadas · ${hdec(T.ok)} h de jornada y ${hdec(T.ins)} h de instancias aprobadas · ${hdec(T.pe)} h pendientes</p></div><button class="btn" data-a="copyCsv">Copiar como CSV</button></div>
+ ${tabs}${chips('mes','',[['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']],ym)}
+ <div class="list" style="margin-top:8px">${rows.map(x=>`<div class="rrow click" data-a="audit" data-id="${x.p.id}" data-v="${ym}" role="button" tabindex="0">${av(x.p)}<div class="rmain"><b>${esc(x.p.n)}</b><span>${x.p.role==='coord'?'Coordinación':'Coord. '+esc(U[x.p.coord].n)} · ${x.j} jornadas · ${hdec(x.ok)} h jornada${x.ins?' + '+hdec(x.ins)+' h instancias':''}${x.pe?' · '+hdec(x.pe)+' h pendientes':''}</span></div><div class="rend"><b>${hdec(x.ok+x.ins)} h</b><span class="st">a liquidar</span></div></div>`).join('')}</div>`}
+function vAuditoria(ym,tabs){
+ const f=S.f,p=f.p||'',est=f.est||'',tipo=f.tipo||'';
+ const people=users.filter(x=>x.role==='acomp'||x.role==='coord').sort((a,b)=>a.n.localeCompare(b.n));
+ let items=[];
+ if(tipo!=='inst')regs.filter(r=>inMonth(r,ym)&&(!p||r.u===p)&&(!est||(est==='ok'?r.ok:!r.ok))).forEach(r=>items.push({d:r.d,k:'r',x:r,m:dur(r)}));
+ if(tipo!=='jor')insts.filter(n=>n.fecha.startsWith(ym)&&(!p||n.asist.includes(p)||n.coord===p)&&(!est||(est==='ok'?n.ok:!n.ok))).forEach(n=>items.push({d:n.fecha,k:'n',x:n,m:dur(n)*(p?1:n.asist.length+1)}));
+ items.sort((a,b)=>b.d.localeCompare(a.d)||(a.k==='r'&&b.k==='r'?a.x.inn.localeCompare(b.x.inn):0));
+ const tot=items.reduce((a,i)=>a+i.m,0);
+ S._csv=['Fecha;Tipo;Colaborador;Caso / instancia;Entrada;Salida;Horas;Lugar;Estado;Aprobado por',...items.map(i=>i.k==='r'?[i.d,'Jornada',U[i.x.u].n,C[i.x.c].p,i.x.inn,i.x.out,hdec(i.m),i.x.cambio||C[i.x.c].lugar,i.x.ok?'Aprobada':'Pendiente',i.x.okBy?U[i.x.okBy].n:''].join(';'):[i.d,'Instancia',p?U[p].n:'Todos los asistentes ('+(i.x.asist.length+1)+')',i.x.tipo+': '+i.x.tema,i.x.inn,i.x.out,hdec(i.m),i.x.mod,i.x.ok?'Aprobada':'Pendiente',i.x.ok?'Administración':''].join(';'))].join('\n');
+ let html='',cur='';const shown=items.slice(0,300);
+ shown.forEach(i=>{if(i.d!==cur){cur=i.d;const day=items.filter(z=>z.d===cur);html+=`<div class="dayhead"><span>${fd(cur)}</span><span>${day.length} ${day.length===1?'registro':'registros'} · ${hfmt(day.reduce((a,z)=>a+z.m,0))}</span></div>`}
+  if(i.k==='r'){const r=i.x;html+=`<div class="rrow click" data-a="openCase" data-id="${r.c}" role="button" tabindex="0">${p?'':av(U[r.u])}<div class="rmain"><b>${p?esc(C[r.c].p):esc(U[r.u].n)}</b><span>${p?'':esc(C[r.c].p)+' · '}${r.inn}–${r.out}${r.cambio?' · <span class="amb2">'+esc(r.cambio)+'</span>':''}${r.ok&&r.okBy?' · aprobó '+esc(U[r.okBy].n):''}</span></div><div class="rend"><b>${hfmt(i.m)}</b>${stBadge(r)}</div></div>`}
+  else html+=instRow(i.x,{coord:true})});
+ return `<div class="head"><div><div class="eyebrow">Auditoría de horas</div><h1>Detalle por día · ${ymTxt(ym)}</h1><p class="muted">${items.length} registros · ${hfmt(tot)}${p?' · '+esc(U[p].n):''}</p></div><button class="btn" data-a="copyCsv">Copiar como CSV</button></div>
+ ${tabs}<div class="fbar">${chips('mes','Mes',[['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']],ym)}${chips('est','Estado',[['','Todo'],['ok','Aprobadas'],['pend','Pendientes']],est)}${chips('tipo','Tipo',[['','Jornadas e instancias'],['jor','Solo jornadas'],['inst','Solo instancias']],tipo)}</div>
+ <div class="filters">${sel('p','Colaborador',[['','Todo el equipo'],...people.map(x=>[x.id,x.n])],p)}</div>
+ <div class="list">${html||'<div class="card empty">Sin registros con estos filtros.</div>'}</div>${items.length>300?`<p class="muted small">Mostrando 300 de ${items.length}. Elegí un colaborador para ver todo su detalle, o copiá el CSV completo.</p>`:''}`}
 function vDocs(){
  return `<button class="btn ghost sm" data-a="back">← Volver</button><div class="doc" style="margin-top:14px">
  <div class="eyebrow">Versión ${DOCS.version}</div><h1>Documentación del prototipo</h1>
@@ -803,7 +877,10 @@ function vDocs(){
  <li>Ningún comentario ni informe llega a la familia salvo que coordinación o administración lo comparta. Un comentario con revisión pendiente no se puede publicar.</li>
  <li>Fichas: coordinación solicita cambios (se guarda antes y después + motivo); administración aprueba, rechaza o edita directo.</li>
  <li>Facturas: administración las carga por caso y mes; la familia envía el comprobante; administración confirma el pago.</li>
- <li>Biblioteca: cada documento tiene niveles de acceso (acompañante, coordinación, administración).</li>
+ <li>Biblioteca: cada documento tiene niveles de acceso (acompañante, coordinación, administración). Administración edita y elimina.</li>
+ <li>Altas y acceso: administración crea casos e invita colaboradores y familias por email. Cada persona entra con Google, con un link al email o con la contraseña que crea al aceptar la invitación. Administración nunca define contraseñas.</li>
+ <li>Recibos de sueldo: administración los sube por mes, en forma masiva (se asignan por el nombre del archivo) o de a uno. Cada colaborador ve solo los suyos.</li>
+ <li>Auditoría: el detalle por día muestra cada jornada e instancia con horario, estado y quién la aprobó, y se exporta a CSV.</li>
  <li>Seguimiento de coordinación y evaluación de cierre: privados, solo coordinación del acompañante y administración.</li></ul>
  <h3>Modelo de datos (propuesto para el producto real)</h3><ul>
  <li><b>usuarios</b>: id, nombre, email, rol, coordinador_id</li>
@@ -813,6 +890,8 @@ function vDocs(){
  <li><b>solicitudes_ficha</b>: id, caso_id, pedido_por, fecha, cambios[{campo, antes, después}], motivo, estado, resuelto_por</li>
  <li><b>facturas</b>: id, caso_id, mes, horas, monto, emisión, vencimiento, archivo, estado, comprobante{archivo, fecha, nota}</li>
  <li><b>instancias</b>: id, tipo, fecha, inicio, fin, modalidad, tema, actividad, coordinador_id, asistentes[], comentario_por_asistente{}, comentario_general, aprobada</li>
+ <li><b>recibos</b>: id, usuario_id, mes, archivo, subido_por, fecha, visto</li>
+ <li><b>invitaciones</b>: email, rol, caso_id (familias), estado, enviada, aceptada</li>
  <li><b>documentos</b>: id, categoría, título, tipo, niveles[], archivo, subido_por, fecha</li>
  <li><b>notas_coordinación</b> y <b>evaluaciones_cierre</b>: por acompañante, privadas</li></ul>
  <h3>Para pasar a producción</h3><ul>
@@ -822,6 +901,24 @@ function vDocs(){
  <h3>Historial de cambios</h3>
  <div class="card scroll tw"><table class="tbl stack"><thead><tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr></thead><tbody>${DOCS.changelog.map(([v,d,t])=>`<tr><td>${v}</td><td style="white-space:nowrap">${d}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></div></div>`}
 
+function vRecibos(){
+ const u=S.u;
+ if(!isAdmin(u)){const mine=recibos.filter(x=>x.u===u.id).sort((a,b)=>b.mes.localeCompare(a.mes));
+  return `<div class="head"><div><div class="eyebrow">Pagos</div><h1>Mis recibos</h1><p class="muted">Tus recibos de sueldo, a medida que administración los sube.</p></div></div>
+  <div class="list">${mine.map(x=>`<div class="rrow"><div class="dbox doc">${ico('recibos',20)}</div><div class="rmain"><b>Recibo de ${ymTxt(x.mes)}</b><span>Subido el ${fdl(x.fecha)}${x.visto?'':' · <b class="hh" style="color:var(--teal)">Nuevo</b>'}</span></div><div class="row" style="flex-wrap:nowrap;gap:6px">${ibtn('viewRec',x.id,'eye','Ver recibo')}</div></div>`).join('')||'<div class="card empty">Todavía no hay recibos.</div>'}</div>`}
+ const ym=S.f.mes||'2026-11',q=(S.f.q||'').toLowerCase(),est=S.f.est||'';
+ const people=users.filter(x=>x.role==='acomp'||x.role==='coord').sort((a,b)=>a.n.localeCompare(b.n));
+ const has=id=>recibos.find(x=>x.u===id&&x.mes===ym);const n=people.filter(p=>has(p.id)).length;
+ const list=people.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!est||(est==='ok'?has(p.id):!has(p.id))));
+ return `<div class="head"><div><div class="eyebrow">Pagos al equipo</div><h1>Recibos de sueldo · ${ymTxt(ym)}</h1><p class="muted">${n} de ${people.length} cargados. Cada colaborador ve solo los suyos.</p></div><button class="btn" data-a="bulkRec" data-v="${ym}">${ico('upload',18)} Carga masiva</button></div>
+ <div class="sbar" style="margin:0 0 14px"><i class="b1" style="width:${n/people.length*100}%"></i></div>
+ <div class="fbar">${chips('mes','Mes',[['2026-11','Noviembre'],['2026-10','Octubre']],ym)}${chips('est','Estado',[['','Todos'],['falta','Faltan'],['ok','Cargados']],est)}</div>
+ <div class="search">${ico('user',18)}<input data-f="q" value="${esc(S.f.q||'')}" placeholder="Buscar colaborador" aria-label="Buscar colaborador"></div>
+ <div class="list">${list.map(p=>{const r=has(p.id);return `<div class="rrow">${av(p)}<div class="rmain"><b>${esc(p.n)}</b><span>${r?`📎 ${esc(r.archivo)}${r.visto?' · visto':' · no visto'}`:'Sin recibo'}</span></div>
+  <div class="row" style="flex-wrap:nowrap;gap:6px">${r?ibtn('viewRec',r.id,'eye','Ver recibo')+ibtn('askDel',r.id,'del','Eliminar recibo','del" data-k="rec'):`<button class="btn sm ghost" data-a="upRec" data-id="${p.id}" data-v="${ym}">${ico('upload',16)} Subir</button>`}</div></div>`}).join('')}</div>`}
+function matchRec(f){const s=' '+slug(f).replace(/\./g,' ')+' ';const ppl=users.filter(x=>x.role==='acomp'||x.role==='coord');
+ let m=ppl.filter(p=>slug(p.n).split('.').every(t=>s.includes(' '+t+' ')));if(m.length===1)return m[0].id;
+ m=ppl.filter(p=>{const t=slug(p.n).split('.');return s.includes(' '+t[t.length-1]+' ')});return m.length===1?m[0].id:''}
 /* ============ portal familias ============ */
 function vFamilia(){
  const u=S.u,c=C[u.caso],o=U[c.owner],co=coordOf(c),tab=S.f.tab||'perfil';
@@ -849,27 +946,23 @@ function vLogin(){
  const coordP='c1',acompP=users.find(x=>x.role==='acomp'&&x.coord==='c1'&&ownCases(x).length===3)?.id||'p1';
  const famP=cases.filter(c=>c.grupo==='nino'&&c.tipo==='Escuela'&&informes.some(i=>i.c===c.id&&i.fam)&&facturas.some(f=>f.c===c.id&&f.estado==='pendiente')).sort((a,b)=>regs.filter(r=>r.c===b.id&&r.pub).length-regs.filter(r=>r.c===a.id&&r.pub).length)[0]?.famUser||cases[0].famUser;
  const ps=S.tab==='equipo'?[['a1','Administración'],[coordP,'Coordinación'],[acompP,'Acompañante']]:[[famP,'Familia de '+C[U[famP].caso].p]];
+ const ill=`<img class="illimg" src="assets/acompanando.webp" alt="Ilustración: personas con distintas emociones y el texto acompañando ando">`;
  return `<div class="login">
- <div><div class="logo" style="font-size:44px">pacto<small></small></div>
-  <h1 style="margin-top:26px">Acompañando procesos, <span class="hl">ahora en red.</span></h1>
+ <div>${logoImg('logoimg big')}
+  <h1 style="margin-top:22px">Acompañando procesos, <span class="hl">ahora en red.</span></h1>
   <p class="muted lead" style="font-size:18px;max-width:46ch">El portal donde el equipo registra cada jornada y las familias siguen el proceso de quien acompañamos.</p>
-  <div class="illus" aria-hidden="true">${illus()}</div></div>
+  <div class="d-only">${ill}</div></div>
  <div class="card" style="padding:28px;border-radius:28px">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab==='equipo'}" data-a="tab" data-v="equipo">Portal Equipo</button><button role="tab" aria-selected="${S.tab==='familias'}" data-a="tab" data-v="familias">Portal Familias</button></div>
+  <button class="gbtn" data-a="google">${GOOGLE} Continuar con Google</button>
+  <div class="or">o con tu email</div>
   <form id="lf" style="display:grid;gap:12px"><label class="fl">Email<input type="email" id="lmail" autocomplete="off" placeholder="${S.tab==='equipo'?'nombre@pactored.uy':'tu@email.com'}"></label>
   <label class="fl">Contraseña<input type="password" id="lpass" autocomplete="off" placeholder="••••••••"></label>
   <button class="btn" type="submit" style="justify-content:center">Ingresar</button></form>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="linkb small" data-a="magic">Recibir un link de acceso por email</button><button class="linkb small" data-a="magic">Olvidé mi contraseña</button></div>
   <div class="sec"><h4>Prototipo: entrá directo como…</h4>${ps.map(([id,lab])=>`<button class="persona" data-a="login" data-id="${id}">${av(U[id])}<span><b>${esc(U[id].n)}</b><br><span class="small muted">${esc(lab)}</span></span></button>`).join('')}</div>
-  <p class="hand" style="margin:18px 0 0;text-align:center;font-size:24px">¿Y si hacemos un pacto?</p>
- </div></div><div class="foot"><span class="muted">Prototipo v${DOCS.version} · datos ficticios ·</span> <button data-a="docs">Documentación</button></div>`}
-function illus(){return `<svg viewBox="0 0 520 470" width="100%" height="100%">
- <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fdf6ea"/></linearGradient></defs>
- <ellipse cx="270" cy="440" rx="210" ry="16" fill="rgba(34,64,60,.08)"/>
- <g transform="rotate(-4 260 240)"><rect x="90" y="40" width="340" height="390" rx="26" fill="url(#gb)" stroke="rgba(34,64,60,.12)"/>
- <rect x="230" y="22" width="80" height="34" rx="6" fill="#F6BD4F" opacity=".85"/>
- <text x="120" y="100" font-family="Fraunces,serif" font-size="26" fill="#22403C">Bitácora</text>
- ${[0,1,2,3].map(i=>`<g transform="translate(120 ${130+i*70})"><rect width="280" height="56" rx="14" fill="${i===2?'rgba(196,85,47,.1)':'rgba(153,223,204,.35)'}"/><rect x="0" y="10" width="4" height="36" rx="2" fill="${i===2?'#C4552F':'#297881'}"/><rect x="18" y="14" width="${[120,90,140,100][i]}" height="9" rx="4" fill="#22403C" opacity=".75"/><rect x="18" y="32" width="${[220,180,200,160][i]}" height="7" rx="3.5" fill="#22403C" opacity=".25"/><circle cx="256" cy="28" r="${i===2?8:0}" fill="#C4552F"/></g>`).join('')}
- </g><text x="300" y="462" font-family="Caveat,cursive" font-size="28" fill="#22403C" transform="rotate(-3 300 462)">cada jornada cuenta</text></svg>`}
+ </div>
+ <div class="m-only illm">${ill}</div></div><div class="foot"><span class="muted">Prototipo v${DOCS.version} · datos ficticios ·</span> <button data-a="docs">Documentación</button></div>`}
 
 /* ============ modales ============ */
 const ov=(title,inner,sub='')=>`<div class="ov" data-a="closeOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">${title}</h2>${sub?`<p class="muted small" style="margin:4px 0 0">${sub}</p>`:''}${inner}</div></div>`;
@@ -877,19 +970,69 @@ const btns=(ok='Guardar')=>`<div class="row" style="justify-content:flex-end"><b
 function modal(){
  const m=S.modal;if(!m)return '';const u=S.u;
  if(m.type==='more'){const prim=mobPrimary(u);return `<div class="ov" data-a="closeOv"><div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Más secciones</h2><div class="moregrid">${navItems().filter(([k])=>!prim.includes(k)).map(([k,t])=>`<button data-a="navb" data-v="${k}">${ico(k,24)}<span>${t}</span>${badge(k)}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-a="closeM">Cerrar</button></div></div></div>`}
+ if(m.type==='confirm')return ov(esc(m.title),`<p style="margin:12px 0 18px">${esc(m.msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-a="closeM">Cancelar</button><button class="btn warn" data-a="doDel" data-k="${m.k}" data-id="${m.id}">Eliminar</button></div>`);
+ if(m.type==='google')return ov('Continuar con Google',`<p style="margin:12px 0">En el portal real se abre la ventana de Google para elegir la cuenta. Si el email de esa cuenta fue invitado por Pacto, entra directo a su portal; si no, ve un aviso para pedir acceso.</p><p class="small muted">No hace falta crear ni recordar otra contraseña. Funciona igual para el equipo y para las familias.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="closeM">Entendido</button></div>`);
+ if(m.type==='magic')return ov('Acceso por email',`<form id="magicf"><p class="small muted" style="margin:8px 0 0">Te mandamos un link para entrar sin contraseña, o para crear una nueva.</p><label>Email<input type="email" id="mgm" required placeholder="tu@email.com"></label>${btns('Enviar link')}</form>`);
+ if(m.type==='newCase'){const opts=users.filter(x=>x.role==='acomp'||x.role==='coord').sort((a,b)=>a.n.localeCompare(b.n));
+  return ov('Nuevo caso',`<form id="casef">
+  <h4 class="fsec">Acompañado</h4>
+  <div class="two2"><label>Nombre y apellido<input id="nc_p" required></label><label>Edad<input id="nc_e" type="number" min="1" max="110" required></label></div>
+  <label>Condición / motivo<input id="nc_cond" placeholder="Ej.: TEA (nivel 1)"></label>
+  <div class="two2"><label>Modalidad<select id="nc_tipo"><option>Escuela</option><option>Liceo</option><option>Domicilio</option></select></label><label>Lugar habitual<input id="nc_lugar" placeholder="Ej.: Escuela Nº 120 · Pocitos"></label></div>
+  <fieldset class="days"><legend>Días</legend>${[1,2,3,4,5,6].map(d=>`<label class="check"><input type="checkbox" class="nc_dia" value="${d}"> ${DIAS[d]}</label>`).join('')}</fieldset>
+  <div class="two2"><label>Inicio<input type="time" id="nc_ini" value="08:00"></label><label>Fin<input type="time" id="nc_fin" value="12:00"></label></div>
+  <label>Acompañante asignado<select id="nc_owner">${opts.map(p=>`<option value="${p.id}">${esc(p.n)} · ${p.role==='coord'?'Coordinación':ownCases(p).length+' casos'}</option>`).join('')}</select></label>
+  <label>Info clave (una por línea)<textarea id="nc_clave" style="min-height:70px"></textarea></label>
+  <label>Objetivos (uno por línea)<textarea id="nc_obj" style="min-height:70px"></textarea></label>
+  <div class="two2"><label>Tarifa por hora ($)<input type="number" id="nc_tar" value="620"></label><label>Fecha de inicio<input type="date" id="nc_ini_d" value="${TODAY}"></label></div>
+  <h4 class="fsec">Familia</h4>
+  <div class="two2"><label>Nombre y apellido<input id="nc_fn" required></label><label>Vínculo<input id="nc_fr" placeholder="madre, padre, hija…"></label></div>
+  <div class="two2"><label>Email<input id="nc_fm" type="email" required></label><label>Celular<input id="nc_ft" placeholder="09X XXX XXX"></label></div>
+  <label class="check"><input type="checkbox" id="nc_inv" checked> <span><b>Invitar a la familia al portal</b><br><span class="small muted">Le llega un email para entrar con Google o crear su contraseña.</span></span></label>
+  ${btns('Crear caso')}</form>`)}
+ if(m.type==='invite'||m.type==='editPerson'){const p=m.type==='editPerson'?U[m.id]:{n:'',mail:'',tel:'',prof:'',role:'acomp',coord:'c1'};
+  return ov(m.type==='invite'?'Invitar colaborador':'Editar datos',`<form id="personf">
+  <label>Nombre y apellido<input id="pp_n" required value="${esc(p.n)}"></label>
+  <div class="two2"><label>Email<input id="pp_m" type="email" required value="${esc(p.mail)}"></label><label>Celular<input id="pp_t" value="${esc(p.tel)}" placeholder="09X XXX XXX"></label></div>
+  <label>Profesión<input id="pp_p" value="${esc(p.prof)}" placeholder="Ej.: Estudiante de Psicología"></label>
+  ${p.role==='admin'?'':`<div class="two2"><label>Rol<select id="pp_r"><option value="acomp" ${p.role==='acomp'?'selected':''}>Acompañante</option><option value="coord" ${p.role==='coord'?'selected':''}>Coordinación</option></select></label><label>Coordinación a cargo<select id="pp_c">${users.filter(isCoord).map(c=>`<option value="${c.id}" ${p.coord===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</select></label></div>`}
+  ${btns(m.type==='invite'?'Enviar invitación':'Guardar')}</form>`,m.type==='invite'?'Le llega un email para entrar con Google o crear su contraseña.':'')}
+ if(m.type==='viewFact'){const x=facturas.find(f=>f.id===m.id),c=C[x.c];
+  return ov(`Factura ${x.id}`,`<div class="row" style="margin-top:10px"><span class="chip ${estF[x.estado][1]}">${estF[x.estado][0]}</span></div>
+  ${kv([['Familia',esc(c.fam.n)],['Acompañado',esc(c.p)],['Mes',ymTxt(x.mes)],['Horas',hdec(x.horas)+' h'],['Monto','<b>'+money(x.monto)+'</b>'],['Emitida',fdl(x.emision)],['Vence',fdl(x.venc)]])}
+  <div class="row" style="margin-top:12px"><button class="btn sm ghost" data-a="preview" data-k="fact" data-id="${x.id}">${ico('eye',16)} Ver factura</button></div>
+  <div class="sec"><h4>Comprobante de pago</h4>${x.comp?`${kv([['Archivo','📎 '+esc(x.comp.archivo)],['Enviado',fdl(x.comp.fecha)],x.comp.nota&&['Nota',esc(x.comp.nota)]])}<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="preview" data-k="comp" data-id="${x.id}">${ico('eye',16)} Ver comprobante</button></div>`:'<p class="muted small" style="margin:0">La familia todavía no envió el comprobante.</p>'}${x.rechazo?`<p class="notice">Comprobante rechazado: ${esc(x.rechazo)}</p>`:''}</div>
+  <div class="row" style="justify-content:space-between;margin-top:18px"><span class="row">${ibtn('editFact',x.id,'edit','Editar factura')}${ibtn('askDel',x.id,'del','Eliminar factura','del" data-k="fact')}</span><span class="row">${x.estado==='enviado'?`<button class="btn ghost" data-a="rejComp" data-id="${x.id}">Rechazar comprobante</button><button class="btn" data-a="factPaid" data-id="${x.id}">Confirmar pago</button>`:`<button class="btn" data-a="closeM">Cerrar</button>`}</span></div>`)}
+ if(m.type==='editFact'){const x=facturas.find(f=>f.id===m.id);
+  return ov(`Editar factura ${x.id}`,`<form id="efactf"><div class="two2"><label>Monto ($)<input type="number" id="ef_m" value="${x.monto}"></label><label>Horas<input type="number" step="0.1" id="ef_h" value="${(x.horas/60).toFixed(1)}"></label></div>
+  <div class="two2"><label>Vencimiento<input type="date" id="ef_v" value="${x.venc}"></label><label>Estado<select id="ef_e">${Object.entries(estF).map(([k,[t]])=>`<option value="${k}" ${x.estado===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
+  <label>Reemplazar archivo de la factura<input type="file" id="ef_f" accept=".pdf,.jpg,.png"></label><p class="small muted" style="margin:0">Actual: 📎 ${esc(x.archivo)}</p>${btns()}</form>`)}
+ if(m.type==='rejComp')return ov('Rechazar comprobante',`<form id="rejf"><label>Motivo (lo ve la familia)<input id="rj" required placeholder="Ej.: el monto no coincide"></label>${btns('Rechazar y avisar')}</form>`);
+ if(m.type==='preview'){const x=facturas.find(f=>f.id===m.id),c=C[x.c];
+  const body=m.k==='fact'?`<div class="preview"><div class="ph">${logoImg('logoimg')}<div style="text-align:right"><b>Factura ${x.id}</b><br><span class="muted small">Emitida ${fdl(x.emision)}</span></div></div>${kv([['Cliente',esc(c.fam.n)],['Concepto','Acompañamiento de '+esc(c.p)+' · '+ymTxt(x.mes)],['Horas',hdec(x.horas)+' h × '+money(c.tarifa)],['Total','<b>'+money(x.monto)+'</b>'],['Vence',fdl(x.venc)]])}<p class="small muted" style="margin:14px 0 0">Vista previa de ejemplo. En el portal real se muestra el PDF subido.</p></div>`
+  :`<div class="preview"><div class="ph"><b>Comprobante de transferencia</b><span class="muted small">${fdl(x.comp.fecha)}</span></div>${kv([['Archivo','📎 '+esc(x.comp.archivo)],['Monto',money(x.monto)],['Nota de la familia',esc(x.comp.nota||'—')]])}<p class="small muted" style="margin:14px 0 0">Vista previa de ejemplo. En el portal real se muestra la imagen o el PDF que envió la familia.</p></div>`;
+  return ov(m.k==='fact'?'Factura':'Comprobante',body+`<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-a="viewFact" data-id="${x.id}">Volver a la factura</button></div>`)}
+ if(m.type==='viewRec'){const x=recibos.find(r=>r.id===m.id);return ov(`Recibo de ${ymTxt(x.mes)}`,`<div class="preview"><div class="ph">${logoImg('logoimg')}<div style="text-align:right"><b>Recibo de sueldo</b><br><span class="muted small">${ymTxt(x.mes)}</span></div></div>${kv([['Colaborador',esc(U[x.u].n)],['Archivo','📎 '+esc(x.archivo)],['Subido',fdl(x.fecha)+' · '+esc(U[x.by].n)]])}<p class="small muted" style="margin:14px 0 0">Vista previa de ejemplo. En el portal real se muestra el PDF del recibo.</p></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-a="closeM">Cerrar</button></div>`)}
+ if(m.type==='upRec')return ov('Subir recibo',`<form id="uprecf"><div class="default" style="margin-top:12px">${esc(U[m.id].n)} · ${ymTxt(m.mes)}</div><label>Archivo del recibo<input type="file" id="ur_f" accept=".pdf,.jpg,.png"></label>${btns('Subir')}</form>`);
+ if(m.type==='bulkRec'){const rows=S.bulk||[];const people=users.filter(x=>x.role==='acomp'||x.role==='coord').sort((a,b)=>a.n.localeCompare(b.n));const ok=rows.filter(r=>r.u).length;
+  return ov(`Carga masiva · ${ymTxt(m.mes)}`,`<p class="small muted" style="margin:8px 0 12px">Seleccioná todos los PDF juntos. El portal asigna cada archivo a su colaborador por el nombre y apellido que tenga el archivo (por ejemplo <b>Recibo noviembre - Sofía Rodríguez.pdf</b>). Revisá y corregí lo que no encuentre.</p>
+  <div class="row"><label class="btn ghost" style="cursor:pointer">${ico('upload',18)} Elegir archivos<input type="file" id="br_f" multiple accept=".pdf" hidden></label><button class="linkb small" data-a="bulkDemo">Probar con archivos de ejemplo</button></div>
+  ${rows.length?`<div class="selbar" style="margin-top:14px"><span><b>${ok}</b> de ${rows.length} archivos asignados</span></div><div class="scroll" style="max-height:44vh;overflow:auto"><table class="mtable"><tbody>${rows.map((r,i)=>`<tr><td style="width:46%"><span class="small">📎 ${esc(r.f)}</span></td><td><select class="br_sel" data-i="${i}" aria-label="Colaborador para ${esc(r.f)}"><option value="">Sin asignar</option>${people.map(p=>`<option value="${p.id}" ${r.u===p.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:''}
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-a="closeM">Cancelar</button><button class="btn" data-a="bulkSave" ${ok?'':'disabled'}>Cargar ${ok||''} recibos</button></div>`)}
  if(m.type==='supervise'){const r=regs.find(x=>x.id===m.id);return ov('Supervisión de la jornada',`<div class="entry" style="margin-top:12px"><div class="small muted">${fd(r.d)} · ${esc(U[r.u].n)} · ${esc(C[r.c].p)}</div><p>${esc(r.txt||r.obj||'Sin comentario')}</p></div><form id="supf"><label>Supervisión / devolución al acompañante<textarea id="supt" placeholder="Qué se hizo, qué se acordó, sugerencias…">${esc(r.sup)}</textarea></label>${r.rev&&!r.revOk?'<label class="check"><input type="checkbox" id="supres" checked> Marcar la revisión como resuelta</label>':''}${btns()}</form>`)}
  if(m.type==='viewInf'){const i=informes.find(x=>x.id===m.id),c=C[i.c],canShare=isAdmin(u)||(isCoord(u)&&canSeeCase(u,c));
   return ov(esc(i.titulo),`<div class="row" style="margin:10px 0 4px"><span class="chip">${esc(i.tipo)}</span>${i.profesional?`<span class="chip gray">${esc(i.profesional)}</span>`:''}${fileChip(i.archivo)}</div>
   ${kv([['Acompañado',`${esc(c.p)}, ${c.edad} años`],['Fecha',fdl(i.fecha)],['Origen',esc(i.origen)],['Cargado por',esc(U[i.autor].n)],i.participantes&&['Participantes',i.participantes.map(esc).join(' · ')]])}
   ${(i.secs||[]).map(([h,t])=>`<div class="sec"><h4>${esc(h)}</h4><p style="margin:0">${esc(t)}</p></div>`).join('')}
-  <div class="row" style="justify-content:space-between;margin-top:18px">${canShare&&isTeam(u)?`<button class="btn sm ghost" data-a="infShare" data-id="${i.id}">${i.fam?'Dejar de compartir con la familia':'Compartir con la familia'}</button>`:'<span></span>'}<button class="btn" data-a="closeM">Cerrar</button></div>`)}
- if(m.type==='newInf'){const c=C[m.caseId],canShare=isAdmin(u)||isCoord(u);
-  return ov('Cargar informe o comentario',`<form id="inff"><div class="two2"><label>Tipo<select id="it">${['Informe inicial','Informe trimestral','Informe de situación','Informe de fin de año','Reunión de equipo','Reunión previa','Devolución de profesional externo','Comentario de la institución','Comentario de la familia'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Fecha<input type="date" id="idt" value="${TODAY}" max="${TODAY}"></label></div>
-  <div class="two2"><label>Origen<select id="io"><option>Pacto</option><option>Institución</option><option>Equipo tratante</option><option>Familia</option></select></label><label>Profesional (si es externo)<input id="ip" placeholder="Ej.: fonoaudióloga, maestra"></label></div>
-  <label>Título<input id="iti" required placeholder="Ej.: Devolución de la psicomotricista"></label>
-  <label>Notas o resumen<textarea id="inn" placeholder="Lo principal del informe o de la reunión, acuerdos y próximos pasos"></textarea></label>
-  <label>Archivo (PDF, Word o imagen)<input type="file" id="if" accept=".pdf,.doc,.docx,.jpg,.png"></label>
-  ${canShare?'<label class="check"><input type="checkbox" id="ifam"> Compartir con la familia</label>':'<p class="small muted" style="margin:0">Coordinación decide si se comparte con la familia.</p>'}${btns('Guardar en el caso')}</form>`,`Queda en el historial de ${esc(c.p)}.`)}
+  <div class="row" style="justify-content:space-between;margin-top:18px"><span class="row">${isAdmin(u)?ibtn('editInf',i.id,'edit','Editar informe')+ibtn('askDel',i.id,'del','Eliminar informe','del" data-k="inf'):''}${canShare&&isTeam(u)?`<button class="btn sm ${i.fam?'ghost':''}" data-a="infShare" data-id="${i.id}">${i.fam?'Dejar de compartir':'Compartir con la familia'}</button>`:''}</span><button class="btn ghost" data-a="closeM">Cerrar</button></div>`)}
+ if(m.type==='newInf'){const c=C[m.caseId],canShare=isAdmin(u)||isCoord(u),e=m.id?informes.find(x=>x.id===m.id):{tipo:'',fecha:TODAY,origen:'Pacto',profesional:'',titulo:'',secs:[],archivo:'',fam:false};
+  const so=(v,o)=>o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+  return ov(m.id?'Editar informe':'Cargar informe o comentario',`<form id="inff"><div class="two2"><label>Tipo<select id="it">${so(e.tipo,['Informe inicial','Informe trimestral','Informe de situación','Informe de fin de año','Reunión de equipo','Reunión previa','Devolución de profesional externo','Comentario de la institución','Comentario de la familia'])}</select></label><label>Fecha<input type="date" id="idt" value="${e.fecha}" max="${TODAY}"></label></div>
+  <div class="two2"><label>Origen<select id="io">${so(e.origen,['Pacto','Institución','Equipo tratante','Familia'])}</select></label><label>Profesional (si es externo)<input id="ip" value="${esc(e.profesional||'')}" placeholder="Ej.: fonoaudióloga, maestra"></label></div>
+  <label>Título<input id="iti" required value="${esc(e.titulo)}" placeholder="Ej.: Devolución de la psicomotricista"></label>
+  <label>Notas o resumen<textarea id="inn" placeholder="Lo principal del informe o de la reunión, acuerdos y próximos pasos">${esc((e.secs||[]).map(([a,b])=>m.id&&e.secs.length>1?a+': '+b:b).join('\n\n'))}</textarea></label>
+  <label>${e.archivo?'Reemplazar archivo':'Archivo (PDF, Word o imagen)'}<input type="file" id="if" accept=".pdf,.doc,.docx,.jpg,.png"></label>${e.archivo?`<p class="small muted" style="margin:0">Actual: 📎 ${esc(e.archivo)}</p>`:''}
+  ${canShare?`<label class="check"><input type="checkbox" id="ifam" ${e.fam?'checked':''}> <span>Compartir con la familia<br><span class="small muted">Por defecto queda oculto; lo podés compartir después.</span></span></label>`:'<p class="small muted" style="margin:0">Coordinación decide si se comparte con la familia.</p>'}${btns(m.id?'Guardar cambios':'Guardar en el caso')}</form>`,`Seguimiento de ${esc(c.p)}.`)}
  if(m.type==='ficha'){const c=C[m.caseId],adm=isAdmin(u);
   return ov(adm?'Editar ficha':'Solicitar cambio de ficha',`<form id="fichaf">
   <label>Condición / motivo<input id="f_cond" value="${esc(c.cond)}"></label>
@@ -908,46 +1051,51 @@ function modal(){
   <label>Archivo de la factura<input type="file" id="ff" accept=".pdf,.jpg,.png"></label>${btns('Cargar y avisar a la familia')}</form>`,'La familia la ve en su portal, en Pagos.')}
  if(m.type==='sendComp'){const x=facturas.find(f=>f.id===m.id);
   return ov('Enviar comprobante',`<form id="compf"><div class="default" style="margin-top:12px">Factura ${x.id} · ${ymTxt(x.mes)} · <b>${money(x.monto)}</b></div><label>Comprobante de pago<input type="file" id="cf" accept=".pdf,.jpg,.png" required></label><label>Nota (opcional)<input id="cn" placeholder="Ej.: transferencia desde BROU"></label>${btns('Enviar')}</form>`)}
- if(m.type==='newInst'){const people=isAdmin(u)?users.filter(x=>x.role==='acomp'||x.role==='coord'):team(u);
-  return ov('Registrar instancia grupal',`<form id="instf"><div class="two2"><label>Tipo<select id="nt"><option>Covisión</option><option>Capacitación</option><option>Taller</option><option>Reunión</option></select></label><label>Modalidad<select id="nm"><option>Presencial</option><option>Virtual</option></select></label></div>
-  <div class="two"><label>Fecha<input type="date" id="nd" value="${TODAY}" max="${TODAY}"></label><label>Inicio<input type="time" id="ni" value="18:30"></label><label>Fin<input type="time" id="no" value="20:00"></label></div>
-  <label>Tema<input id="ntm" required placeholder="Ej.: puesta de límites"></label><label>Actividad<input id="na" placeholder="Ej.: role play por parejas"></label>
-  <fieldset class="att"><legend>Asistentes (${people.length}) <button type="button" class="linkb" data-a="attAll">Marcar todos</button></legend>${people.map(p=>`<label class="check"><input type="checkbox" class="natt" value="${p.id}"> ${esc(p.n)}</label>`).join('')}</fieldset>
-  <label>Comentarios de la sesión<textarea id="ng" placeholder="Cómo fue, temas pendientes, comentarios sobre participantes"></textarea></label>${btns('Guardar instancia')}</form>`,'Las horas se suman a cada asistente cuando administración las aprueba.')}
+ if(m.type==='newInst'){const e=m.id?insts.find(x=>x.id===m.id):{tipo:'Covisión',mod:'Presencial',fecha:TODAY,inn:'18:30',out:'20:00',tema:'',act:'',asist:[],general:'',coord:u.id};
+  const people=isAdmin(u)?users.filter(x=>x.role==='acomp'||x.role==='coord'):team(U[e.coord].role==='coord'?U[e.coord]:u);
+  const so=(v,o)=>o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+  return ov(m.id?'Editar instancia':'Registrar instancia grupal',`<form id="instf"><div class="two2"><label>Tipo<select id="nt">${so(e.tipo,['Covisión','Capacitación','Taller','Reunión'])}</select></label><label>Modalidad<select id="nm">${so(e.mod,['Presencial','Virtual'])}</select></label></div>
+  <div class="two"><label>Fecha<input type="date" id="nd" value="${e.fecha}" max="${TODAY}"></label><label>Inicio<input type="time" id="ni" value="${e.inn}"></label><label>Fin<input type="time" id="no" value="${e.out}"></label></div>
+  <label>Tema<input id="ntm" required value="${esc(e.tema)}" placeholder="Ej.: puesta de límites"></label><label>Actividad<input id="na" value="${esc(e.act)}" placeholder="Ej.: role play por parejas"></label>
+  <fieldset class="att"><legend>Asistentes (${people.length}) <button type="button" class="linkb" data-a="attAll">Marcar todos</button></legend>${people.map(p=>`<label class="check"><input type="checkbox" class="natt" value="${p.id}" ${e.asist.includes(p.id)?'checked':''}> ${esc(p.n)}</label>`).join('')}</fieldset>
+  <label>Comentarios de la sesión<textarea id="ng" placeholder="Cómo fue, temas pendientes, comentarios sobre participantes">${esc(e.general)}</textarea></label>
+  ${m.id&&isAdmin(u)?`<div class="row" style="justify-content:flex-start">${ibtn('askDel',e.id,'del','Eliminar instancia','del" data-k="inst')}<span class="small muted">Eliminar instancia</span></div>`:''}${btns(m.id?'Guardar cambios':'Guardar instancia')}</form>`,m.id?'':'Las horas se suman a cada asistente cuando administración las aprueba.')}
  if(m.type==='viewInst'){const n=insts.find(x=>x.id===m.id),canEdit=isAdmin(u)||n.coord===u.id;const vis=canEdit||isCoord(u);
   return ov(`${esc(n.tipo)}: ${esc(n.tema)}`,`${kv([['Fecha',`${fdl(n.fecha)} · ${n.inn}–${n.out}`],['Modalidad',esc(n.mod)],['Actividad',esc(n.act)],['Coordina',esc(U[n.coord].n)],['Horas c/u',hfmt(dur(n))],['Estado',n.ok?'Horas aprobadas':'Por aprobar']])}
   <div class="sec"><h4>Asistentes (${n.asist.length})</h4>${n.asist.map(id=>`<div class="row" style="margin:6px 0">${av(U[id])}<div><b>${esc(U[id].n)}</b>${canEdit&&n.com[id]?`<div class="small muted">${esc(n.com[id])}</div>`:''}</div></div>`).join('')}</div>
   ${vis&&n.general?`<div class="sec"><h4>Comentarios de la sesión</h4><p style="margin:0">${esc(n.general)}</p></div>`:''}
-  <div class="row" style="justify-content:flex-end;margin-top:16px">${isAdmin(u)&&!n.ok?`<button class="btn ghost" data-a="approveInst" data-id="${n.id}">Aprobar horas</button>`:''}<button class="btn" data-a="closeM">Cerrar</button></div>`)}
- if(m.type==='newDoc')return ov('Subir documento',`<form id="docf"><label>Título<input id="dt" required></label><div class="two2"><label>Categoría<select id="dc">${[...new Set(biblio.map(b=>b.cat))].map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label>Tipo<select id="dty"><option>PDF</option><option>Documento</option><option>Planilla</option><option>Libro</option><option>Video</option></select></label></div>
-  <fieldset class="days"><legend>Quién lo ve</legend>${[['acomp','Acompañantes'],['coord','Coordinación'],['admin','Administración']].map(([k,t])=>`<label class="check"><input type="checkbox" class="dn" value="${k}" checked> ${t}</label>`).join('')}</fieldset>
-  <label>Archivo<input type="file" id="dfile"></label>${btns('Subir')}</form>`);
+  <div class="row" style="justify-content:flex-end;margin-top:16px">${canEdit?`<button class="btn ghost" data-a="editInst" data-id="${n.id}">${ico('edit',16)} Editar</button>`:''}${isAdmin(u)&&!n.ok?`<button class="btn ghost" data-a="approveInst" data-id="${n.id}">Aprobar horas</button>`:''}<button class="btn" data-a="closeM">Cerrar</button></div>`)}
+ if(m.type==='newDoc'){const b=m.id?biblio.find(x=>x.id===m.id):{t:'',cat:'',tipo:'PDF',niv:['acomp','coord','admin']};
+  return ov(m.id?'Editar documento':'Subir documento',`<form id="docf"><label>Título<input id="dt" required value="${esc(b.t)}"></label><div class="two2"><label>Categoría<select id="dc">${[...new Set(biblio.map(x=>x.cat))].map(c=>`<option ${c===b.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Tipo<select id="dty">${['PDF','Documento','Planilla','Libro','Video'].map(x=>`<option ${x===b.tipo?'selected':''}>${x}</option>`).join('')}</select></label></div>
+  <fieldset class="days"><legend>Quién lo ve</legend>${[['acomp','Acompañantes'],['coord','Coordinación'],['admin','Administración']].map(([k,t])=>`<label class="check"><input type="checkbox" class="dn" value="${k}" ${b.niv.includes(k)?'checked':''}> ${t}</label>`).join('')}</fieldset>
+  <label>${m.id?'Reemplazar archivo':'Archivo'}<input type="file" id="dfile"></label>${btns(m.id?'Guardar cambios':'Subir')}</form>`)}
  if(m.type==='newNota')return ov('Nota de seguimiento',`<form id="notaf"><label>Situación<select id="ns"><option>Reunión 1 a 1</option><option>Falta</option><option>Informe</option><option>Consulta</option><option>Incidente</option><option>Otro</option></select></label><label>Comentario<textarea id="nx" required></textarea></label>${btns()}</form>`,'Privado: solo coordinación y administración.');
  if(m.type==='evalEdit'){const e=evals[m.id]||{};const F=[['fort','Fortalezas'],['mej','Aspectos a mejorar'],['cont','Continuidad'],['evCoord','Evaluación de la coordinación (lo que dijo el acompañante)'],['evPacto','Evaluación de Pacto'],['covis','Covisiones'],['capac','Capacitaciones'],['coment','Comentarios']];
   return ov('Evaluación de cierre 2026',`<form id="evf">${F.map(([k,l])=>`<label>${l}<textarea class="evx" data-k="${k}" style="min-height:64px">${esc(e[k]||'')}</textarea></label>`).join('')}${btns()}</form>`,esc(U[m.id].n)+' · privado')}
  // registrar jornada
- const own=ownCases(u),c=C[m.caseId]||own[0];
- return ov('Registrar jornada',`<form id="jf">
+ const E=m.editId?regs.find(x=>x.id===m.editId):null;
+ const own=E?[C[E.c]]:ownCases(u),c=C[m.caseId]||own[0];const e=E||{d:TODAY,inn:c.ini,out:c.fin,cambio:'',obj:'',act:'',part:'',sit:'',txt:'',rev:false};
+ return ov(E?'Editar jornada':'Registrar jornada',`<form id="jf">
   <label>Caso<select id="jcase">${own.map(k=>`<option value="${k.id}" ${k.id===c.id?'selected':''}>${esc(k.p)} · ${esc(k.lugar)}</option>`).join('')}</select></label>
-  <div class="two"><label>Fecha<input type="date" id="jd" value="${TODAY}" max="${TODAY}" required></label><label>Entrada<input type="time" id="ji" value="${c.ini}" required></label><label>Salida<input type="time" id="jo" value="${c.fin}" required></label></div>
-  <div class="small muted" id="hcalc">Duración: ${hfmt(toMin(c.fin)-toMin(c.ini))}</div>
+  <div class="two"><label>Fecha<input type="date" id="jd" value="${e.d}" max="${TODAY}" required></label><label>Entrada<input type="time" id="ji" value="${e.inn}" required></label><label>Salida<input type="time" id="jo" value="${e.out}" required></label></div>
+  <div class="small muted" id="hcalc">Duración: ${hfmt(toMin(e.out)-toMin(e.inn))}</div>
   <div><div style="font-weight:600;font-size:14px;margin-bottom:4px">Lugar</div><div class="default" id="jlugar">${esc(c.lugar)} <span class="muted small">(según la ficha)</span></div></div>
-  <label class="check"><input type="checkbox" id="jcam" data-a="togCam"> Hoy fue en otro lugar</label>
-  <label id="jcamw" hidden>¿Dónde fue?<input id="jcamt" placeholder="Ej.: salida didáctica al Planetario"></label>
-  <details class="more"><summary>Bitácora detallada (opcional)</summary><div style="display:grid;gap:12px;margin-top:12px">
-   <label>Objetivo del encuentro<input id="jobj" placeholder="Ej.: trabajar la comunicación funcional"></label>
-   <label>Actividades realizadas<input id="jact" placeholder="Ej.: agenda visual y sistema de fichas"></label>
-   <label>Nivel de participación<select id="jpart"><option value="">—</option>${PART.map(p=>`<option>${p}</option>`).join('')}</select></label>
-   <label>Situaciones significativas<input id="jsit" placeholder="Algo que pasó y vale la pena registrar"></label></div></details>
-  <label>Comentario de la jornada (opcional)<textarea id="jt" placeholder="Cómo estuvo, qué funcionó, algo a tener en cuenta…"></textarea></label>
-  <label class="check"><input type="checkbox" id="jrev"> <span><b>Necesita revisión</b><br><span class="small muted">Avisa a tu coordinación. No se comparte con la familia.</span></span></label>
-  ${btns('Guardar jornada')}</form>`,'Las horas quedan pendientes hasta que coordinación las apruebe.')}
+  <label class="check"><input type="checkbox" id="jcam" data-a="togCam" ${e.cambio?'checked':''}> Ese día fue en otro lugar</label>
+  <label id="jcamw" ${e.cambio?'':'hidden'}>¿Dónde fue?<input id="jcamt" value="${esc(e.cambio)}" placeholder="Ej.: salida didáctica al Planetario"></label>
+  <details class="more" ${e.obj||e.act||e.part||e.sit?'open':''}><summary>Bitácora detallada (opcional)</summary><div style="display:grid;gap:12px;margin-top:12px">
+   <label>Objetivo del encuentro<input id="jobj" value="${esc(e.obj)}" placeholder="Ej.: trabajar la comunicación funcional"></label>
+   <label>Actividades realizadas<input id="jact" value="${esc(e.act)}" placeholder="Ej.: agenda visual y sistema de fichas"></label>
+   <label>Nivel de participación<select id="jpart"><option value="">—</option>${PART.map(p=>`<option ${p===e.part?'selected':''}>${p}</option>`).join('')}</select></label>
+   <label>Situaciones significativas<input id="jsit" value="${esc(e.sit)}" placeholder="Algo que pasó y vale la pena registrar"></label></div></details>
+  <label>Comentario de la jornada (opcional)<textarea id="jt" placeholder="Cómo estuvo, qué funcionó, algo a tener en cuenta…">${esc(e.txt)}</textarea></label>
+  ${E?'':`<label class="check"><input type="checkbox" id="jrev"> <span><b>Necesita revisión</b><br><span class="small muted">Avisa a tu coordinación. No se comparte con la familia.</span></span></label>`}
+  ${btns(E?'Guardar cambios':'Guardar jornada')}</form>`,E?`${esc(U[E.u].n)} · ${esc(C[E.c].p)}`:'Las horas quedan pendientes hasta que coordinación las apruebe.')}
 
 /* ============ shell ============ */
 function userMenu(u){return S.menu?`<div class="menu" role="menu"><div class="mhd">${av(u)}<div><b>${esc(u.n)}</b><div class="small muted">${roleName[u.role]}</div></div></div><button role="menuitem" data-a="docs">${ico('doc',18)} Documentación del prototipo</button><button role="menuitem" data-a="logout">${ico('out',18)} Salir</button></div>`:''}
 function topbar(u,label,withBell){
  const nRev=withBell?openRevs(u).length:0;
- return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap"><div class="logo">pacto<small></small></div><span class="portal d-only">${label}</span><span style="flex:1"></span>
+ return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap">${logoImg()}<span class="portal d-only">${label}</span><span style="flex:1"></span>
  ${withBell?`<button class="bell" data-a="nav" data-v="revisiones" aria-label="${nRev} comentarios por revisar">${ico('revisiones',20)}${nRev?`<b>${nRev}</b>`:''}</button>`:''}
  <button class="avbtn" data-a="menu" aria-haspopup="true" aria-expanded="${!!S.menu}">${av(u)}<span class="who d-only"><b>${esc(u.n)}</b><span>${roleName[u.role]}</span></span>${ico('down',16)}</button>${userMenu(u)}
  ${S.u.role!=='familia'?`<nav class="nav d-only" aria-label="Secciones">${navItems().map(([k,t])=>`<button data-a="nav" data-v="${k}" ${S.view===k||(k==='casos'&&S.view==='caso')?'aria-current="page"':''}>${t}${badge(k)}</button>`).join('')}</nav>`:''}
@@ -955,9 +1103,9 @@ function topbar(u,label,withBell){
 function bottomNav(items,cur,act,key){return `<nav class="bnav m-only" aria-label="Navegación">${items.map(([k,t,b])=>`<button data-a="${act}" ${key?`data-k="${key}"`:''} data-v="${k}" ${cur===k?'aria-current="page"':''}>${ico(k,22)}<span>${t}</span>${b?`<b>${b}</b>`:''}</button>`).join('')}</nav>`}
 function shell(){
  const u=S.u;
- if(S._guest)return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap"><div class="logo">pacto<small></small></div><span class="portal">Documentación</span></div></header><main class="wrap">${vDocs()}</main>`;
+ if(S._guest)return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap">${logoImg()}<span class="portal">Documentación</span></div></header><main class="wrap">${vDocs()}</main>`;
  if(u.role==='familia'){const tab=S.f.tab||'perfil';return topbar(u,'Portal Familias',false)+`<main class="wrap">${S.view==='docs'?vDocs():vFamilia()}</main>${S.view==='docs'?'':bottomNav(FAMT.map(([k,t])=>[k,t,k==='pagos'?famPend(u):0]),tab,'setf','tab')}`}
- const V={casos:vCasos,caso:vCaso,registros:vRegistros,equipo:vEquipo,persona:vPersona,revisiones:vRevisiones,aprob:vAprob,solicitudes:vSolicitudes,facturas:vFacturas,instancias:vInstancias,biblio:vBiblio,panel:vPanel,reportes:vReportes,docs:vDocs}[S.view]||vCasos;
+ const V={casos:vCasos,caso:vCaso,registros:vRegistros,equipo:vEquipo,persona:vPersona,revisiones:vRevisiones,aprob:vAprob,solicitudes:vSolicitudes,facturas:vFacturas,instancias:vInstancias,biblio:vBiblio,panel:vPanel,reportes:vReportes,recibos:vRecibos,docs:vDocs}[S.view]||vCasos;
  const prim=mobPrimary(u),all=navItems();const curNav=S.view==='caso'?'casos':S.view==='persona'?'equipo':S.view;
  const bItems=prim.map(k=>[k,SHORT[k],k==='revisiones'?openRevs(u).length:k==='aprob'?pendHours(u).length+pendInst(u).length:0]);
  if(all.length>prim.length)bItems.push(['mas','Más',k=>0]);
@@ -973,6 +1121,28 @@ const closeM=()=>{S.modal=null;render()};
 /* ============ acciones ============ */
 const A={
  tab:d=>{S.tab=d.v;render()},
+ google:()=>openM({type:'google'}),
+ magic:()=>openM({type:'magic'},'#mgm'),
+ newCase:()=>openM({type:'newCase'},'#nc_p'),
+ invite:()=>openM({type:'invite'},'#pp_n'),
+ editPerson:d=>openM({type:'editPerson',id:d.id},'#pp_n'),
+ reinvite:d=>toast('Invitación reenviada a '+(U[d.id]?.mail||'')),
+ audit:d=>go('reportes',{f:{rt:'det',p:d.id,mes:d.v||'2026-11'}}),
+ askDel:d=>{const k=d.k,id=d.id;const T={doc:['Eliminar documento','Se elimina de la biblioteca para todos.'],reg:['Eliminar jornada','Se borran la jornada, sus horas y sus comentarios. No se puede deshacer.'],inf:['Eliminar informe','Se borra del seguimiento del caso y de la vista de la familia.'],inst:['Eliminar instancia','Se descuentan las horas de todos los asistentes.'],fact:['Eliminar factura','La familia deja de verla en su portal.'],rec:['Eliminar recibo','El colaborador deja de verlo.']}[k];openM({type:'confirm',k,id,title:T[0],msg:T[1]})},
+ doDel:d=>{const k=d.k,id=d.id;const rm=(arr)=>{const i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1)};({doc:()=>rm(biblio),reg:()=>rm(regs),inf:()=>rm(informes),inst:()=>rm(insts),fact:()=>rm(facturas),rec:()=>rm(recibos)})[k]();S.modal=null;render();toast('Eliminado')},
+ editDoc:d=>openM({type:'newDoc',id:d.id},'#dt'),
+ editReg:d=>{const r=regs.find(x=>x.id===d.id);openM({type:'reg',caseId:r.c,editId:r.id},'#ji')},
+ editInf:d=>openM({type:'newInf',caseId:informes.find(x=>x.id===d.id).c,id:d.id},'#it'),
+ editInst:d=>openM({type:'newInst',id:d.id},'#ntm'),
+ viewFact:d=>openM({type:'viewFact',id:d.id}),
+ editFact:d=>openM({type:'editFact',id:d.id},'#ef_m'),
+ rejComp:d=>openM({type:'rejComp',id:d.id},'#rj'),
+ preview:d=>openM({type:'preview',k:d.k,id:d.id}),
+ viewRec:d=>{const x=recibos.find(r=>r.id===d.id);if(x.u===S.u.id)x.visto=true;openM({type:'viewRec',id:d.id})},
+ upRec:d=>openM({type:'upRec',id:d.id,mes:d.v}),
+ bulkRec:d=>{S.bulk=[];openM({type:'bulkRec',mes:d.v})},
+ bulkDemo:()=>{const ppl=users.filter(x=>x.role==='acomp'||x.role==='coord');const ym=S.modal.mes;const files=ppl.filter(p=>!recibos.some(r=>r.u===p.id&&r.mes===ym)).map((p,i)=>i%9===4?`Recibo ${ym} - ${p.n.split(' ')[1]}.pdf`:`Recibo ${MONL[+ym.slice(5)-1]} - ${p.n}.pdf`);files.push('Recibo '+ym+' - Laura Gómez.pdf','escaneo_0034.pdf');S.bulk=files.map(f=>({f,u:matchRec(f)}));render()},
+ bulkSave:()=>{const ym=S.modal.mes;let n=0;S.bulk.filter(r=>r.u).forEach(r=>{const ex=recibos.find(x=>x.u===r.u&&x.mes===ym);if(ex){ex.archivo=r.f;ex.fecha=TODAY;ex.visto=false}else recibos.push({id:'rc'+(++rcid),u:r.u,mes:ym,archivo:r.f,fecha:TODAY,by:S.u.id,visto:false});n++});S.bulk=[];S.modal=null;S.f.mes=ym;render();toast(`${n} recibos cargados. Cada colaborador ya ve el suyo.`)},
  menu:()=>{S.menu=!S.menu;render()},
  navb:d=>{if(d.v==='mas'){S.menu=false;openM({type:'more'});return}S.modal=null;go(d.v)},
  login:d=>{S.u=U[d.id];S._guest=false;S.view=isAdmin(S.u)?'panel':'casos';S.hist=[];S.f={};render();scrollTo(0,0)},
@@ -999,7 +1169,7 @@ const A={
  ficha:d=>openM({type:'ficha',caseId:d.id},'#f_cond'),
  solRes:d=>{const s=sols.find(x=>x.id===d.id);s.estado=d.v;s.resBy=S.u.id;if(d.v==='aprobada')s.cambios.forEach(x=>setF(C[s.c],x.campo,x.a));render();toast(d.v==='aprobada'?'Cambio aplicado a la ficha':'Solicitud rechazada')},
  newFact:()=>{openM({type:'newFact'});factCalc()},
- factPaid:d=>{const x=facturas.find(f=>f.id===d.id);x.estado='pagada';render();toast('Pago confirmado')},
+ factPaid:d=>{const x=facturas.find(f=>f.id===d.id);x.estado='pagada';x.rechazo='';S.modal=null;render();toast('Pago confirmado')},
  sendComp:d=>openM({type:'sendComp',id:d.id}),
  newInst:()=>openM({type:'newInst'},'#ntm'),
  viewInst:d=>openM({type:'viewInst',id:d.id}),
@@ -1013,19 +1183,35 @@ const A={
  copyCsv:async()=>{try{await navigator.clipboard.writeText(S._csv);toast('CSV copiado: pegalo en una planilla')}catch(e){toast('No se pudo copiar desde este visor')}}
 };
 function factCalc(){const c=C[$('#fc')?.value],ym=$('#fm')?.value;if(!c)return;const m=regs.filter(r=>r.c===c.id&&r.d.startsWith(ym)&&r.ok).reduce((a,r)=>a+dur(r),0);$('#fcalc').innerHTML=`${hdec(m)} h aprobadas × ${money(c.tarifa)} la hora = <b>${money(m/60*c.tarifa)}</b>`;$('#fmo').value=Math.round(m/60*c.tarifa);$('#fcalc').dataset.h=m}
-document.addEventListener('click',e=>{if(S.menu&&!e.target.closest('.menu,.avbtn')){S.menu=false;render();if(!e.target.closest('[data-a]'))return}const t=e.target.closest('[data-a]');if(!t)return;const fn=A[t.dataset.a];if(fn)fn(t.dataset,t,e)});
+document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;if(S.menu&&!e.target.closest('.menu,.avbtn')){S.menu=false;render();if(!e.target.closest('[data-a]'))return}const t=e.target.closest('[data-a]');if(!t)return;const fn=A[t.dataset.a];if(fn)fn(t.dataset,t,e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal)closeM();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){S.f[t.dataset.f]=t.value;render();document.querySelector(`[data-f="${t.dataset.f}"]`)?.focus()}
  if(t.id==='jcase'){const c=C[t.value];$('#ji').value=c.ini;$('#jo').value=c.fin;$('#jlugar').innerHTML=esc(c.lugar)+' <span class="muted small">(según la ficha)</span>';calc()}
- if(t.id==='fc'||t.id==='fm')factCalc()});
+ if(t.id==='fc'||t.id==='fm')factCalc();
+ if(t.id==='br_f'){S.bulk=[...t.files].map(f=>({f:f.name,u:matchRec(f.name)}));render()}
+ if(t.classList.contains('br_sel')){S.bulk[+t.dataset.i].u=t.value;render()}});
 const calc=()=>{const a=$('#ji')?.value,b=$('#jo')?.value;if(!a||!b)return;const m=toMin(b)-toMin(a);$('#hcalc').textContent=m>0?'Duración: '+hfmt(m):'La salida tiene que ser después de la entrada'};
 document.addEventListener('toggle',e=>{if(e.target.matches?.('details.ficha'))S.fichaOpen=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.id==='ji'||e.target.id==='jo')calc()});
 const fname=id=>$(id)?.files?.[0]?.name||'';
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,u=S.u,v=id=>($(id)?.value||'').trim();
  if(f.id==='lf'){const mail=v('#lmail').toLowerCase();const x=users.find(y=>y.mail===mail&&(S.tab==='equipo'?y.role!=='familia':y.role==='familia'));if(x)A.login({id:x.id});else toast('Prototipo: usá uno de los accesos directos de abajo');return}
+ if(f.id==='magicf'){closeM();toast('Listo: si el email está registrado, le llega el link de acceso.');return}
+ if(f.id==='casef'){const dias=[...document.querySelectorAll('.nc_dia:checked')].map(x=>+x.value);if(!dias.length)return toast('Elegí al menos un día');const tipoSel=v('#nc_tipo');const id='k'+(++cid);
+  const c={id,p:v('#nc_p'),edad:+v('#nc_e'),grupo:+v('#nc_e')<13?'nino':+v('#nc_e')<18?'ado':+v('#nc_e')<65?'adulto':'mayor',cond:v('#nc_cond')||'Sin especificar',tipo:tipoSel==='Domicilio'?'Domicilio':'Escuela',inst:tipoSel==='Domicilio'?'':tipoSel,lugar:v('#nc_lugar')||tipoSel,dias,ini:v('#nc_ini'),fin:v('#nc_fin'),owner:v('#nc_owner'),tarifa:+v('#nc_tar')||600,
+   fam:{n:v('#nc_fn'),rel:v('#nc_fr')||'familia',tel:v('#nc_ft'),mail:v('#nc_fm')},clave:v('#nc_clave').split('\n').map(s=>s.trim()).filter(Boolean),obj:v('#nc_obj').split('\n').map(s=>s.trim()).filter(Boolean),inicio:v('#nc_ini_d')||TODAY,famUser:'f'+id};
+  cases.unshift(c);C[id]=c;const fu=mkUser(c.famUser,c.fam.n,'familia');Object.assign(fu,{caso:id,mail:c.fam.mail,tel:c.fam.tel,prof:'Familia',estado:$('#nc_inv').checked?'invitado':'sin acceso'});
+  S.modal=null;go('caso',{caseId:id});toast($('#nc_inv')?.checked!==false?'Caso creado. Invitación enviada a '+c.fam.mail:'Caso creado');return}
+ if(f.id==='personf'){const d={n:v('#pp_n'),mail:v('#pp_m'),tel:v('#pp_t'),prof:v('#pp_p')};const role=$('#pp_r')?.value,coord=$('#pp_c')?.value;
+  if(S.modal.type==='editPerson'){const p=U[S.modal.id];Object.assign(p,d);if(role){p.role=role;p.coord=role==='acomp'?coord:undefined}closeM();toast('Datos actualizados');return}
+  const id='p'+(users.length+100);const p=mkUser(id,d.n,role||'acomp',role==='coord'?undefined:coord);Object.assign(p,d,{estado:'invitado'});closeM();toast('Invitación enviada a '+d.mail);return}
+ if(f.id==='efactf'){const x=facturas.find(y=>y.id===S.modal.id);x.monto=+v('#ef_m')||0;x.horas=Math.round((+v('#ef_h')||0)*60);x.venc=v('#ef_v');x.estado=v('#ef_e');if(fname('#ef_f'))x.archivo=fname('#ef_f');openM({type:'viewFact',id:x.id});toast('Factura actualizada');return}
+ if(f.id==='rejf'){const x=facturas.find(y=>y.id===S.modal.id);x.estado='pendiente';x.rechazo=v('#rj');x.comp=null;closeM();toast('Comprobante rechazado. Le avisamos a la familia.');return}
+ if(f.id==='uprecf'){const m=S.modal;recibos.push({id:'rc'+(++rcid),u:m.id,mes:m.mes,archivo:fname('#ur_f')||`Recibo ${m.mes} - ${U[m.id].n}.pdf`,fecha:TODAY,by:u.id,visto:false});closeM();toast('Recibo cargado');return}
  if(f.id==='supf'){const r=regs.find(x=>x.id===S.modal.id);r.sup=v('#supt');r.supBy=u.id;if($('#supres')?.checked)r.revOk=true;closeM();toast('Supervisión guardada');return}
- if(f.id==='inff'){if(!v('#iti'))return toast('Poné un título');const notes=v('#inn');informes.unshift({id:'i'+(++iid),c:S.modal.caseId,tipo:v('#it'),fecha:v('#idt')||TODAY,autor:u.id,origen:v('#io'),profesional:v('#ip'),titulo:v('#iti'),secs:notes?[['Notas',notes]]:[],archivo:fname('#if'),fam:!!$('#ifam')?.checked});informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast('Guardado en el seguimiento del caso');return}
+ if(f.id==='inff'){if(!v('#iti'))return toast('Poné un título');const notes=v('#inn');const data={tipo:v('#it'),fecha:v('#idt')||TODAY,origen:v('#io'),profesional:v('#ip'),titulo:v('#iti'),fam:!!$('#ifam')?.checked};
+  if(S.modal.id){const i=informes.find(x=>x.id===S.modal.id);const orig=(i.secs||[]).map(([a,b])=>i.secs.length>1?a+': '+b:b).join('\n\n');Object.assign(i,data);if(notes!==orig)i.secs=notes?[['Notas',notes]]:[];if(fname('#if'))i.archivo=fname('#if');informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast('Informe actualizado');return}
+  informes.unshift({id:'i'+(++iid),c:S.modal.caseId,autor:u.id,...data,secs:notes?[['Notas',notes]]:[],archivo:fname('#if')});informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast(data.fam?'Guardado y compartido con la familia':'Guardado. Queda oculto para la familia hasta que lo compartas.');return}
  if(f.id==='fichaf'){const c=C[S.modal.caseId];const nv={cond:v('#f_cond'),tipo:v('#f_tipo'),lugar:v('#f_lugar'),dias:[...document.querySelectorAll('.f_dia:checked')].map(x=>+x.value),ini:v('#f_ini'),fin:v('#f_fin'),clave:v('#f_clave').split('\n').map(s=>s.trim()).filter(Boolean),obj:v('#f_obj').split('\n').map(s=>s.trim()).filter(Boolean),famN:v('#f_famN'),famTel:v('#f_famTel'),famMail:v('#f_famMail')};
   const cur=k=>k==='famN'?c.fam.n:k==='famTel'?c.fam.tel:k==='famMail'?c.fam.mail:c[k];
   const cambios=Object.keys(nv).filter(k=>JSON.stringify(nv[k])!==JSON.stringify(cur(k))).map(k=>({campo:k,de:Array.isArray(cur(k))?[...cur(k)]:cur(k),a:nv[k]}));
@@ -1035,12 +1221,17 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,u=S.u
  if(f.id==='factf'){const c=C[v('#fc')],ym=v('#fm');facturas.push({id:'F'+String(++fid).padStart(4,'0'),c:c.id,mes:ym,horas:+($('#fcalc').dataset.h||0),monto:+v('#fmo')||0,emision:TODAY,venc:v('#fv')||'2026-12-15',archivo:fname('#ff')||`Factura ${ym}.pdf`,estado:'pendiente',comp:null});S.f.mes=ym;closeM();toast('Factura cargada: la familia ya la ve en su portal');return}
  if(f.id==='compf'){const x=facturas.find(y=>y.id===S.modal.id);x.comp={archivo:fname('#cf')||'comprobante.pdf',fecha:TODAY,nota:v('#cn')};x.estado='enviado';closeM();toast('Comprobante enviado. Administración lo va a confirmar.');return}
  if(f.id==='instf'){const asist=[...document.querySelectorAll('.natt:checked')].map(x=>x.value);if(!v('#ntm'))return toast('Poné el tema');if(!asist.length)return toast('Seleccioná al menos un asistente');if(toMin(v('#no'))<=toMin(v('#ni')))return toast('Revisá el horario');
-  insts.unshift({id:'n'+(++nid),tipo:v('#nt'),tema:v('#ntm'),act:v('#na'),fecha:v('#nd')||TODAY,inn:v('#ni'),out:v('#no'),mod:v('#nm'),coord:u.id,asist,com:{},general:v('#ng'),ok:isAdmin(u)});closeM();toast(`Instancia guardada · ${asist.length} asistentes`);return}
- if(f.id==='docf'){const niv=[...document.querySelectorAll('.dn:checked')].map(x=>x.value);if(!v('#dt'))return;biblio.unshift({id:'b'+Date.now(),cat:v('#dc'),t:v('#dt'),tipo:v('#dty'),niv:niv.length?niv:['admin'],by:u.id,fecha:TODAY});closeM();toast('Documento publicado');return}
+  const data={tipo:v('#nt'),tema:v('#ntm'),act:v('#na'),fecha:v('#nd')||TODAY,inn:v('#ni'),out:v('#no'),mod:v('#nm'),asist,general:v('#ng')};
+  if(S.modal.id){Object.assign(insts.find(x=>x.id===S.modal.id),data);insts.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast('Instancia actualizada');return}
+  insts.unshift({id:'n'+(++nid),...data,coord:u.id,com:{},ok:isAdmin(u)});closeM();toast(`Instancia guardada · ${asist.length} asistentes`);return}
+ if(f.id==='docf'){const niv=[...document.querySelectorAll('.dn:checked')].map(x=>x.value);if(!v('#dt'))return;const data={cat:v('#dc'),t:v('#dt'),tipo:v('#dty'),niv:niv.length?niv:['admin']};
+  if(S.modal.id){Object.assign(biblio.find(x=>x.id===S.modal.id),data);closeM();toast('Documento actualizado');return}
+  biblio.unshift({id:'b'+Date.now(),...data,by:u.id,fecha:TODAY});closeM();toast('Documento publicado');return}
  if(f.id==='notaf'){notas.push({u:S.modal.id,by:u.id,fecha:TODAY,sit:v('#ns'),txt:v('#nx')});closeM();toast('Nota guardada');return}
  if(f.id==='evf'){const e={anio:2026,by:u.id,fecha:TODAY};document.querySelectorAll('.evx').forEach(x=>e[x.dataset.k]=x.value.trim());evals[S.modal.id]=e;closeM();toast('Evaluación guardada');return}
  if(f.id==='jf'){const inn=v('#ji'),out=v('#jo');if(toMin(out)<=toMin(inn))return toast('Revisá el horario');
   const cam=$('#jcam').checked?v('#jcamt'):'';if($('#jcam').checked&&!cam){$('#jcamt').focus();return toast('Contanos dónde fue la jornada')}
+  if(S.modal.editId){const r=regs.find(x=>x.id===S.modal.editId);Object.assign(r,{d:v('#jd'),inn,out,cambio:cam,txt:v('#jt'),obj:v('#jobj'),act:v('#jact'),part:v('#jpart'),sit:v('#jsit')});sortRegs();closeM();toast('Jornada actualizada');return}
   const r={id:'r'+(++rid),c:v('#jcase'),u:u.id,d:v('#jd'),inn,out,cambio:cam,txt:v('#jt'),obj:v('#jobj'),act:v('#jact'),part:v('#jpart'),sit:v('#jsit'),rev:$('#jrev').checked,revOk:false,sup:'',supBy:null,ok:false,okBy:null,pub:false};
   regs.unshift(r);sortRegs();S.modal=null;
   S.hist.push({view:S.view,caseId:S.caseId,personId:S.personId,ct:S.ct});S.view='caso';S.caseId=r.c;S.ct='bita';S.f={};render();scrollTo(0,0);
