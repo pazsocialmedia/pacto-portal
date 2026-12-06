@@ -4,7 +4,7 @@ Prototipo navegable del portal de gestión de **Pacto**, una red de acompañante
 
 Sirve para validar pantallas, flujos y reglas con el equipo antes de construir el producto real. **Todos los datos son ficticios.** Se generan al abrir la página y nada se guarda al recargar.
 
-Versión actual: **0.6.0** · ver [CHANGELOG.md](CHANGELOG.md)
+Versión actual: **0.7.0** · ver [CHANGELOG.md](CHANGELOG.md)
 
 ## Cómo verlo
 
@@ -58,3 +58,7 @@ La documentación completa (roles, permisos, reglas de negocio, modelo de datos 
 ## Notificaciones (v0.6)
 
 Campana y centro de notificaciones para todos los perfiles, avisos emergentes, push del navegador, recordatorios de jornadas sin registrar, informes pedidos con vencimiento, recordatorios de instancias (al crearse, 7 días, 1 día y 1 hora antes) y comunicados con aprobación de administración. Link directo de aprobación: `#comunicado-ID` (en la demo: `#comunicado-cm4`).
+
+## Sueldos y facturación (v0.7)
+
+Valores hora por colaborador y tarifa por familia (con valor propio por caso), liquidación mensual con CSV para el contador y carga masiva de recibos, generación de facturas con horas aprobadas × tarifa, registro de instancias con familias e instituciones también por acompañantes, y buscadores en las listas largas.
