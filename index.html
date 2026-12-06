@@ -346,6 +346,30 @@ details.cal[open]>summary{border-color:var(--teal)}
 .doc h3{margin:26px 0 8px}.doc p,.doc li{max-width:75ch}
 @media(max-width:600px){.tbl{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2);font-size:12px}.stack td:empty{display:none}.stack .num{text-align:start}.me .who{display:none}}
 @media(prefers-reduced-motion:reduce){.case{transition:none}}
+
+/* v0.6 notificaciones */
+.bellw{position:relative;display:inline-flex}
+.npanel{position:absolute;right:0;top:54px;z-index:40;width:min(400px,92vw);background:#fffdf8;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -20px rgba(34,64,60,.55);padding:10px}
+.nlist{display:grid;gap:4px;max-height:60vh;overflow:auto}.nlist.big{max-height:none;gap:8px}
+.nitem{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:0;background:transparent;border-radius:16px;padding:10px;cursor:pointer;font:inherit;color:inherit;position:relative}
+.nlist.big .nitem{background:var(--card);border:1px solid var(--line);padding:14px}
+.nitem:hover,.nitem:focus-visible{background:rgba(153,223,204,.25)}
+.nitem .nic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(41,120,129,.12);color:var(--tealD)}
+.nitem.warn .nic,.ntoast.warn .nic{background:rgba(246,189,79,.35);color:#7a5310}.nitem.urg .nic,.ntoast.urg .nic{background:rgba(196,85,47,.15);color:var(--warn)}
+.ntx{display:grid;gap:2px;min-width:0;flex:1}.ntx b{font-size:15px;line-height:1.3}.ntx span{font-size:14px;color:var(--ink2);line-height:1.35}.ntx em{font-style:normal;font-size:12px;color:var(--ink2)}
+.nitem.rd{opacity:.62}.nitem .dot{width:9px;height:9px;border-radius:50%;background:var(--warn);flex:none;margin-top:6px}
+.ntoasts{position:fixed;right:16px;top:84px;z-index:60;display:grid;gap:10px;width:min(380px,calc(100vw - 32px))}
+.ntoast{position:relative;background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:18px;box-shadow:0 18px 40px -18px rgba(34,64,60,.6);animation:ntin .35s ease}
+.ntoast.urg{border-left-color:var(--warn)}
+.ntbody{display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;background:transparent;font:inherit;color:inherit;padding:14px 38px 14px 14px;cursor:pointer;width:100%}
+.ntbody .nic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.ntclose{position:absolute;right:8px;top:6px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--ink2);width:32px;height:32px}
+@keyframes ntin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mtable{border-collapse:collapse;width:100%}.mtable td{padding:8px 6px;border-bottom:1px solid var(--line)}.mtable td:not(:first-child){text-align:center;width:70px}
+.missbox{margin:0 0 16px;border-left:5px solid var(--amber)}.dbox.late{background:rgba(196,85,47,.14);color:var(--warn)}
+.pedbox{margin:0 0 10px;border-left:5px solid var(--amber)}.pedbox.urg{border-left-color:var(--warn)}
+.st.amb2{color:#8a5f0f}
+@media (max-width:760px){.npanel{position:fixed;left:3vw;right:3vw;top:64px;width:auto}.ntoasts{top:70px;right:12px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -354,7 +378,8 @@ details.cal[open]>summary{border-color:var(--teal)}
 <script>
 {
 /* ============ DOCUMENTACIÓN Y CHANGELOG (también visible en la app, vista "Documentación") ============ */
-const DOCS={version:'0.5.0',changelog:[
+const DOCS={version:'0.6.0',changelog:[
+ ['0.6.0','2026-12-06','Notificaciones en el portal y push web. Campana con contador y panel para todos los perfiles (también familias), centro de notificaciones con filtro de no leídas, avisos emergentes al entrar y preferencias por tipo y canal (portal, push, email). Cada aviso lleva al lugar donde se resuelve. Horas: aviso cuando hay jornadas sin registrar con 2 o más días de atraso, sumando las pendientes de todos los casos, y sección “Jornadas sin registrar” en Mis registros con acceso directo a registrar ese día; coordinación ve el resumen de su equipo. Informes pedidos: administración y coordinación piden informes (semestral, fin de año, situación) con fecha límite por caso, equipo o toda la red; quien lo debe entregar recibe recordatorios cada vez más urgentes hasta que lo sube, y quien lo pidió recibe aviso al entregarse. Instancias y reuniones: aviso el día que se agendan, una semana antes, un día antes y una hora antes. Avisos de nueva factura, comprobante rechazado, comprobantes por confirmar, recibo de sueldo nuevo, observaciones y cambios de horas, respuesta a observaciones y respuesta a casos elevados a revisión. Comunicados: administración publica a toda la red, todo el equipo, solo acompañantes, solo coordinación, familias, equipos de coordinación (con o sin sus familias) o personas puntuales; coordinación los propone y copia un link que lleva a administración directo a aprobarlo.'],
  ['0.5.0','2026-12-06','Instancias de los casos (inicio, mitad y cierre de año, reuniones con la institución, con el equipo tratante y del acompañante con la familia): las crean coordinación o administración, se le pagan al acompañante y tienen informe y acta, que se pueden compartir con la familia. Portal de familias: nueva pestaña Instancias y el registro de entradas y salidas pasa a un link secundario. Agregar al calendario (Google, Outlook o .ics) en todas las instancias y para todos los perfiles; instancias grupales próximas. Aprobación de horas con observación y propuesta de cambio de horario: el acompañante recibe el aviso y acepta o rechaza con comentario. Administración filtra las horas por coordinadores o acompañantes y por equipo. Demo encadenada: la coordinadora coordina a la acompañante, la familia 1 es caso de la acompañante y la familia 2 es caso de la coordinadora. Documentos PDF de prueba para facturas, comprobantes, recibos, informes, actas y biblioteca, y archivo de ejemplo descargable para la carga masiva de recibos.'],
  ['0.4.0','2026-12-02','Altas: administración crea casos nuevos (con invitación a la familia) e invita colaboradores; login con “Continuar con Google” y acceso por link al email. Nombres completos (nombre y apellido) en todo el portal, con títulos más chicos. Perfil de colaborador con profesión, email, celular con acceso directo a WhatsApp y resumen de actividad por mes. Administración edita y elimina documentos de la biblioteca, jornadas de la bitácora, informes e instancias. Comentarios e informes quedan ocultos para la familia por defecto. Facturación: ver factura, ver comprobante, confirmar, rechazar, editar y eliminar. Recibos de sueldo: carga masiva con asignación automática por nombre del archivo, carga individual y “Mis recibos” para cada colaborador. Reportes con detalle de horas por día para auditar, filtrable por colaborador, estado y tipo, y exportable. Logo, favicon e ilustración de pactored.uy.'],
  ['0.3.0','2026-12-01','Rediseño de la experiencia: barra de navegación inferior en celular (con “Más” para el resto de secciones), encabezado limpio con menú en el avatar (documentación y salir), caso con encabezado de datos clave y ficha completa desplegable cerrada por defecto, filtros como fichas tocables en lugar de selectores, “Mis registros” con resumen del mes (barra de horas aprobadas, instancias y pendientes) y lista por fecha que incluye instancias, aprobaciones y facturación en formato lista, biblioteca con buscador, portal de familias con navegación inferior y perfil más visual.'],
@@ -380,6 +405,10 @@ const fd=s=>{const d=D(s);return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getM
 const fdl=s=>{const d=D(s);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
 const ymTxt=ym=>{const[y,m]=ym.split('-');return MONL[+m-1]+' '+y};
 const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const NOWT='18:00';
+const isPast=x=>x.fecha<TODAY||(x.fecha===TODAY&&toMin(x.out||'23:59')<=toMin(NOWT));
+const ddiff=(a,b)=>Math.round((D(a)-D(b))/864e5);
+const rel=s=>{const n=ddiff(TODAY,s);return n===0?'hoy':n===1?'ayer':n>1?`hace ${n} días`:n===-1?'mañana':`en ${-n} días`};
 const toT=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const dur=r=>Math.max(0,toMin(r.out)-toMin(r.inn));
 const hfmt=m=>{const h=Math.floor(m/60),mm=m%60;return mm?`${h} h ${mm}`:`${h} h`};
@@ -566,16 +595,40 @@ DEMO.c1=cases.find(c=>c.owner==='p1');DEMO.c2=cases.find(c=>c.owner==='c1');DEMO
  rs.forEach((r,i)=>{if(r.txt&&!r.rev&&age(r.d)>2)r.pub=i%3!==2});
  informes.filter(i=>i.c===c.id&&['Informe inicial','Informe trimestral'].includes(i.tipo)).forEach(i=>{i.fam=true;i.archivo=i.archivo||`${i.tipo} - ${c.p}.pdf`});
  const fs=facturas.filter(x=>x.c===c.id);fs.forEach(x=>{if(x.mes==='2026-10'){x.estado='pagada';x.comp={archivo:'comprobante-transferencia-octubre.pdf',fecha:'2026-11-12',nota:'Transferencia bancaria'}}else{x.estado=ci===0?'pendiente':'enviado';x.comp=ci===0?null:{archivo:'comprobante-transferencia-noviembre.pdf',fecha:'2026-12-01',nota:'Transferencia bancaria'}}});
- meets.filter(m=>m.c===c.id&&m.fecha<=TODAY).forEach(m=>{m.fam=true;m.archivo=`Acta - ${m.tipo} - ${c.p}.pdf`;m.ok=true});
- if(!meets.some(m=>m.c===c.id&&m.fecha>TODAY))mkMeet(c,MT[2],ci?'2026-12-11':'2026-12-15',{by:'c1',inn:'17:00',mod:'Presencial'});
+ meets.filter(m=>m.c===c.id&&isPast(m)).forEach(m=>{m.fam=true;m.archivo=`Acta - ${m.tipo} - ${c.p}.pdf`;m.ok=true});
+ if(!meets.some(m=>m.c===c.id&&!isPast(m)))mkMeet(c,MT[2],ci?'2026-12-11':'2026-12-15',{by:'c1',inn:'17:00',mod:'Presencial'});
 });
 {const rs=regs.filter(r=>r.c===DEMO.c1.id);
  const rv=rs.find(r=>age(r.d)<=7);if(rv){Object.assign(rv,{rev:true,revOk:false,pub:false,txt:REV[0],sup:''})}
  const pend=rs.filter(r=>!r.ok&&!r.rev);
  if(pend[0])pend[0].obs={by:'c1',fecha:TODAY,txt:'La maestra comentó que ese día llegaste a las 08:20. ¿Lo ajustamos para que coincida?',propIn:toT(toMin(pend[0].inn)+20),propOut:pend[0].out,estado:'pendiente'};
  if(pend[1])pend[1].obs={by:'c1',fecha:addDays(TODAY,-1),txt:'Figura una salida más tarde que el horario de la ficha. ¿Corresponde?',propIn:pend[1].inn,propOut:DEMO.c1.fin,estado:'rechazada',resp:'Sí, me quedé 20 minutos más porque la madre llegó tarde a buscarlo. Avisé por WhatsApp.',respFecha:TODAY};}
+/* ===== datos para notificaciones de la demo ===== */
+for(let i=regs.length-1;i>=0;i--){const r=regs[i];if(C[r.c].owner==='p1'&&r.d>='2026-11-25'&&!r.obs&&!r.rev)regs.splice(i,1)}
+{const r=regs.find(r=>r.c===DEMO.c1.id&&r.txt&&!r.rev&&age(r.d)>=3&&age(r.d)<=9);if(r)Object.assign(r,{rev:true,revOk:true,pub:false,txt:'Tuvo un episodio de angustia al despedirse de la madre. Lo contuve fuera del aula 10 minutos. ¿Cómo lo trabajamos?',sup:'Lo hablé con la maestra y con Laura. Probemos anticipar la despedida con la agenda visual y una tarea de llegada. Lo revisamos el viernes.',supBy:'c1',supF:'2026-11-30'})}
+meets.forEach(m=>{m.creado=m.creado||addDays(m.fecha,-21)});
+meets.filter(m=>[DEMO.c1.id,DEMO.c2.id].includes(m.c)&&m.fecha>TODAY).forEach(m=>m.creado=TODAY);
+{const c2=cases.filter(c=>c.owner==='p1')[1];if(c2){const m=mkMeet(c2,'Reunión con la institución','2026-12-02',{by:'c1',inn:'10:00',familia:false,inst:true});m.creado='2026-11-18'}}
+insts.forEach(n=>{n.creado=n.creado||addDays(n.fecha,-14);if(n.fecha===TODAY){n.inn='16:00';n.out=n.tipo==='Capacitación'?'17:30':'17:00'}});
+insts.push({id:'n'+(++nid),tipo:'Taller',tema:'Juego como herramienta (encuentro abierto)',act:'Dinámicas grupales',fecha:TODAY,inn:'19:00',out:'20:30',mod:'Presencial',coord:'c1',asist:users.filter(x=>x.coord==='c1').map(x=>x.id),com:{},general:'',ok:false,creado:'2026-11-17'});
+insts.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+/* informes pedidos */
+const pedidos=[];let pid=0;
+cases.forEach(c=>{const p={id:'q'+(++pid),c:c.id,tipo:'Informe de fin de año',para:c.owner,by:'a1',fecha:'2026-11-20',venc:'2026-12-15',nota:'Usar el modelo de informe de la biblioteca.',estado:'pendiente'};
+ if(c.owner!=='p1'&&c.owner!=='c1'&&rnd()<.3){const inf=mkInf({c:c.id,tipo:'Informe de fin de año',fecha:addDays('2026-11-24',Math.floor(rnd()*7)),autor:c.owner,origen:'Pacto',titulo:'Informe de fin de año',secs:[['En suma','Avances sostenidos durante el año.']],archivo:`Informe de fin de año - ${c.p}.pdf`});Object.assign(p,{estado:'entregado',infId:inf.id,entregado:inf.fecha})}
+ pedidos.push(p)});
+pedidos.push({id:'q'+(++pid),c:DEMO.c1.id,tipo:'Informe semestral',para:'p1',by:'c1',fecha:'2026-11-10',venc:'2026-11-27',nota:'Lo necesitamos para la reunión con la escuela.',estado:'pendiente'});
+{const c=cases.find(c=>c.owner!=='p1'&&U[c.owner].coord==='c1');if(c){const inf=mkInf({c:c.id,tipo:'Informe de situación',fecha:'2026-11-30',autor:c.owner,origen:'Pacto',titulo:'Informe de situación',secs:[['Resumen','Se describe la situación del mes y los acuerdos con la familia.']],archivo:`Informe de situación - ${c.p}.pdf`});pedidos.push({id:'q'+(++pid),c:c.id,tipo:'Informe de situación',para:c.owner,by:'c1',fecha:'2026-11-22',venc:'2026-12-02',nota:'',estado:'entregado',infId:inf.id,entregado:'2026-11-30'})}}
+informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+/* comunicados */
+const comunicados=[];let kid=0;
+const mkCom=o=>{const k={id:'cm'+(++kid),aud:{tipo:'todos',coords:[],fam:false,ids:[]},estado:'publicado',...o};comunicados.push(k);return k};
+mkCom({titulo:'Receso de fin de año',texto:'La red estará en receso del 24 de diciembre al 6 de enero. Los acompañamientos que continúen en ese período se coordinan con cada coordinación. ¡Gracias por este año!',fecha:'2026-11-28',by:'a1',aud:{tipo:'todos',coords:[],fam:false,ids:[]}});
+mkCom({titulo:'Capacitación: primeros auxilios psicológicos',texto:'El miércoles 16 de diciembre de 18:00 a 20:30 hacemos la última capacitación del año, presencial, en la oficina de Cordón. Cuenta como horas pagas. Agregala a tu calendario desde Instancias.',fecha:'2026-11-30',by:'a1',aud:{tipo:'equipo',coords:[],fam:false,ids:[]}});
+mkCom({titulo:'Facturación de diciembre',texto:'Las facturas de diciembre se emiten el 4 de enero por el receso. Pueden enviar el comprobante desde el portal, en la sección Pagos.',fecha:'2026-12-01',by:'a2',aud:{tipo:'familias',coords:[],fam:false,ids:[]}});
+mkCom({titulo:'Covisión de cierre del equipo',texto:'El martes 8 de diciembre a las 18:30 hacemos la covisión de cierre del equipo. Les pido traer una situación del año que quieran compartir. Familias: ese día los acompañamientos funcionan normal.',fecha:TODAY,by:'c1',estado:'propuesto',aud:{tipo:'grupo',coords:['c1'],fam:true,ids:[]}});
 meets.sort((a,b)=>b.fecha.localeCompare(a.fecha));
-window.__pacto={users,cases,regs,facturas,recibos,informes,meets,DEMO};
+window.__pacto={users,cases,regs,facturas,recibos,informes,meets,DEMO,pedidos,comunicados,insts};
 
 /* biblioteca */
 const ALL=['acomp','coord','admin'],COAD=['coord','admin'];
@@ -597,16 +650,16 @@ const canSeeCase=(u,c)=>isAdmin(u)||c.owner===u.id||supervises(u,c.owner)||(u.ro
 const ownCases=u=>cases.filter(c=>c.owner===u.id);
 const openRevs=u=>regs.filter(r=>r.rev&&!r.revOk&&supervises(u,r.u));
 const pendHours=u=>regs.filter(r=>!r.ok&&supervises(u,r.u));
-const pendInst=u=>isAdmin(u)?insts.filter(n=>!n.ok&&n.fecha<=TODAY):[];
+const pendInst=u=>isAdmin(u)?insts.filter(n=>!n.ok&&isPast(n)):[];
 const pendSols=()=>sols.filter(s=>s.estado==='pendiente');
 const inMonth=(r,ym)=>r.d.startsWith(ym);
-const instMin=(uid,ym,okOnly)=>insts.filter(n=>(n.asist.includes(uid)||n.coord===uid)&&n.fecha<=TODAY&&(!ym||n.fecha.startsWith(ym))&&(!okOnly||n.ok)).reduce((a,n)=>a+dur(n),0);
+const instMin=(uid,ym,okOnly)=>insts.filter(n=>(n.asist.includes(uid)||n.coord===uid)&&isPast(n)&&(!ym||n.fecha.startsWith(ym))&&(!okOnly||n.ok)).reduce((a,n)=>a+dur(n),0);
 const myInsts=u=>insts.filter(n=>isAdmin(u)||n.coord===u.id||n.asist.includes(u.id));
 const canSeeDoc=(u,b)=>b.niv.includes(u.role);
 
 /* ============ estado ============ */
 const S={u:null,tab:'equipo',view:null,caseId:null,personId:null,f:{},ct:'bita',modal:null,hist:[]};
-const go=(view,extra={})=>{S.hist.push({view:S.view,caseId:S.caseId,personId:S.personId,ct:S.ct});Object.assign(S,{view,f:{},ct:'bita',fichaOpen:false,menu:false},extra);render();scrollTo(0,0)};
+const go=(view,extra={})=>{document.querySelector('.ntoasts')?.remove();S.hist.push({view:S.view,caseId:S.caseId,personId:S.personId,ct:S.ct});Object.assign(S,{view,f:{},ct:'bita',fichaOpen:false,menu:false},extra);render();scrollTo(0,0)};
 let toastT;const toast=m=>{clearTimeout(toastT);let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;toastT=setTimeout(()=>t.remove(),2600)};
 
 /* ============ piezas ============ */
@@ -617,7 +670,7 @@ const chips=(key,label,opts,val)=>`<div class="fgroup">${label?`<span class="fla
 const monthOpts=[['','Todos'],['2026-12','Diciembre 2026'],['2026-11','Noviembre 2026'],['2026-10','Octubre 2026']];
 const monthChips=[['','Todo'],['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']];
 const kv=rows=>`<dl class="kv">${rows.filter(Boolean).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
-Object.assign(IC,{edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',wa:'<path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9.2 8.6c.3 2.7 2.5 5 5.3 5.4l.9-1.3 1.9.8c-.2 1.3-1.2 2-2.6 1.9-3.5-.4-6.3-3.2-6.7-6.6-.1-1.4.6-2.4 1.9-2.6l.8 1.9z"/>',recibos:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'});
+Object.assign(IC,{bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pedidos:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><circle cx="12" cy="15" r="3"/><path d="M12 13.6V15l1 .8"/>',comunicados:'<path d="M4 10v4l3 .5L14 19V5L7 9.5z"/><path d="M17 9a4 4 0 0 1 0 6"/>',notifs:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',wa:'<path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9.2 8.6c.3 2.7 2.5 5 5.3 5.4l.9-1.3 1.9.8c-.2 1.3-1.2 2-2.6 1.9-3.5-.4-6.3-3.2-6.7-6.6-.1-1.4.6-2.4 1.9-2.6l.8 1.9z"/>',recibos:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'});
 const waLink=t=>'https://wa.me/598'+String(t||'').replace(/\D/g,'').replace(/^0/,'');
 const waBtn=(t,sm)=>t?`<a class="wa ${sm?'sm':''}" href="${waLink(t)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(t)}">${ico('wa',18)}${sm?'':'WhatsApp'}</a>`:'';
 const ibtn=(act,id,k,label,cls='')=>`<button class="ibtn ${cls}" data-a="${act}" data-id="${id}" aria-label="${label}" title="${label}">${ico(k,18)}</button>`;
@@ -626,8 +679,8 @@ const GOOGLE='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"
 const EJ_REC=[["recibo-ejemplo-1.pdf", "Recibo noviembre 2026 - Diego Olivera.pdf"], ["recibo-ejemplo-2.pdf", "Recibo noviembre 2026 - Franco Correa.pdf"], ["recibo-ejemplo-3.pdf", "Recibo noviembre 2026 - Martina Morales.pdf"], ["recibo-ejemplo-4.pdf", "Recibo noviembre 2026 - Rocío Silva.pdf"], ["recibo-ejemplo-5.pdf", "Recibo noviembre 2026 - Sofía Fernández.pdf"]];
 const DEMO_FILES=new Set(["acta-m1.pdf", "acta-m2.pdf", "acta-m3.pdf", "acta-m306.pdf", "acta-m307.pdf", "comprobante-F0001.pdf", "comprobante-F0241.pdf", "comprobante-F0242.pdf", "factura-F0001.pdf", "factura-F0002.pdf", "factura-F0241.pdf", "factura-F0242.pdf", "informe-i2.pdf", "informe-i4.pdf", "informe-i505.pdf", "informe-i506.pdf", "recibo-c1-2026-10.pdf", "recibo-p1-2026-10.pdf", "recibo-p1-2026-11.pdf"]);
 const fileUrl=(kind,key)=>{const f=`${kind}-${key}.pdf`;return 'assets/demo/'+(DEMO_FILES.has(f)?f:`${kind}-ejemplo.pdf`)};
-const meetMin=(uid,ym,okOnly)=>meets.filter(m=>C[m.c]&&C[m.c].owner===uid&&m.part.acomp&&m.fecha<=TODAY&&(!ym||m.fecha.startsWith(ym))&&(!okOnly||m.ok)).reduce((a,m)=>a+dur(m),0);
-const pendMeets=u=>isAdmin(u)?meets.filter(m=>!m.ok&&m.fecha<=TODAY):[];
+const meetMin=(uid,ym,okOnly)=>meets.filter(m=>C[m.c]&&C[m.c].owner===uid&&m.part.acomp&&isPast(m)&&(!ym||m.fecha.startsWith(ym))&&(!okOnly||m.ok)).reduce((a,m)=>a+dur(m),0);
+const pendMeets=u=>isAdmin(u)?meets.filter(m=>!m.ok&&isPast(m)):[];
 const canMeet=(u,c)=>isAdmin(u)||(isCoord(u)&&(c.owner===u.id||U[c.owner].coord===u.id));
 const myObs=u=>regs.filter(r=>r.u===u.id&&r.obs&&['pendiente','nota'].includes(r.obs.estado));
 const obsResp=u=>regs.filter(r=>r.obs&&r.obs.estado==='rechazada'&&!r.ok&&supervises(u,r.u));
@@ -641,12 +694,12 @@ function calMenu(title,fecha,inn,out,lugar,det){
  return `<details class="cal"><summary>${ico('jornadas',16)} Agregar al calendario</summary><div class="calm"><a href="${g}" target="_blank" rel="noopener">Google Calendar</a><a href="${o}" target="_blank" rel="noopener">Outlook</a><a href="data:text/calendar;charset=utf-8,${E(ics)}" download="pacto-${p(fecha)}.ics">Apple / otro (.ics)</a></div></details>`}
 const meetCal=m=>calMenu(`${m.tipo} · ${C[m.c].p}`,m.fecha,m.inn,m.out,m.lugar,`Pacto · ${partTxt(m)}`);
 const instCal=n=>calMenu(`${n.tipo}: ${n.tema} · Pacto`,n.fecha,n.inn,n.out,n.mod==='Virtual'?'Videollamada':'Oficina de Pacto · Cordón',`Coordina ${U[n.coord].n}`);
-function meetRow(m,o={}){const d=D(m.fecha),c=C[m.c],fut=m.fecha>TODAY;
+function meetRow(m,o={}){const d=D(m.fecha),c=C[m.c],fut=!isPast(m);
  return `<div class="rrow click" data-a="viewMeet" data-id="${m.id}" role="button" tabindex="0"><div class="dbox ${fut?'fut':'inst'}"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div>
  <div class="rmain"><b>${esc(m.tipo)}</b><span>${o.case?esc(c.p)+' · ':''}${DOW[d.getDay()]} · ${m.inn}–${m.out} · ${esc(m.mod)}${o.approve?' · <b class="hh">'+hfmt(dur(m))+'</b> para '+esc(U[c.owner].n):''}</span></div>
  ${o.approve?`<button class="btn sm" data-a="approveMeet" data-id="${m.id}">Aprobar</button>`:`<div class="rend">${fut?'<span class="st amb2">Próxima</span>':(m.informe?`<span class="st ${o.fam?'':'ok'}">${o.fam?'Ver informe':'Con informe'}</span>`:'<span class="st pe">Sin informe</span>')}</div>`}</div>`}
 function meetsTab(c){
- const u=S.u,list=meets.filter(m=>m.c===c.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),fut=list.filter(m=>m.fecha>TODAY).reverse(),past=list.filter(m=>m.fecha<=TODAY);
+ const u=S.u,list=meets.filter(m=>m.c===c.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),fut=list.filter(m=>!isPast(m)).reverse(),past=list.filter(m=>isPast(m));
  return `<div class="hrow" style="margin-bottom:10px"><p class="muted small" style="margin:0;max-width:56ch">Reuniones de inicio, mitad y cierre de año, con la institución, con el equipo tratante o del acompañante con la familia. Las horas se le pagan al acompañante y cada una tiene su informe.</p>${canMeet(u,c)?`<button class="btn sm" data-a="newMeet" data-id="${c.id}">${ico('plus',16)} Nueva instancia</button>`:''}</div>
  ${fut.length?`<div class="mhead"><span>Próximas</span><span></span></div><div class="list">${fut.map(m=>meetRow(m)).join('')}</div>`:''}
  <div class="mhead"><span>Realizadas</span><span>${past.length}</span></div><div class="list">${past.map(m=>meetRow(m)).join('')||'<div class="card empty">Todavía no hay instancias.</div>'}</div>`}
@@ -709,15 +762,108 @@ function entry(r,{showCase=false,fam=false}={}){
   ${acts.length?`<div class="acts">${acts.join('')}</div>`:''}
  </div>`}
 
+/* ============ notificaciones, informes pedidos y comunicados (v0.6) ============ */
+const missingFor=uid=>{const out=[];ownCases(U[uid]).forEach(c=>{let d=addDays(TODAY,-14);if(d<c.inicio)d=c.inicio;while(d<TODAY){if(c.dias.includes(D(d).getDay())&&!REGSET.has(c.id+'|'+d))out.push({c:c.id,d});d=addDays(d,1)}});return out};
+let REGSET=new Set();const buildRegSet=()=>{REGSET=new Set(regs.map(r=>r.c+'|'+r.d))};
+const pedScope=u=>pedidos.filter(p=>isAdmin(u)||p.by===u.id||canMeet(u,C[p.c]));
+const pedFor=u=>pedidos.filter(p=>p.para===u.id&&p.estado==='pendiente');
+const AUDN={todos:'Toda la red (equipo y familias)',equipo:'Todo el equipo (acompañantes y coordinación)',acomp:'Solo acompañantes',coord:'Solo coordinación',familias:'Todas las familias',grupo:'Equipos de coordinación',personas:'Personas específicas'};
+function recipients(k){const a=k.aud,T=users.filter(u=>u.role!=='familia'&&u.role!=='admin'),F=users.filter(u=>u.role==='familia');let r=[];
+ if(a.tipo==='todos')r=users.filter(u=>u.role!=='admin');else if(a.tipo==='equipo')r=T;else if(a.tipo==='acomp')r=T.filter(u=>u.role==='acomp');else if(a.tipo==='coord')r=T.filter(u=>u.role==='coord');else if(a.tipo==='familias')r=F;
+ else if(a.tipo==='grupo'){r=T.filter(u=>a.coords.includes(u.id)||a.coords.includes(u.coord));if(a.fam){const ids=new Set(r.map(x=>x.id));r=r.concat(F.filter(f=>ids.has(C[f.caso]?.owner)))}}
+ else if(a.tipo==='personas')r=users.filter(u=>a.ids.includes(u.id));return r}
+const audTxt=k=>k.aud.tipo==='grupo'?`Equipo de ${k.aud.coords.map(id=>U[id].n).join(', ')}${k.aud.fam?' y sus familias':''}`:k.aud.tipo==='personas'?`${k.aud.ids.length} personas`:AUDN[k.aud.tipo];
+const comFor=u=>comunicados.filter(k=>k.estado==='publicado'&&(isAdmin(u)||recipients(k).some(x=>x.id===u.id))).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+const BASEURL=location.hostname.endsWith('github.io')?location.href.split('#')[0]:'https://pazsocialmedia.github.io/pacto-portal/';
+const comLink=k=>BASEURL+'#comunicado-'+k.id;
+/* participación en eventos */
+const evFor=u=>{const ev=[];
+ insts.forEach(n=>{if(n.asist.includes(u.id)||n.coord===u.id||(isAdmin(u)&&n.tipo==='Capacitación'))ev.push({k:'g',x:n,t:`${n.tipo}: ${n.tema}`,go:{v:'instancias',m:{type:'viewInst',id:n.id}}})});
+ meets.forEach(m=>{const c=C[m.c];if(!c)return;const me=(u.role==='familia'&&u.caso===m.c&&m.part.familia)||(c.owner===u.id&&m.part.acomp)||(u.role==='coord'&&coordOf(c).id===u.id&&m.part.coord&&c.owner!==u.id)||(isAdmin(u)&&m.part.admin);if(me)ev.push({k:'m',x:m,t:`${m.tipo} · ${c.p}`,go:u.role==='familia'?{v:'fam',f:{tab:'instancias'},m:{type:'viewMeet',id:m.id}}:{v:'caso',caseId:m.c,ct:'mt',m:{type:'viewMeet',id:m.id}}})});
+ return ev};
+const NI={horas:'registros',equipo:'equipo',informe:'informes',evento:'jornadas',factura:'facturas',recibo:'recibos',obs:'mail',rev:'revisiones',com:'comunicados'};
+const NPREF=[['horas','Registro de horas'],['informe','Informes pedidos'],['evento','Instancias y reuniones'],['pagos','Facturas y recibos'],['obs','Observaciones y revisiones'],['com','Comunicados']];
+const prefKey={horas:'horas',equipo:'horas',informe:'informe',evento:'evento',factura:'pagos',recibo:'pagos',obs:'obs',rev:'obs',com:'com'};
+const READ=new Set();const prefsOf=u=>{S.prefs=S.prefs||{};return S.prefs[u.id]||(S.prefs[u.id]=Object.fromEntries(NPREF.map(([k])=>[k,{portal:true,push:true,email:k!=='evento'}])))};
+function notifsFor(u){const N=[],add=(o)=>N.push({lvl:'info',f:TODAY,...o});
+ if(!REGSET.size)buildRegSet();
+ /* horas faltantes */
+ if(u.role==='acomp'||u.role==='coord'){const miss=missingFor(u.id);if(miss.length){const old=miss.reduce((a,x)=>x.d<a?x.d:a,TODAY),days=ddiff(TODAY,old),cs=new Set(miss.map(x=>x.c)).size;
+  if(days>=2)add({id:'horas-'+miss.length+'-'+old,k:'horas',lvl:days>=4?'urg':'warn',t:`Te ${miss.length===1?'falta':'faltan'} registrar ${miss.length} ${miss.length===1?'jornada':'jornadas'}`,x:`De ${cs} ${cs===1?'caso':'casos'} · la más antigua es del ${fd(old)} (${days} días de atraso).`,f:TODAY,go:{v:'registros',f:{mes:''}}})}}
+ if(u.role==='coord'){const t=team(u).map(p=>({p,m:missingFor(p.id)})).filter(x=>x.m.some(y=>ddiff(TODAY,y.d)>=2));if(t.length){const tot=t.reduce((a,x)=>a+x.m.length,0);add({id:'eq-'+tot,k:'equipo',lvl:'warn',t:`${t.length} ${t.length===1?'persona':'personas'} de tu equipo con jornadas sin registrar`,x:`${tot} jornadas en total: ${t.slice(0,3).map(x=>x.p.n.split(' ')[0]+' ('+x.m.length+')').join(', ')}${t.length>3?'…':''}`,go:{v:'equipo'}})}}
+ /* informes pedidos */
+ pedFor(u).forEach(p=>{const n=ddiff(p.venc,TODAY),c=C[p.c];if(n>14)return;add({id:'ped-'+p.id+'-'+n,k:'informe',lvl:n<0||n<=3?'urg':n<=7?'warn':'info',t:`${p.tipo} de ${c.p}`,x:n<0?`Venció hace ${-n} ${n===-1?'día':'días'} (${fd(p.venc)}). Te seguimos avisando hasta que lo subas.`:`Vence ${n===0?'hoy':n===1?'mañana':'en '+n+' días'} (${fd(p.venc)}). Pedido por ${U[p.by].n}.`,f:TODAY,go:{v:'caso',caseId:p.c,ct:'inf'}})});
+ if(isAdmin(u)||isCoord(u)){const ent=pedidos.filter(p=>p.by===u.id&&p.estado==='entregado'&&ddiff(TODAY,p.entregado)<=7);if(ent.length>2)add({id:'pedok-n'+ent.length,k:'informe',t:`${ent.length} informes entregados esta semana`,x:'De los que pediste. Podés verlos todos en Informes pedidos.',f:ent.reduce((a,p)=>p.entregado>a?p.entregado:a,''),go:{v:'pedidos',f:{est:'ok'}}});else ent.forEach(p=>add({id:'pedok-'+p.id,k:'informe',t:`${U[p.para].n} subió el ${p.tipo.toLowerCase()}`,x:`${C[p.c].p} · ${fd(p.entregado)}`,f:p.entregado,go:{v:'caso',caseId:p.c,ct:'inf',m:{type:'viewInf',id:p.infId}}}));
+  const venc=pedScope(u).filter(p=>p.estado==='pendiente'&&ddiff(p.venc,TODAY)<=0);if(venc.length)add({id:'pedv-'+venc.length,k:'informe',lvl:'warn',t:`${venc.length} ${venc.length===1?'informe pedido vencido':'informes pedidos vencidos'}`,x:'Todavía no se subieron al portal.',go:{v:'pedidos',f:{est:'venc'}}})}
+ /* eventos: creación, 7 días, 1 día, 1 hora */
+ evFor(u).forEach(e=>{const x=e.x;if(isPast(x))return;const n=ddiff(x.fecha,TODAY),mins=toMin(x.inn)-toMin(NOWT);let r=null;
+  if(n===0&&mins>0&&mins<=60)r=['1h','urg',`Empieza en ${mins} minutos`];else if(n===1)r=['1d','warn','Es mañana'];else if(n===7)r=['7d','info','Falta una semana'];else if(x.creado===TODAY)r=['new','info','Nueva instancia agendada'];else if(n===0)r=['hoy','warn','Es hoy'];
+  if(r)add({id:`ev-${x.id}-${r[0]}`,k:'evento',lvl:r[1],t:`${r[2]}: ${e.t}`,x:`${fd(x.fecha)} · ${x.inn}–${x.out}${x.lugar?' · '+x.lugar:''}`,f:x.creado===TODAY&&r[0]==='new'?TODAY:TODAY,go:e.go,cal:x})});
+ /* facturas, recibos */
+ if(u.role==='familia'){facturas.filter(x=>x.c===u.caso&&x.estado==='pendiente'&&ddiff(TODAY,x.emision)<=10).forEach(x=>add({id:'fac-'+x.id,k:'factura',lvl:'info',t:`Tenés una nueva factura de ${ymTxt(x.mes)}`,x:`${money(x.monto)} · vence ${fd(x.venc)}`,f:x.emision,go:{v:'fam',f:{tab:'pagos'}}}));
+  facturas.filter(x=>x.c===u.caso&&x.rechazo).forEach(x=>add({id:'facr-'+x.id,k:'factura',lvl:'warn',t:'Administración rechazó tu comprobante',x:x.rechazo,go:{v:'fam',f:{tab:'pagos'}}}))}
+ if(isAdmin(u)){const n=facturas.filter(x=>x.estado==='enviado').length;if(n)add({id:'comp-'+n,k:'factura',t:`${n} comprobantes de pago por confirmar`,x:'Las familias enviaron el comprobante desde el portal.',go:{v:'facturas',f:{est:'enviado'}}})}
+ recibos.filter(x=>x.u===u.id&&!x.visto).forEach(x=>add({id:'rec-'+x.id,k:'recibo',t:`Ya está tu recibo de sueldo de ${ymTxt(x.mes)}`,x:'Lo podés ver y descargar desde Mis recibos.',f:x.fecha,go:{v:'recibos'}}));
+ /* observaciones y revisiones */
+ regs.filter(r=>r.u===u.id&&r.obs&&['pendiente','nota'].includes(r.obs.estado)).forEach(r=>add({id:'obs-'+r.id,k:'obs',lvl:'warn',t:`${U[r.obs.by].n} ${r.obs.propIn?'propuso un cambio en':'observó'} tu jornada del ${fd(r.d)}`,x:r.obs.txt,f:r.obs.fecha,go:{v:'avisos'}}));
+ obsResp(u).forEach(r=>add({id:'obsr-'+r.id,k:'obs',t:`${U[r.u].n} respondió tu observación`,x:r.obs.resp,f:r.obs.respFecha||TODAY,go:{v:'aprob'}}));
+ regs.filter(r=>r.u===u.id&&r.rev&&r.revOk&&r.sup&&age(r.d)<=10).forEach(r=>add({id:'revok-'+r.id,k:'rev',t:`${U[r.supBy]?.n||'Coordinación'} respondió tu caso elevado a revisión`,x:`${C[r.c].p} · ${fd(r.d)}: ${r.sup}`,f:r.supF||r.d,go:{v:'caso',caseId:r.c,ct:'bita',f:{tipo:'rev'}}}));
+ if(isAdmin(u)||isCoord(u)){const n=openRevs(u).length;if(n)add({id:'revs-'+n,k:'rev',lvl:'warn',t:`${n} ${n===1?'comentario marcado':'comentarios marcados'} para revisión`,x:'Tu equipo pidió tu mirada en estas jornadas.',go:{v:'revisiones'}})}
+ /* comunicados */
+ comFor(u).filter(k=>ddiff(TODAY,k.fecha)<=14).forEach(k=>add({id:'com-'+k.id,k:'com',t:k.titulo,x:k.texto.slice(0,120)+(k.texto.length>120?'…':''),f:k.fecha,go:{v:u.role==='familia'?'fam':'comunicados',f:u.role==='familia'?{tab:S.f.tab||'perfil'}:{},m:{type:'viewCom',id:k.id}}}));
+ if(isAdmin(u)){const n=comunicados.filter(k=>k.estado==='propuesto').length;if(n)add({id:'comp-p-'+n,k:'com',lvl:'warn',t:`${n} ${n===1?'comunicado propuesto':'comunicados propuestos'} por coordinación`,x:'Revisalos y aprobalos para que se publiquen.',go:{v:'comunicados',f:{tab:'aprob'}}})}
+ const P=prefsOf(u);const L={urg:0,warn:1,info:2};
+ return N.filter(n=>P[prefKey[n.k]]?.portal!==false).sort((a,b)=>(READ.has(u.id+':'+a.id)-READ.has(u.id+':'+b.id))||L[a.lvl]-L[b.lvl]||b.f.localeCompare(a.f))}
+const unread=u=>notifsFor(u).filter(n=>!READ.has(u.id+':'+n.id)).length;
+function nItem(n,u,compact){const rd=READ.has(u.id+':'+n.id);return `<button class="nitem ${n.lvl} ${rd?'rd':''}" data-a="openNotif" data-id="${esc(n.id)}"><span class="nic">${ico(NI[n.k],18)}</span><span class="ntx"><b>${esc(n.t)}</b><span>${esc(n.x)}</span><em>${rel(n.f)}</em></span>${rd?'':'<i class="dot" aria-label="Sin leer"></i>'}</button>`}
+function notifPanel(u){if(!S.np)return '';const N=notifsFor(u);return `<div class="npanel" role="dialog" aria-label="Notificaciones"><div class="hrow" style="align-items:center;padding:6px 8px 10px;flex-wrap:nowrap"><b>Notificaciones</b><button class="linkb small" style="font-size:13px;white-space:nowrap" data-a="readAll">Marcar como leídas</button></div><div class="nlist">${N.slice(0,7).map(n=>nItem(n,u,true)).join('')||'<p class="muted small" style="padding:12px">No tenés notificaciones.</p>'}</div><button class="btn ghost sm" style="width:100%;justify-content:center;margin-top:8px" data-a="nav" data-v="notifs">Ver todas</button></div>`}
+const pushPerm=()=>typeof Notification==='undefined'?'nosoporta':Notification.permission;
+function vNotifs(){const u=S.u,N=notifsFor(u),tab=S.f.tab||'todas',P=prefsOf(u);const list=tab==='nl'?N.filter(n=>!READ.has(u.id+':'+n.id)):N;const pp=pushPerm();
+ return `<div class="head"><div><div class="eyebrow">Centro de notificaciones</div><h1>Notificaciones</h1><p class="muted">Cada aviso te lleva al lugar donde se resuelve. Los recordatorios siguen llegando hasta que la tarea queda hecha.</p></div><button class="btn ghost" data-a="readAll">Marcar todas como leídas</button></div>
+ <div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${tab==='todas'}" data-a="setf" data-k="tab" data-v="todas">Todas (${N.length})</button><button role="tab" aria-selected="${tab==='nl'}" data-a="setf" data-k="tab" data-v="nl">Sin leer (${unread(u)})</button></div>
+ <div class="nlist big">${list.map(n=>nItem(n,u)).join('')||'<div class="card empty">Estás al día. <span class="hand" style="font-size:22px">¡Nada pendiente!</span></div>'}</div>
+ <section class="card" style="margin-top:22px"><div class="hrow"><div><h3>Notificaciones push en este dispositivo</h3><p class="small muted" style="margin:4px 0 0">${pp==='granted'?'Activadas. Te llegan aunque el portal esté en otra pestaña.':pp==='denied'?'Bloqueadas en este navegador. Se activan desde la configuración del sitio.':pp==='nosoporta'?'Este visor no permite notificaciones. Probalo desde el link de GitHub Pages o con el portal instalado en el celular.':'Te avisamos en el celular o la computadora aunque no tengas el portal abierto.'}</p></div><span class="row">${pp==='default'?'<button class="btn" data-a="pushOn">Activar</button>':''}<button class="btn ghost" data-a="pushTest">Probar una notificación</button></span></div>
+  <details class="more" style="margin-top:14px"><summary>Qué me llega y por dónde</summary><table class="mtable" style="margin-top:10px"><thead><tr><td></td><td class="small"><b>Portal</b></td><td class="small"><b>Push</b></td><td class="small"><b>Email</b></td></tr></thead><tbody>${NPREF.map(([k,t])=>`<tr><td>${t}</td>${['portal','push','email'].map(ch=>`<td><input type="checkbox" class="cb" data-a="pref" data-k="${k}" data-v="${ch}" ${P[k][ch]?'checked':''} aria-label="${t} por ${ch}"></td>`).join('')}</tr>`).join('')}</tbody></table><p class="small muted">Los recordatorios de instancias llegan el día que se agendan, una semana antes, un día antes y una hora antes.</p></details></section>`}
+function showNToasts(){const u=S.u;if(!u)return;const N=notifsFor(u).filter(n=>!READ.has(u.id+':'+n.id)&&n.lvl!=='info').slice(0,2);let box=$('.ntoasts');if(box)box.remove();if(!N.length)return;box=document.createElement('div');box.className='ntoasts';box.setAttribute('role','status');
+ box.innerHTML=N.map(n=>`<div class="ntoast ${n.lvl}"><button class="ntclose" data-a="ntClose" aria-label="Cerrar">×</button><button class="ntbody" data-a="openNotif" data-id="${esc(n.id)}"><span class="nic">${ico(NI[n.k],18)}</span><span class="ntx"><b>${esc(n.t)}</b><span>${esc(n.x)}</span></span></button></div>`).join('');document.body.append(box);setTimeout(()=>box.remove(),9000);
+ if(pushPerm()==='granted'){try{const n=N[0];const no=new Notification('Pacto · '+n.t,{body:n.x,icon:'assets/iso.png',tag:n.id});no.onclick=()=>{window.focus();A.openNotif({id:n.id})}}catch(e){}}}
+function goLink(g){S.np=false;S.modal=null;$('.ntoasts')?.remove();if(g.v==='fam'){S.view=null;S.f=g.f||{};render();scrollTo(0,0)}else go(g.v,{caseId:g.caseId,personId:g.personId,ct:g.ct||'bita',f:g.f||{}});if(g.m)openM(g.m)}
+/* informes pedidos: vista */
+function pedRow(p,u){const c=C[p.c],n=ddiff(p.venc,TODAY);const st=p.estado==='entregado'?`<span class="st ok">Entregado ${fd(p.entregado)}</span>`:n<0?`<span class="st rv">Vencido hace ${-n} d</span>`:`<span class="st ${n<=3?'rv':n<=7?'amb2':'pe'}">Vence ${n===0?'hoy':'en '+n+' d'}</span>`;
+ return `<div class="rrow">${av(U[p.para])}<div class="rmain"><b>${esc(p.tipo)} · ${esc(c.p)}</b><span>${esc(U[p.para].n)} · vence ${fd(p.venc)} · pidió ${esc(U[p.by].n)}</span></div><div class="rend">${st}</div><span class="row" style="flex-wrap:nowrap;gap:6px">${p.estado==='pendiente'?ibtn('pedRemind',p.id,'mail','Enviar recordatorio'):''}${ibtn('openCaseInf',p.c,'eye','Ver caso')}</span></div>`}
+function vPedidos(){const u=S.u,f=S.f,est=f.est||'pend',tipo=f.tipo||'';let L=pedScope(u);
+ const tipos=[...new Set(L.map(p=>p.tipo))];if(tipo)L=L.filter(p=>p.tipo===tipo);
+ const cnt={pend:L.filter(p=>p.estado==='pendiente'&&ddiff(p.venc,TODAY)>=0).length,venc:L.filter(p=>p.estado==='pendiente'&&ddiff(p.venc,TODAY)<0).length,ok:L.filter(p=>p.estado==='entregado').length};
+ const list=L.filter(p=>est==='ok'?p.estado==='entregado':est==='venc'?p.estado==='pendiente'&&ddiff(p.venc,TODAY)<0:p.estado==='pendiente'&&ddiff(p.venc,TODAY)>=0).sort((a,b)=>a.venc.localeCompare(b.venc));
+ return `<div class="head"><div><div class="eyebrow">Seguimiento</div><h1>Informes pedidos</h1><p class="muted">Pedí informes semestrales, de fin de año o de situación con fecha límite. Quien tiene que entregarlo recibe recordatorios hasta que lo sube al portal.</p></div><button class="btn" data-a="newPed">${ico('plus',18)} Pedir informes</button></div>
+ <div class="grid g4" style="margin-bottom:14px"><div class="card stat"><div class="n">${cnt.pend}</div><div class="l">pendientes en plazo</div></div><div class="card stat"><div class="n" style="color:var(--warn)">${cnt.venc}</div><div class="l">vencidos</div></div><div class="card stat"><div class="n" style="color:var(--ok)">${cnt.ok}</div><div class="l">entregados</div></div><div class="card stat"><div class="n">${L.length?Math.round(cnt.ok/L.length*100):0}%</div><div class="l">de avance</div></div></div>
+ <div class="fbar">${chips('est','Estado',[['pend','Pendientes'],['venc','Vencidos'],['ok','Entregados']],est)}${tipos.length>1?chips('tipo','Tipo',[['','Todos'],...tipos.map(t=>[t,t])],tipo):''}</div>
+ <div class="list">${list.slice(0,80).map(p=>pedRow(p,u)).join('')||'<div class="card empty">No hay informes en este estado.</div>'}</div>${list.length>80?`<p class="muted small">Mostrando 80 de ${list.length}.</p>`:''}`}
+function pedCaseBox(c,u){const L=pedidos.filter(p=>p.c===c.id&&p.estado==='pendiente');const can=canMeet(u,c);
+ return `${L.map(p=>{const n=ddiff(p.venc,TODAY);return `<div class="card pedbox ${n<0||n<=3?'urg':''}"><div class="hrow"><div><div class="eyebrow">Informe pedido</div><b>${esc(p.tipo)}</b><div class="small muted">${n<0?`Venció hace ${-n} días`:`Vence ${n===0?'hoy':'en '+n+' días'}`} · ${fd(p.venc)} · pidió ${esc(U[p.by].n)}${p.nota?' · '+esc(p.nota):''}</div></div>${c.owner===u.id||isAdmin(u)?`<button class="btn sm" data-a="newInfPed" data-id="${p.id}">${ico('upload',16)} Subir informe</button>`:ibtn('pedRemind',p.id,'mail','Enviar recordatorio')}</div></div>`}).join('')}
+ ${can?`<div class="row" style="margin:0 0 10px"><button class="btn ghost sm" data-a="newPed" data-id="${c.id}">${ico('pedidos',16)} Pedir un informe</button></div>`:''}`}
+/* comunicados: vista */
+function comRow(k,u){return `<button class="tlc" data-a="viewCom" data-id="${k.id}" style="margin-bottom:10px"><span class="hrow" style="gap:6px"><b>${esc(k.titulo)}</b><span class="muted small">${fdl(k.fecha)}</span></span><span class="small" style="display:block;margin-top:6px">${esc(k.texto.slice(0,160))}${k.texto.length>160?'…':''}</span><span class="row" style="margin-top:8px"><span class="chip gray">${esc(audTxt(k))}</span>${k.estado==='propuesto'?'<span class="chip amb">Propuesto · esperando aprobación</span>':k.estado==='rechazado'?'<span class="chip warn">Rechazado</span>':''}<span class="small muted">${esc(U[k.by].n)}</span></span></button>`}
+function vComunicados(){const u=S.u,tab=S.f.tab||'rec';const rec=comFor(u),mine=comunicados.filter(k=>k.by===u.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),prop=comunicados.filter(k=>k.estado==='propuesto');
+ const L=tab==='mine'?mine:tab==='aprob'?prop:rec;const can=isAdmin(u)||isCoord(u);
+ return `<div class="head"><div><div class="eyebrow">Comunicados</div><h1>Comunicados de la red</h1><p class="muted">${isAdmin(u)?'Publicá avisos para toda la red o para grupos. Los que propone coordinación esperan tu aprobación.':isCoord(u)?'Proponé comunicados para tu equipo o sus familias. Administración los aprueba antes de publicarlos.':'Avisos de Pacto para el equipo.'}</p></div>${can?`<button class="btn" data-a="newCom">${ico('plus',18)} ${isAdmin(u)?'Nuevo comunicado':'Proponer comunicado'}</button>`:''}</div>
+ <div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${tab==='rec'}" data-a="setf" data-k="tab" data-v="rec">Recibidos (${rec.length})</button>${can?`<button role="tab" aria-selected="${tab==='mine'}" data-a="setf" data-k="tab" data-v="mine">${isAdmin(u)?'Enviados':'Míos'} (${mine.length})</button>`:''}${isAdmin(u)?`<button role="tab" aria-selected="${tab==='aprob'}" data-a="setf" data-k="tab" data-v="aprob">Por aprobar ${prop.length?`<span class="nb">${prop.length}</span>`:''}</button>`:''}</div>
+ ${L.map(k=>comRow(k,u)).join('')||'<div class="card empty">No hay comunicados acá.</div>'}`}
+function missBox(u){const L=missingFor(u.id).sort((a,b)=>a.d.localeCompare(b.d));if(!L.length)return '';const cs=new Set(L.map(x=>x.c)).size;
+ return `<section class="card missbox"><div class="eyebrow">Jornadas sin registrar</div><h3 style="margin:4px 0 2px">${L.length} ${L.length===1?'jornada':'jornadas'} de ${cs} ${cs===1?'caso':'casos'}</h3><p class="small muted" style="margin:0 0 10px">Según los días de cada ficha en las últimas dos semanas. Si ese día no hubo acompañamiento, avisale a tu coordinación.</p>
+ <div class="list">${L.map(x=>{const c=C[x.c],n=ddiff(TODAY,x.d);return `<div class="rrow"><div class="dbox ${n>=4?'late':''}"><b>${D(x.d).getDate()}</b><span>${MON[D(x.d).getMonth()]}</span></div><div class="rmain"><b>${esc(c.p)}</b><span>${fd(x.d)} · ${c.ini}–${c.fin} · ${n} ${n===1?'día':'días'} de atraso</span></div><button class="btn sm" data-a="newRegAt" data-id="${c.id}" data-v="${x.d}">Registrar</button></div>`}).join('')}</div></section>`}
+const checkHash=()=>{const h=location.hash.match(/^#comunicado-(cm\d+)$/);if(!h)return;S.pendCom=h[1];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(S.u&&!S._guest)openPendCom();else{render();toast('Ingresá como administración para revisar el comunicado')}};
+const openPendCom=()=>{if(!S.pendCom||!S.u)return;const id=S.pendCom;S.pendCom=null;if(!isAdmin(S.u)){toast('Ese link es para administración');return}if(!comunicados.some(k=>k.id===id)){toast('No se encontró el comunicado (en el prototipo los nuevos no se guardan al recargar)');return}go('comunicados',{f:{tab:'aprob'}});openM({type:'viewCom',id})};
+
 /* ============ navegación ============ */
 function navItems(){
  const u=S.u,it=[];
- if(isAdmin(u))it.push(['panel','Panel general'],['casos','Casos'],['equipo','Equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones'],['solicitudes','Fichas'],['facturas','Facturación'],['instancias','Instancias'],['reportes','Reportes'],['recibos','Recibos'],['biblio','Biblioteca']);
- else{it.push(['casos','Mis casos'],['registros','Mis registros']);if(isCoord(u))it.push(['equipo','Mi equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones']);it.push(['instancias','Instancias'],['biblio','Biblioteca'],['recibos','Mis recibos'])}
+ if(isAdmin(u))it.push(['panel','Panel general'],['casos','Casos'],['equipo','Equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones'],['solicitudes','Fichas'],['facturas','Facturación'],['instancias','Instancias'],['reportes','Reportes'],['pedidos','Informes pedidos'],['comunicados','Comunicados'],['recibos','Recibos'],['biblio','Biblioteca']);
+ else{it.push(['casos','Mis casos'],['registros','Mis registros']);if(isCoord(u))it.push(['equipo','Mi equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones'],['pedidos','Informes pedidos']);it.push(['instancias','Instancias'],['comunicados','Comunicados'],['biblio','Biblioteca'],['recibos','Mis recibos'])}
  return it}
-const SHORT={panel:'Panel',casos:'Casos',registros:'Registros',equipo:'Equipo',revisiones:'Revisiones',aprob:'Aprobar',solicitudes:'Fichas',facturas:'Facturas',instancias:'Instancias',reportes:'Reportes',biblio:'Biblioteca',recibos:'Recibos'};
+const SHORT={panel:'Panel',casos:'Casos',registros:'Registros',equipo:'Equipo',revisiones:'Revisiones',aprob:'Aprobar',solicitudes:'Fichas',facturas:'Facturas',instancias:'Instancias',reportes:'Reportes',biblio:'Biblioteca',recibos:'Recibos',pedidos:'Pedidos',comunicados:'Comunicados',notifs:'Avisos'};
 const mobPrimary=u=>isAdmin(u)?['panel','casos','revisiones','aprob']:isCoord(u)?['casos','equipo','revisiones','aprob']:['casos','registros','instancias','biblio'];
-const badge=k=>{const u=S.u;const n=k==='solicitudes'?pendSols().length:k==='aprob'?pendHours(u).length+pendInst(u).length:0;return n?` <span class="nb">${n}</span>`:''};
+const badge=k=>{const u=S.u;const n=k==='comunicados'&&isAdmin(u)?comunicados.filter(x=>x.estado==='propuesto').length:k==='pedidos'?pedScope(u).filter(p=>p.estado==='pendiente'&&ddiff(p.venc,TODAY)<0).length:k==='solicitudes'?pendSols().length:k==='aprob'?pendHours(u).length+pendInst(u).length:0;return n?` <span class="nb">${n}</span>`:''};
 
 /* ============ vistas equipo ============ */
 function vCasos(){
@@ -769,7 +915,7 @@ function bitacoraTab(c){
  ${rs.length>40?`<p class="muted small">Mostrando las 40 más recientes de ${rs.length}.</p>`:''}`}
 function informesTab(c,infs){
  const f=S.f.orig||'';const list=infs.filter(i=>!f||i.origen===f);
- return `<div class="hrow" style="margin-bottom:6px"><p class="muted small" style="margin:0;max-width:52ch">Todo el seguimiento desde el inicio: informes de Pacto, reuniones de equipo y devoluciones de la institución o del equipo tratante.</p><button class="btn sm" data-a="newInf" data-id="${c.id}">${ico('plus',16)} Cargar informe</button></div>
+ return `${pedCaseBox(c,S.u)}<div class="hrow" style="margin-bottom:6px"><p class="muted small" style="margin:0;max-width:52ch">Todo el seguimiento desde el inicio: informes de Pacto, reuniones de equipo y devoluciones de la institución o del equipo tratante.</p><button class="btn sm" data-a="newInf" data-id="${c.id}">${ico('plus',16)} Cargar informe</button></div>
  <div class="fbar">${chips('orig','Origen',[['','Todos'],['Pacto','Pacto'],['Institución','Institución'],['Equipo tratante','Equipo tratante'],['Familia','Familia']],f)}</div>
  <ol class="tl">${list.map(i=>`<li><button class="tlc" data-a="viewInf" data-id="${i.id}">
   <span class="hrow" style="gap:6px"><b>${esc(i.titulo)}</b><span class="muted small">${fdl(i.fecha)}</span></span>
@@ -780,7 +926,7 @@ function vRegistros(){
  const u=S.u,f=S.f,mes=f.mes??'2026-11';
  const own=ownCases(u);
  let rs=regs.filter(r=>r.u===u.id&&(!mes||inMonth(r,mes)));
- const ins=insts.filter(n=>(n.asist.includes(u.id)||n.coord===u.id)&&n.fecha<=TODAY&&(!mes||n.fecha.startsWith(mes))).concat(meets.filter(m=>C[m.c].owner===u.id&&m.part.acomp&&m.fecha<=TODAY&&(!mes||m.fecha.startsWith(mes))));
+ const ins=insts.filter(n=>(n.asist.includes(u.id)||n.coord===u.id)&&isPast(n)&&(!mes||n.fecha.startsWith(mes))).concat(meets.filter(m=>C[m.c].owner===u.id&&m.part.acomp&&isPast(m)&&(!mes||m.fecha.startsWith(mes))));
  const S_=a=>a.reduce((x,r)=>x+dur(r),0);
  const okJ=S_(rs.filter(r=>r.ok)),peJ=S_(rs.filter(r=>!r.ok)),okI=S_(ins.filter(n=>n.ok)),peI=S_(ins.filter(n=>!n.ok)),tot=okJ+peJ+okI+peI||1;
  let list=rs;if(f.caso)list=list.filter(r=>r.c===f.caso);if(f.est==='ok')list=list.filter(r=>r.ok);if(f.est==='pend')list=list.filter(r=>!r.ok);if(f.est==='rev')list=list.filter(r=>r.rev);
@@ -790,7 +936,7 @@ function vRegistros(){
  items.sort((a,b)=>b.d.localeCompare(a.d));
  let html='',cur='';
  items.slice(0,150).forEach(it=>{const ym=it.d.slice(0,7);if(ym!==cur){cur=ym;const m=items.filter(z=>z.d.startsWith(ym)).reduce((a,z)=>a+dur(z.x),0);html+=`<div class="mhead"><span>${ymTxt(ym)}</span><span>${hfmt(m)}</span></div>`}html+=it.k==='r'?regRow(it.x,{click:true}):it.k==='m'?meetRow(it.x,{case:true}):instRow(it.x)});
- return `<div class="head"><div><div class="eyebrow">Registro de horas</div><h1>Mis registros</h1></div></div>${myObs(u).length?`<div class="notice row" style="justify-content:space-between;margin:0 0 14px"><span>Tenés ${myObs(u).length} ${myObs(u).length===1?'observación':'observaciones'} sobre tus horas.</span><button class="btn sm" data-a="goAvisos">Ver y responder</button></div>`:''}
+ return `<div class="head"><div><div class="eyebrow">Registro de horas</div><h1>Mis registros</h1></div></div>${missBox(u)}${myObs(u).length?`<div class="notice row" style="justify-content:space-between;margin:0 0 14px"><span>Tenés ${myObs(u).length} ${myObs(u).length===1?'observación':'observaciones'} sobre tus horas.</span><button class="btn sm" data-a="goAvisos">Ver y responder</button></div>`:''}
  ${chips('mes','',monthChips,mes)}
  <section class="card sumc">
   <span class="flabel">${mes?ymTxt(mes):'Todo el período'}</span>
@@ -822,7 +968,7 @@ function vPersona(){
  const u=S.u,p=U[S.personId];if(!p||!supervises(u,p.id))return '<div class="card empty">Sin acceso.</div>';
  const ym=S.f.mes||'2026-11';
  const rsAll=regs.filter(r=>r.u===p.id),rs=rsAll.filter(r=>inMonth(r,ym)),ns=notas.filter(n=>n.u===p.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),ev=evals[p.id];
- const okJ=rs.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),peJ=rs.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),iM=instMin(p.id,ym)+meetMin(p.id,ym),iN=insts.filter(n=>(n.asist.includes(p.id)||n.coord===p.id)&&n.fecha<=TODAY&&n.fecha.startsWith(ym)).length+meets.filter(m=>C[m.c].owner===p.id&&m.fecha<=TODAY&&m.fecha.startsWith(ym)).length;
+ const okJ=rs.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),peJ=rs.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),iM=instMin(p.id,ym)+meetMin(p.id,ym),iN=insts.filter(n=>(n.asist.includes(p.id)||n.coord===p.id)&&isPast(n)&&n.fecha.startsWith(ym)).length+meets.filter(m=>C[m.c].owner===p.id&&isPast(m)&&m.fecha.startsWith(ym)).length;
  const rec=recibos.find(x=>x.u===p.id&&x.mes===ym);
  const evRows=ev?[['Fortalezas',ev.fort],['A mejorar',ev.mej],['Continuidad',ev.cont],['Evaluación de la coordinación',ev.evCoord],['Evaluación de Pacto',ev.evPacto],['Covisiones',ev.covis],['Capacitaciones',ev.capac],['Comentarios',ev.coment]].filter(x=>x[1]):[];
  return `<button class="back" data-a="back">${ico('back',18)} Volver</button>
@@ -899,12 +1045,12 @@ function vInstancias(){
  const canCreate=isCoord(u)||isAdmin(u);
  const tabs=`<div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${it==='g'}" data-a="setf" data-k="it" data-v="g">${ico('instancias',18)} Grupales</button><button role="tab" aria-selected="${it==='c'}" data-a="setf" data-k="it" data-v="c">${ico('equipo',18)} Con familias e instituciones</button></div>`;
  if(it==='c'){const ms=meets.filter(m=>isAdmin(u)||C[m.c].owner===u.id||canMeet(u,C[m.c])),when=f.w||'fut';
-  const l=ms.filter(m=>when==='fut'?m.fecha>TODAY:m.fecha<=TODAY).sort((a,b)=>when==='fut'?a.fecha.localeCompare(b.fecha):b.fecha.localeCompare(a.fecha));
+  const l=ms.filter(m=>when==='fut'?!isPast(m):isPast(m)).sort((a,b)=>when==='fut'?a.fecha.localeCompare(b.fecha):b.fecha.localeCompare(a.fecha));
   return `<div class="head"><div><div class="eyebrow">Reuniones de los casos</div><h1>Instancias</h1><p class="muted">Inicio, mitad y cierre de año, reuniones con instituciones y con familias. Se crean desde cada caso, en la pestaña Instancias.</p></div></div>${tabs}
   ${chips('w','',[['fut','Próximas'],['past','Realizadas']],when)}<div class="list" style="margin-top:8px">${l.slice(0,60).map(m=>meetRow(m,{case:true})).join('')||'<div class="card empty">No hay instancias.</div>'}</div>`}
  return `<div class="head"><div><div class="eyebrow">Covisiones, capacitaciones, talleres y reuniones</div><h1>Instancias</h1><p class="muted">Son horas pagas: se suman a cada persona que asistió${isAdmin(u)?'':', una vez que administración las aprueba'}.${!canCreate?` En noviembre sumaste <b>${hfmt(instMin(u.id,'2026-11'))}</b>.`:''}</p></div>${canCreate?`<button class="btn" data-a="newInst">${ico('plus',18)} Registrar instancia</button>`:''}</div>
  ${tabs}${chips('tipo','',[['','Todas'],['Covisión','Covisiones'],['Capacitación','Capacitaciones'],['Taller','Talleres'],['Reunión','Reuniones']],f.tipo||'')}
- <div class="grid g3" style="margin-top:8px">${list.sort((a,b)=>(b.fecha>TODAY)-(a.fecha>TODAY)||b.fecha.localeCompare(a.fecha)).slice(0,60).map(n=>{const me=n.asist.includes(u.id),ed=isAdmin(u)||n.coord===u.id,fut=n.fecha>TODAY;return `<article class="card case" data-a="viewInst" data-id="${n.id}" tabindex="0" role="button">
+ <div class="grid g3" style="margin-top:8px">${list.sort((a,b)=>(!isPast(b))-(!isPast(a))||b.fecha.localeCompare(a.fecha)).slice(0,60).map(n=>{const me=n.asist.includes(u.id),ed=isAdmin(u)||n.coord===u.id,fut=!isPast(n);return `<article class="card case" data-a="viewInst" data-id="${n.id}" tabindex="0" role="button">
   <div class="row" style="justify-content:space-between"><span class="chip">${esc(n.tipo)}</span><span class="row">${fut?'<span class="chip amb">Próxima</span>':n.ok?'<span class="chip ok">Horas aprobadas</span>':'<span class="chip gray">Por aprobar</span>'}${ed?ibtn('editInst',n.id,'edit','Editar instancia'):''}</span></div>
   <h3>${esc(n.tema)}</h3>
   <div class="facts sm"><span>${ico('jornadas',16)}${fd(n.fecha)} · ${n.inn}–${n.out}</span><span>${ico('user',16)}${esc(U[n.coord].n)} · ${esc(n.mod)}</span></div>
@@ -952,7 +1098,7 @@ function vAuditoria(ym,tabs){
  let items=[];
  if(tipo!=='inst')regs.filter(r=>inMonth(r,ym)&&(!p||r.u===p)&&(!est||(est==='ok'?r.ok:!r.ok))).forEach(r=>items.push({d:r.d,k:'r',x:r,m:dur(r)}));
  if(tipo!=='jor')insts.filter(n=>n.fecha.startsWith(ym)&&(!p||n.asist.includes(p)||n.coord===p)&&(!est||(est==='ok'?n.ok:!n.ok))).forEach(n=>items.push({d:n.fecha,k:'n',x:n,m:dur(n)*(p?1:n.asist.length+1)}));
- if(tipo!=='jor')meets.filter(m=>m.fecha.startsWith(ym)&&m.fecha<=TODAY&&(!p||C[m.c].owner===p)&&(!est||(est==='ok'?m.ok:!m.ok))).forEach(m=>items.push({d:m.fecha,k:'m',x:m,m:dur(m)}));
+ if(tipo!=='jor')meets.filter(m=>m.fecha.startsWith(ym)&&isPast(m)&&(!p||C[m.c].owner===p)&&(!est||(est==='ok'?m.ok:!m.ok))).forEach(m=>items.push({d:m.fecha,k:'m',x:m,m:dur(m)}));
  items.sort((a,b)=>b.d.localeCompare(a.d)||(a.k==='r'&&b.k==='r'?a.x.inn.localeCompare(b.x.inn):0));
  const tot=items.reduce((a,i)=>a+i.m,0);
  S._csv=['Fecha;Tipo;Colaborador;Caso / instancia;Entrada;Salida;Horas;Lugar;Estado;Aprobado por',...items.map(i=>i.k==='m'?[i.d,'Instancia de caso',U[C[i.x.c].owner].n,i.x.tipo+' · '+C[i.x.c].p,i.x.inn,i.x.out,hdec(i.m),i.x.lugar,i.x.ok?'Aprobada':'Pendiente',''].join(';'):i.k==='r'?[i.d,'Jornada',U[i.x.u].n,C[i.x.c].p,i.x.inn,i.x.out,hdec(i.m),i.x.cambio||C[i.x.c].lugar,i.x.ok?'Aprobada':'Pendiente',i.x.okBy?U[i.x.okBy].n:''].join(';'):[i.d,'Instancia',p?U[p].n:'Todos los asistentes ('+(i.x.asist.length+1)+')',i.x.tipo+': '+i.x.tema,i.x.inn,i.x.out,hdec(i.m),i.x.mod,i.x.ok?'Aprobada':'Pendiente',i.x.ok?'Administración':''].join(';'))].join('\n');
@@ -974,6 +1120,12 @@ function vDocs(){
  <tr><td>Coordinación</td><td>Equipo</td><td>Lo mismo que un acompañante + casos, registros, seguimiento y evaluación de su equipo</td><td>Aprobar horas, supervisar jornadas, resolver revisiones, publicar a la familia, cargar informes y devoluciones externas, solicitar cambios de ficha, registrar instancias grupales con asistentes, subir documentos a la biblioteca</td></tr>
  <tr><td>Administración</td><td>Equipo</td><td>Todo</td><td>Todo lo anterior + editar fichas, aprobar cambios de ficha, aprobar horas de instancias, facturación, panel general, reporte de horas para pagos</td></tr>
  <tr><td>Familia</td><td>Familias</td><td>Ficha del acompañado, contactos, jornadas, comentarios e informes que coordinación comparte, facturas</td><td>Consultar y enviar el comprobante de pago</td></tr></tbody></table></div>
+ <h3>Notificaciones (v0.6)</h3><ul>
+ <li><b>Dónde se ven:</b> campana con contador en el encabezado (panel con las últimas y “Ver todas”), centro de notificaciones, avisos emergentes al entrar (solo los urgentes o de atención) y push del navegador si la persona lo activa. Cada aviso abre el lugar donde se resuelve (registrar la jornada, el informe del caso, la instancia, la factura, el recibo, la observación, el comunicado).</li>
+ <li><b>Reglas:</b> jornadas sin registrar → desde 2 días de atraso, con la suma de jornadas y casos (urgente desde 4 días). Informes pedidos → desde 14 días antes del vencimiento; se vuelve “atención” a 7 días y “urgente” a 3 días o vencido; se apaga al subir el informe. Instancias → el día que se crean, 7 días antes, 1 día antes, el mismo día y 1 hora antes. Comunicados → al publicarse (durante 14 días en la campana).</li>
+ <li><b>Hora simulada:</b> el prototipo usa como “ahora” el 1 de diciembre de 2026 a las 18:00, para que se vean todos los tipos de aviso.</li>
+ <li><b>Comunicados con aprobación:</b> coordinación propone, el comunicado queda “propuesto” y se genera un link <code>…/#comunicado-ID</code>. Al abrirlo, administración entra directo al comunicado con Aprobar, Editar o Rechazar. En el prototipo funciona con el comunicado de ejemplo (los nuevos no se guardan al recargar).</li>
+ <li><b>Push real en producción:</b> service worker + Web Push con claves VAPID; las suscripciones se guardan por usuario y dispositivo; un cron (por ejemplo cada 15 minutos con Supabase Edge Functions o Vercel Cron) calcula los recordatorios con las mismas reglas y envía push y email. En iPhone el push web requiere instalar el portal en la pantalla de inicio (PWA, iOS 16.4+). Las notificaciones leídas y las preferencias se guardan en la base (tablas <code>notificaciones</code>, <code>preferencias_notif</code>, <code>push_suscripciones</code>, <code>informes_pedidos</code>, <code>comunicados</code>).</li></ul>
  <h3>Reglas de negocio implementadas</h3><ul>
  <li>Un caso tiene un solo responsable (acompañante o coordinador). Un acompañante puede tener N casos.</li>
  <li>Cada jornada guarda fecha, entrada, salida, lugar, y opcionalmente objetivo, actividades, nivel de participación, situaciones significativas y comentario (modelo de bitácora de Pacto). El lugar viene de la ficha; si cambia ese día, se marca y se describe en texto libre.</li>
@@ -1043,7 +1195,7 @@ function vFamilia(){
   <div class="card"><h3>Objetivos del acompañamiento</h3><ul class="clean" style="margin-top:10px">${c.obj.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="sec"><h4>Info clave</h4><ul class="clean">${c.clave.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
   <div class="card"><h3>Quiénes acompañan</h3><div class="row" style="margin-top:12px">${av(o)}<div><b>${esc(o.n)}</b><div class="small muted">${roleName[o.role]} · ${esc(o.mail)}</div></div></div>${co.id!==o.id?`<div class="row" style="margin-top:10px">${av(co)}<div><b>${esc(co.n)}</b><div class="small muted">Coordinación · ${esc(co.mail)}</div></div></div>`:''}<p class="small muted" style="margin-bottom:0">WhatsApp de Pacto: +598 99 152 614</p></div></div>
   <div class="row" style="margin-top:16px"><button class="linkb small" data-a="famJor">${ico('clock',16)} Ver registro de entradas y salidas</button></div>`;
- if(tab==='instancias'){const ms=meets.filter(m=>m.c===c.id&&(m.fecha>TODAY?m.part.familia:(m.fam||m.part.familia))).sort((a,b)=>b.fecha.localeCompare(a.fecha));const fut=ms.filter(m=>m.fecha>TODAY).reverse(),past=ms.filter(m=>m.fecha<=TODAY);
+ if(tab==='instancias'){const ms=meets.filter(m=>m.c===c.id&&(!isPast(m)?m.part.familia:(m.fam||m.part.familia))).sort((a,b)=>b.fecha.localeCompare(a.fecha));const fut=ms.filter(m=>!isPast(m)).reverse(),past=ms.filter(m=>isPast(m));
   body=`<p class="muted">Reuniones del año con el equipo de Pacto, la institución o el acompañante. Cuando hay informe compartido, lo ves acá.</p>${fut.length?`<div class="mhead"><span>Próximas</span><span></span></div>${fut.map(m=>`<div class="card" style="margin-bottom:10px"><div class="hrow"><div><b>${esc(m.tipo)}</b><div class="small muted">${fd(m.fecha)} · ${m.inn}–${m.out} · ${esc(m.lugar)}</div><div class="small muted">Participan: ${esc(partTxt(m))}</div></div></div><div style="margin-top:10px">${meetCal(m)}</div></div>`).join('')}`:''}<div class="mhead"><span>Realizadas</span><span></span></div><div class="list">${past.map(m=>meetRow(m,{fam:true})).join('')||'<div class="card empty">Todavía no hay instancias.</div>'}</div>`}
  if(tab==='jornadas')body=`<button class="back" data-a="setf" data-k="tab" data-v="perfil">${ico('back',18)} Volver al perfil</button>`;
  if(tab==='bitacora')body=`<p class="muted">Comentarios que el equipo de coordinación compartió con ustedes.</p>${pub.slice(0,30).map(r=>entry(r,{fam:true})).join('')||'<div class="card empty">Todavía no hay comentarios compartidos.</div>'}`;
@@ -1091,7 +1243,7 @@ function modal(){
   <div id="ob_pw" class="two2" hidden><label>Entrada<input type="time" id="ob_i" value="${r.inn}"></label><label>Salida<input type="time" id="ob_o" value="${r.out}"></label></div>
   ${btns('Enviar al acompañante')}</form>`,'Le llega un aviso. Si propusiste un horario, lo puede aceptar o rechazar con un comentario. Las horas quedan pendientes mientras tanto.')}
  if(m.type==='obsRej'){const r=regs.find(x=>x.id===m.id);return ov(r.obs.estado==='pendiente'?'Rechazar modificación':'Responder observación',`<form id="obsrf"><label>Comentario para ${esc(U[r.obs.by].n)}<textarea id="or_t" required placeholder="Contá por qué el horario registrado es correcto"></textarea></label>${btns('Enviar')}</form>`)}
- if(m.type==='viewMeet'){const x=meets.find(y=>y.id===m.id),c=C[x.c],fam=u.role==='familia',ed=!fam&&canMeet(u,c),fut=x.fecha>TODAY;
+ if(m.type==='viewMeet'){const x=meets.find(y=>y.id===m.id),c=C[x.c],fam=u.role==='familia',ed=!fam&&canMeet(u,c),fut=!isPast(x);
   return ov(esc(x.tipo),`<div class="row" style="margin-top:8px">${fut?'<span class="chip amb">Próxima</span>':(x.ok?'<span class="chip ok">Horas aprobadas</span>':'<span class="chip gray">Horas por aprobar</span>')}${!fam&&x.fam?'<span class="chip ok">Informe compartido con la familia</span>':''}</div>
   ${kv([['Acompañado',esc(c.p)],['Fecha',`${fdl(x.fecha)} · ${x.inn}–${x.out}`],['Modalidad',esc(x.mod)],['Lugar',esc(x.lugar)],['Participan',esc(partTxt(x))],!fam&&['Horas al acompañante',`${hfmt(dur(x))} para ${esc(U[c.owner].n)}`]])}
   <div style="margin-top:12px">${meetCal(x)}</div>
@@ -1165,7 +1317,27 @@ function modal(){
   ${(i.secs||[]).map(([h,t])=>`<div class="sec"><h4>${esc(h)}</h4><p style="margin:0">${esc(t)}</p></div>`).join('')}
   ${i.archivo?`<div class="row" style="margin-top:14px"><button class="btn sm ghost" data-a="openPdf" data-k="informe" data-id="${i.id}" data-t="${esc(i.archivo)}">${ico('eye',16)} Ver archivo adjunto</button></div>`:''}
   <div class="row" style="justify-content:space-between;margin-top:18px"><span class="row">${isAdmin(u)?ibtn('editInf',i.id,'edit','Editar informe')+ibtn('askDel',i.id,'del','Eliminar informe','del" data-k="inf'):''}${canShare&&isTeam(u)?`<button class="btn sm ${i.fam?'ghost':''}" data-a="infShare" data-id="${i.id}">${i.fam?'Dejar de compartir':'Compartir con la familia'}</button>`:''}</span><button class="btn ghost" data-a="closeM">Cerrar</button></div>`)}
+ if(m.type==='newPed'){const u=S.u,cs=isAdmin(u)?cases:cases.filter(c=>canMeet(u,c));const c0=m.caseId?C[m.caseId]:null;
+  return ov('Pedir informes',`<form id="pedf"><div class="two2"><label>Tipo de informe<select id="pd_t">${['Informe semestral','Informe de fin de año','Informe de situación','Informe trimestral'].map(t=>`<option>${t}</option>`).join('')}</select></label><label>Fecha límite<input type="date" id="pd_v" value="${addDays(TODAY,14)}" min="${TODAY}" required></label></div>
+  <fieldset class="days"><legend>A quién se lo pedís</legend>${c0?`<label class="check"><input type="radio" name="pd_a" value="caso" checked> Solo ${esc(c0.p)} (${esc(U[c0.owner].n)})</label>`:''}${isAdmin(u)?`<label class="check"><input type="radio" name="pd_a" value="todos" ${c0?'':'checked'}> Todos los casos (${cases.length})</label>`:''}<label class="check"><input type="radio" name="pd_a" value="equipo" ${!c0&&!isAdmin(u)?'checked':''}> Casos de un equipo</label></fieldset>
+  <label>Equipo de coordinación<select id="pd_co">${(isAdmin(u)?users.filter(isCoord):[u]).map(c=>`<option value="${c.id}">${esc(c.n)} · ${cases.filter(k=>k.owner===c.id||U[k.owner].coord===c.id).length} casos</option>`).join('')}</select></label>
+  <label>Nota (opcional)<input id="pd_n" placeholder="Ej.: usar el modelo de la biblioteca"></label>${btns('Pedir y avisar')}</form>`,'Quien tiene que entregarlo recibe un aviso ahora y recordatorios a medida que se acerca la fecha, hasta que lo sube.')}
+ if(m.type==='newCom'||m.type==='editCom'){const u=S.u,k=m.id?comunicados.find(x=>x.id===m.id):{titulo:'',texto:'',aud:{tipo:isAdmin(u)?'todos':'grupo',coords:isCoord(u)?[u.id]:[],fam:false,ids:[]}};const people=users.filter(x=>x.role!=='admin').sort((a,b)=>a.n.localeCompare(b.n));
+  return ov(m.id?'Editar comunicado':isAdmin(u)?'Nuevo comunicado':'Proponer comunicado',`<form id="comf"><label>Título<input id="cm_t" required value="${esc(k.titulo)}"></label><label>Mensaje<textarea id="cm_x" required style="min-height:120px">${esc(k.texto)}</textarea></label>
+  <label>Para quién<select id="cm_a">${Object.entries(AUDN).map(([v,t])=>`<option value="${v}" ${k.aud.tipo===v?'selected':''}>${t}</option>`).join('')}</select></label>
+  <fieldset class="days" id="cm_gw" ${k.aud.tipo==='grupo'?'':'hidden'}><legend>Equipos</legend>${users.filter(isCoord).map(c=>`<label class="check"><input type="checkbox" class="cm_co" value="${c.id}" ${k.aud.coords.includes(c.id)?'checked':''}> ${esc(c.n)}</label>`).join('')}<label class="check" style="flex-basis:100%"><input type="checkbox" id="cm_fam" ${k.aud.fam?'checked':''}> Incluir a las familias de esos equipos</label></fieldset>
+  <fieldset class="att" id="cm_pw" ${k.aud.tipo==='personas'?'':'hidden'}><legend>Personas <input id="cm_q" placeholder="Buscar" style="min-height:32px;padding:4px 10px;font-size:14px;margin-left:6px"></legend>${people.map(p=>`<label class="check cm_pl" data-n="${esc(slug(p.n))}"><input type="checkbox" class="cm_p" value="${p.id}" ${k.aud.ids.includes(p.id)?'checked':''}> ${esc(p.n)} <span class="small muted">${roleName[p.role]}</span></label>`).join('')}</fieldset>
+  <div class="default" id="cm_cnt">Llega a ${recipients(k).length} personas</div>
+  ${btns(m.id?'Guardar':isAdmin(u)?'Publicar y notificar':'Enviar a administración')}</form>`,isAdmin(u)?'Se publica al instante y llega como notificación en el portal y push.':'Administración lo revisa antes de publicarlo. Vas a poder copiar un link para mandárselo directo.')}
+ if(m.type==='viewCom'){const u=S.u,k=comunicados.find(x=>x.id===m.id);if(!k)return '';const mine=k.by===u.id;
+  return ov(esc(k.titulo),`<div class="row" style="margin-top:8px">${k.estado==='propuesto'?'<span class="chip amb">Propuesto · esperando aprobación</span>':k.estado==='rechazado'?'<span class="chip warn">Rechazado</span>':'<span class="chip ok">Publicado</span>'}<span class="small muted">${esc(U[k.by].n)} · ${fdl(k.fecha)}</span></div>
+  <p style="white-space:pre-line;margin:14px 0">${esc(k.texto)}</p>
+  ${u.role!=='familia'&&u.role!=='acomp'?kv([['Para',esc(audTxt(k))],['Llega a',recipients(k).length+' personas'],k.aprobBy&&['Aprobado por',esc(U[k.aprobBy].n)],k.motivo&&['Motivo del rechazo',esc(k.motivo)]]):''}
+  ${mine&&k.estado==='propuesto'?`<div class="sec"><h4>Link para administración</h4><div class="row" style="flex-wrap:nowrap"><input id="cm_link" readonly value="${esc(comLink(k))}" style="flex:1;font-size:14px"><button class="btn sm" data-a="copyLink" data-id="${k.id}">Copiar link</button></div><p class="small muted" style="margin:6px 0 0">Mandáselo a administración por WhatsApp o email: al abrirlo, entra directo a aprobar este comunicado.</p></div>`:''}
+  <div class="row" style="justify-content:flex-end;margin-top:16px">${isAdmin(u)&&k.estado==='propuesto'?`<button class="btn ghost" data-a="editCom" data-id="${k.id}">${ico('edit',16)} Editar</button><button class="btn ghost" data-a="rejCom" data-id="${k.id}">Rechazar</button><button class="btn" data-a="aprCom" data-id="${k.id}">Aprobar y publicar</button>`:`<button class="btn" data-a="closeM">Cerrar</button>`}</div>`)}
+ if(m.type==='rejCom')return ov('Rechazar comunicado',`<form id="rjcf"><label>Motivo (lo ve quien lo propuso)<input id="rc_m" required></label>${btns('Rechazar')}</form>`);
  if(m.type==='newInf'){const c=C[m.caseId],canShare=isAdmin(u)||isCoord(u),e=m.id?informes.find(x=>x.id===m.id):{tipo:'',fecha:TODAY,origen:'Pacto',profesional:'',titulo:'',secs:[],archivo:'',fam:false};
+  if(m.ped&&!m.id){const p=pedidos.find(x=>x.id===m.ped);e.tipo=p.tipo;e.titulo=p.tipo}
   const so=(v,o)=>o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
   return ov(m.id?'Editar informe':'Cargar informe o comentario',`<form id="inff"><div class="two2"><label>Tipo<select id="it">${so(e.tipo,['Informe inicial','Informe trimestral','Informe de situación','Informe de fin de año','Reunión de equipo','Reunión previa','Devolución de profesional externo','Comentario de la institución','Comentario de la familia'])}</select></label><label>Fecha<input type="date" id="idt" value="${e.fecha}" max="${TODAY}"></label></div>
   <div class="two2"><label>Origen<select id="io">${so(e.origen,['Pacto','Institución','Equipo tratante','Familia'])}</select></label><label>Profesional (si es externo)<input id="ip" value="${esc(e.profesional||'')}" placeholder="Ej.: fonoaudióloga, maestra"></label></div>
@@ -1215,7 +1387,7 @@ function modal(){
   return ov('Evaluación de cierre 2026',`<form id="evf">${F.map(([k,l])=>`<label>${l}<textarea class="evx" data-k="${k}" style="min-height:64px">${esc(e[k]||'')}</textarea></label>`).join('')}${btns()}</form>`,esc(U[m.id].n)+' · privado')}
  // registrar jornada
  const E=m.editId?regs.find(x=>x.id===m.editId):null;
- const own=E?[C[E.c]]:ownCases(u),c=C[m.caseId]||own[0];const e=E||{d:TODAY,inn:c.ini,out:c.fin,cambio:'',obj:'',act:'',part:'',sit:'',txt:'',rev:false};
+ const own=E?[C[E.c]]:ownCases(u),c=C[m.caseId]||own[0];const e=E||{d:m.date||TODAY,inn:c.ini,out:c.fin,cambio:'',obj:'',act:'',part:'',sit:'',txt:'',rev:false};
  return ov(E?'Editar jornada':'Registrar jornada',`<form id="jf">
   <label>Caso<select id="jcase">${own.map(k=>`<option value="${k.id}" ${k.id===c.id?'selected':''}>${esc(k.p)} · ${esc(k.lugar)}</option>`).join('')}</select></label>
   <div class="two"><label>Fecha<input type="date" id="jd" value="${e.d}" max="${TODAY}" required></label><label>Entrada<input type="time" id="ji" value="${e.inn}" required></label><label>Salida<input type="time" id="jo" value="${e.out}" required></label></div>
@@ -1234,10 +1406,10 @@ function modal(){
 
 /* ============ shell ============ */
 function userMenu(u){return S.menu?`<div class="menu" role="menu"><div class="mhd">${av(u)}<div><b>${esc(u.n)}</b><div class="small muted">${roleName[u.role]}</div></div></div><button role="menuitem" data-a="docs">${ico('doc',18)} Documentación del prototipo</button><button role="menuitem" data-a="logout">${ico('out',18)} Salir</button></div>`:''}
-function topbar(u,label,withBell){
- const isA=u.role==='acomp';if(isA)withBell=true;const nRev=withBell?(isA?myObs(u).length:openRevs(u).length):0;
+function topbar(u,label){
+ const nU=unread(u);
  return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap">${logoImg()}<span class="portal d-only">${label}</span><span style="flex:1"></span>
- ${withBell?`<button class="bell" data-a="nav" data-v="${isA?'avisos':'revisiones'}" aria-label="${nRev} ${isA?'avisos':'comentarios por revisar'}">${ico('revisiones',20)}${nRev?`<b>${nRev}</b>`:''}</button>`:''}
+ <span class="bellw"><button class="bell" data-a="bell" aria-expanded="${!!S.np}" aria-label="Notificaciones: ${nU} sin leer">${ico('bell',20)}${nU?`<b>${nU>99?'99+':nU}</b>`:''}</button>${notifPanel(u)}</span>
  <button class="avbtn" data-a="menu" aria-haspopup="true" aria-expanded="${!!S.menu}">${av(u)}<span class="who d-only"><b>${esc(u.n)}</b><span>${roleName[u.role]}</span></span>${ico('down',16)}</button>${userMenu(u)}
  ${S.u.role!=='familia'?`<nav class="nav d-only" aria-label="Secciones">${navItems().map(([k,t])=>`<button data-a="nav" data-v="${k}" ${S.view===k||(k==='casos'&&S.view==='caso')?'aria-current="page"':''}>${t}${badge(k)}</button>`).join('')}</nav>`:''}
  </div></header>`}
@@ -1245,8 +1417,8 @@ function bottomNav(items,cur,act,key){return `<nav class="bnav m-only" aria-labe
 function shell(){
  const u=S.u;
  if(S._guest)return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap">${logoImg()}<span class="portal">Documentación</span></div></header><main class="wrap">${vDocs()}</main>`;
- if(u.role==='familia'){const tab=S.f.tab||'perfil';return topbar(u,'Portal Familias',false)+`<main class="wrap">${S.view==='docs'?vDocs():vFamilia()}</main>${S.view==='docs'?'':bottomNav(FAMT.map(([k,t])=>[k,t,k==='pagos'?famPend(u):0]),tab,'setf','tab')}`}
- const V={casos:vCasos,caso:vCaso,registros:vRegistros,equipo:vEquipo,persona:vPersona,revisiones:vRevisiones,aprob:vAprob,solicitudes:vSolicitudes,facturas:vFacturas,instancias:vInstancias,biblio:vBiblio,panel:vPanel,reportes:vReportes,recibos:vRecibos,avisos:vAvisos,docs:vDocs}[S.view]||vCasos;
+ if(u.role==='familia'){const tab=S.f.tab||'perfil';return topbar(u,'Portal Familias',false)+`<main class="wrap">${S.view==='docs'?vDocs():S.view==='notifs'?vNotifs():vFamilia()}</main>${['docs','notifs'].includes(S.view)?'':bottomNav(FAMT.map(([k,t])=>[k,t,k==='pagos'?famPend(u):0]),tab,'setf','tab')}`}
+ const V={casos:vCasos,caso:vCaso,registros:vRegistros,equipo:vEquipo,persona:vPersona,revisiones:vRevisiones,aprob:vAprob,solicitudes:vSolicitudes,facturas:vFacturas,instancias:vInstancias,biblio:vBiblio,panel:vPanel,reportes:vReportes,recibos:vRecibos,avisos:vAvisos,docs:vDocs,notifs:vNotifs,pedidos:vPedidos,comunicados:vComunicados}[S.view]||vCasos;
  const prim=mobPrimary(u),all=navItems();const curNav=S.view==='caso'?'casos':S.view==='persona'?'equipo':S.view;
  const bItems=prim.map(k=>[k,SHORT[k],k==='revisiones'?openRevs(u).length:k==='aprob'?pendHours(u).length+pendInst(u).length+pendMeets(u).length:0]);
  if(all.length>prim.length)bItems.push(['mas','Más',k=>0]);
@@ -1255,12 +1427,31 @@ function shell(){
  return topbar(u,'Portal Equipo',isAdmin(u)||isCoord(u))+`<main class="wrap">${V()}</main>
  ${showFab?`<div class="fab ${S.view==='caso'?'m-only':''}"><button class="btn" data-a="newReg" data-id="${fabCase}" aria-label="Registrar jornada">${ico('plus',20)}<span>Registrar jornada</span></button></div>`:''}
  ${bottomNav(bItems.map(x=>[x[0],x[1],typeof x[2]==='number'?x[2]:0]),prim.includes(curNav)?curNav:(curNav&&!prim.includes(curNav)?'mas':''),'navb')}`}
-function render(){ $('#app').innerHTML=(S.u?shell():vLogin())+modal(); }
+function render(){ buildRegSet(); $('#app').innerHTML=(S.u?shell():vLogin())+modal(); }
 const openM=(o,focus)=>{S.modal=o;render();if(focus)setTimeout(()=>$(focus)?.focus(),30)};
 const closeM=()=>{S.modal=null;render()};
 
 /* ============ acciones ============ */
 const A={
+ bell:()=>{$('.ntoasts')?.remove();S.np=!S.np;S.menu=false;render()},
+ openNotif:d=>{const u=S.u,n=notifsFor(u).find(x=>x.id===d.id);READ.add(u.id+':'+d.id);if(n)goLink(n.go);else render()},
+ readAll:()=>{notifsFor(S.u).forEach(n=>READ.add(S.u.id+':'+n.id));S.np=false;render();toast('Todas marcadas como leídas')},
+ ntClose:(d,t)=>t.closest('.ntoast')?.remove(),
+ pref:(d,t)=>{prefsOf(S.u)[d.k][d.v]=t.checked;toast('Preferencia guardada')},
+ pushOn:async()=>{try{await Notification.requestPermission();render();if(pushPerm()==='granted')A.pushTest()}catch(e){toast('Este visor no permite notificaciones')}},
+ pushTest:()=>{const n=notifsFor(S.u)[0]||{t:'Notificación de prueba',x:'Así te van a llegar los avisos del portal.',id:'test'};if(pushPerm()==='granted'){try{const no=new Notification('Pacto · '+n.t,{body:n.x,icon:'assets/iso.png',tag:'test-'+n.id});no.onclick=()=>{window.focus();if(n.go)goLink(n.go)};toast('Notificación enviada a este dispositivo');return}catch(e){}}
+  showNToasts();toast(pushPerm()==='nosoporta'?'Acá se ve dentro del portal. Para push real, abrilo desde GitHub Pages.':'Activá las notificaciones para recibir push.')},
+ newPed:d=>openM({type:'newPed',caseId:d.id||''}),
+ pedRemind:d=>{const p=pedidos.find(x=>x.id===d.id);toast('Recordatorio enviado a '+U[p.para].n)},
+ openCaseInf:d=>go('caso',{caseId:d.id,ct:'inf'}),
+ newInfPed:d=>{const p=pedidos.find(x=>x.id===d.id);openM({type:'newInf',caseId:p.c,ped:p.id},'#iti')},
+ newCom:()=>openM({type:'newCom'},'#cm_t'),
+ editCom:d=>openM({type:'editCom',id:d.id},'#cm_t'),
+ viewCom:d=>openM({type:'viewCom',id:d.id}),
+ rejCom:d=>openM({type:'rejCom',id:d.id},'#rc_m'),
+ aprCom:d=>{const k=comunicados.find(x=>x.id===d.id);k.estado='publicado';k.aprobBy=S.u.id;k.fecha=TODAY;S.modal=null;render();toast(`Publicado: llega a ${recipients(k).length} personas`)},
+ copyLink:async d=>{const k=comunicados.find(x=>x.id===d.id);try{await navigator.clipboard.writeText(comLink(k));toast('Link copiado')}catch(e){$('#cm_link')?.select();toast('Seleccionado: copialo con Ctrl+C')}},
+ newRegAt:d=>openM({type:'reg',caseId:d.id,date:d.v},'#ji'),
  tab:d=>{S.tab=d.v;render()},
  openPdf:d=>{const back=S.modal&&S.modal.type!=='pdf'?{a:{viewFact:'viewFact',viewMeet:'viewMeet',viewInf:'viewInf'}[S.modal.type]||'closeM',id:S.modal.id}:null;openM({type:'pdf',title:d.t||'Documento',url:fileUrl(d.k,d.id),back:back&&back.a!=='closeM'?back:null})},
  viewMeet:d=>openM({type:'viewMeet',id:d.id}),
@@ -1299,8 +1490,8 @@ const A={
  bulkSave:()=>{const ym=S.modal.mes;let n=0;S.bulk.filter(r=>r.u).forEach(r=>{const ex=recibos.find(x=>x.u===r.u&&x.mes===ym);if(ex){ex.archivo=r.f;ex.fecha=TODAY;ex.visto=false}else recibos.push({id:'rc'+(++rcid),u:r.u,mes:ym,archivo:r.f,fecha:TODAY,by:S.u.id,visto:false});n++});S.bulk=[];S.modal=null;S.f.mes=ym;render();toast(`${n} recibos cargados. Cada colaborador ya ve el suyo.`)},
  menu:()=>{S.menu=!S.menu;render()},
  navb:d=>{if(d.v==='mas'){S.menu=false;openM({type:'more'});return}S.modal=null;go(d.v)},
- login:d=>{S.u=U[d.id];S._guest=false;S.view=isAdmin(S.u)?'panel':'casos';S.hist=[];S.f={};render();scrollTo(0,0)},
- logout:()=>{S.u=null;S.modal=null;S.menu=false;render();scrollTo(0,0)},
+ login:d=>{S.u=U[d.id];S._guest=false;S.np=false;S.view=isAdmin(S.u)?'panel':'casos';S.hist=[];S.f={};render();scrollTo(0,0);if(S.pendCom)openPendCom();else setTimeout(showNToasts,500)},
+ logout:()=>{$('.ntoasts')?.remove();S.np=false;S.u=null;S.modal=null;S.menu=false;render();scrollTo(0,0)},
  nav:d=>{S.modal=null;go(d.v)},
  back:()=>{if(S._guest){S._guest=false;S.u=null;S.view=null;S.hist=[];render();return}const h=S.hist.pop();if(h)Object.assign(S,h,{f:{}});else S.view=isAdmin(S.u)?'panel':'casos';render()},
  docs:()=>{S.menu=false;S.modal=null;if(!S.u){S.u={id:'x',n:'Invitado',role:'acomp'};S._guest=true}go('docs')},
@@ -1341,7 +1532,7 @@ function factCalc(){const c=C[$('#fc')?.value],ym=$('#fm')?.value;if(!c)return;c
 let DLS=null;(async()=>{try{if(window.claude&&typeof window.claude.use==='function')DLS=await window.claude.use('downloads')}catch(e){}})();
 document.addEventListener('click',async e=>{const a=e.target.closest('a[download]');if(!a||!DLS)return;e.preventDefault();e.stopPropagation();
  try{const href=a.getAttribute('href');const blob=await (await fetch(href)).blob();const name=a.getAttribute('download')||decodeURIComponent(href.split('/').pop().split('?')[0]);await DLS.save({filename:name,data:blob});toast('Archivo descargado')}catch(err){if(!err||err.code!=='declined')toast('No se pudo descargar desde este visor. Probá desde el link de GitHub Pages.')}},true);
-document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;if(S.menu&&!e.target.closest('.menu,.avbtn')){S.menu=false;render();if(!e.target.closest('[data-a]'))return}const t=e.target.closest('[data-a]');if(!t)return;const fn=A[t.dataset.a];if(fn)fn(t.dataset,t,e)});
+document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;if(S.np&&!e.target.closest('.npanel,.bell')){S.np=false;render();if(!e.target.closest('[data-a]'))return}if(S.menu&&!e.target.closest('.menu,.avbtn')){S.menu=false;render();if(!e.target.closest('[data-a]'))return}const t=e.target.closest('[data-a]');if(!t)return;const fn=A[t.dataset.a];if(fn)fn(t.dataset,t,e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal)closeM();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){S.f[t.dataset.f]=t.value;render();document.querySelector(`[data-f="${t.dataset.f}"]`)?.focus()}
  if(t.id==='jcase'){const c=C[t.value];$('#ji').value=c.ini;$('#jo').value=c.fin;$('#jlugar').innerHTML=esc(c.lugar)+' <span class="muted small">(según la ficha)</span>';calc()}
@@ -1360,7 +1551,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,u=S.u
   const data={tipo:v('#mt_t'),fecha:v('#mt_d')||TODAY,inn:v('#mt_i'),out:v('#mt_o'),mod:v('#mt_m'),lugar:v('#mt_l')||(v('#mt_m')==='Virtual'?'Videollamada':'Oficina de Pacto · Cordón'),part,ext:v('#mt_e'),informe:v('#mt_inf'),fam:$('#mt_fam').checked};
   if(fname('#mt_f'))data.archivo=fname('#mt_f');
   if(S.modal.id){Object.assign(meets.find(y=>y.id===S.modal.id),data);closeM();toast('Instancia actualizada');return}
-  meets.push({id:'m'+(++mid),c:S.modal.caseId,archivo:'',...data,by:u.id,ok:isAdmin(u)});closeM();toast('Instancia creada'+(data.fecha>TODAY?'. Podés agregarla al calendario desde la instancia.':''));return}
+  meets.push({id:'m'+(++mid),c:S.modal.caseId,archivo:'',...data,by:u.id,ok:isAdmin(u)});closeM();toast('Instancia creada'+(!isPast(data)?'. Podés agregarla al calendario desde la instancia.':''));return}
  if(f.id==='magicf'){closeM();toast('Listo: si el email está registrado, le llega el link de acceso.');return}
  if(f.id==='casef'){const dias=[...document.querySelectorAll('.nc_dia:checked')].map(x=>+x.value);if(!dias.length)return toast('Elegí al menos un día');const tipoSel=v('#nc_tipo');const id='k'+(++cid);
   const c={id,p:v('#nc_p'),edad:+v('#nc_e'),grupo:+v('#nc_e')<13?'nino':+v('#nc_e')<18?'ado':+v('#nc_e')<65?'adulto':'mayor',cond:v('#nc_cond')||'Sin especificar',tipo:tipoSel==='Domicilio'?'Domicilio':'Escuela',inst:tipoSel==='Domicilio'?'':tipoSel,lugar:v('#nc_lugar')||tipoSel,dias,ini:v('#nc_ini'),fin:v('#nc_fin'),owner:v('#nc_owner'),tarifa:+v('#nc_tar')||600,
@@ -1374,9 +1565,18 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,u=S.u
  if(f.id==='rejf'){const x=facturas.find(y=>y.id===S.modal.id);x.estado='pendiente';x.rechazo=v('#rj');x.comp=null;closeM();toast('Comprobante rechazado. Le avisamos a la familia.');return}
  if(f.id==='uprecf'){const m=S.modal;recibos.push({id:'rc'+(++rcid),u:m.id,mes:m.mes,archivo:fname('#ur_f')||`Recibo ${m.mes} - ${U[m.id].n}.pdf`,fecha:TODAY,by:u.id,visto:false});closeM();toast('Recibo cargado');return}
  if(f.id==='supf'){const r=regs.find(x=>x.id===S.modal.id);r.sup=v('#supt');r.supBy=u.id;if($('#supres')?.checked)r.revOk=true;closeM();toast('Supervisión guardada');return}
+ if(f.id==='pedf'){const a=document.querySelector('input[name=pd_a]:checked')?.value||'caso',co=v('#pd_co');let cs=a==='caso'?[C[S.modal.caseId]]:a==='todos'?cases:cases.filter(k=>k.owner===co||U[k.owner].coord===co);const tipo=v('#pd_t'),venc=v('#pd_v');
+  let n=0;cs.forEach(c=>{if(pedidos.some(p=>p.c===c.id&&p.tipo===tipo&&p.estado==='pendiente'))return;pedidos.push({id:'q'+(++pid),c:c.id,tipo,para:c.owner,by:u.id,fecha:TODAY,venc,nota:v('#pd_n'),estado:'pendiente'});n++});
+  closeM();toast(n?`Pedido enviado: ${n} ${n===1?'informe':'informes'}. Ya les llegó el aviso.`:'Esos informes ya estaban pedidos');return}
+ if(f.id==='comf'){const tipo=v('#cm_a');const aud={tipo,coords:[...document.querySelectorAll('.cm_co:checked')].map(x=>x.value),fam:!!$('#cm_fam')?.checked,ids:[...document.querySelectorAll('.cm_p:checked')].map(x=>x.value)};
+  if(tipo==='grupo'&&!aud.coords.length)return toast('Elegí al menos un equipo');if(tipo==='personas'&&!aud.ids.length)return toast('Elegí al menos una persona');
+  if(S.modal.id){Object.assign(comunicados.find(x=>x.id===S.modal.id),{titulo:v('#cm_t'),texto:$('#cm_x').value.trim(),aud});openM({type:'viewCom',id:S.modal.id});toast('Comunicado actualizado');return}
+  const k={id:'cm'+(++kid),titulo:v('#cm_t'),texto:$('#cm_x').value.trim(),aud,fecha:TODAY,by:u.id,estado:isAdmin(u)?'publicado':'propuesto'};comunicados.push(k);
+  if(isAdmin(u)){closeM();toast(`Publicado: llega a ${recipients(k).length} personas`)}else{openM({type:'viewCom',id:k.id});toast('Enviado a administración. Copiá el link para avisarles.')}return}
+ if(f.id==='rjcf'){const k=comunicados.find(x=>x.id===S.modal.id);k.estado='rechazado';k.motivo=v('#rc_m');closeM();toast('Comunicado rechazado');return}
  if(f.id==='inff'){if(!v('#iti'))return toast('Poné un título');const notes=v('#inn');const data={tipo:v('#it'),fecha:v('#idt')||TODAY,origen:v('#io'),profesional:v('#ip'),titulo:v('#iti'),fam:!!$('#ifam')?.checked};
   if(S.modal.id){const i=informes.find(x=>x.id===S.modal.id);const orig=(i.secs||[]).map(([a,b])=>i.secs.length>1?a+': '+b:b).join('\n\n');Object.assign(i,data);if(notes!==orig)i.secs=notes?[['Notas',notes]]:[];if(fname('#if'))i.archivo=fname('#if');informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast('Informe actualizado');return}
-  informes.unshift({id:'i'+(++iid),c:S.modal.caseId,autor:u.id,...data,secs:notes?[['Notas',notes]]:[],archivo:fname('#if')});informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast(data.fam?'Guardado y compartido con la familia':'Guardado. Queda oculto para la familia hasta que lo compartas.');return}
+  informes.unshift({id:'i'+(++iid),c:S.modal.caseId,autor:u.id,...data,secs:notes?[['Notas',notes]]:[],archivo:fname('#if')});{const p=pedidos.find(x=>x.c===S.modal.caseId&&x.estado==='pendiente'&&(x.id===S.modal.ped||x.tipo===data.tipo));if(p){Object.assign(p,{estado:'entregado',infId:'i'+iid,entregado:TODAY});informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast(`Informe subido. Le avisamos a ${U[p.by].n} y se apagan los recordatorios.`);return}}informes.sort((a,b)=>b.fecha.localeCompare(a.fecha));closeM();toast(data.fam?'Guardado y compartido con la familia':'Guardado. Queda oculto para la familia hasta que lo compartas.');return}
  if(f.id==='fichaf'){const c=C[S.modal.caseId];const nv={cond:v('#f_cond'),tipo:v('#f_tipo'),lugar:v('#f_lugar'),dias:[...document.querySelectorAll('.f_dia:checked')].map(x=>+x.value),ini:v('#f_ini'),fin:v('#f_fin'),clave:v('#f_clave').split('\n').map(s=>s.trim()).filter(Boolean),obj:v('#f_obj').split('\n').map(s=>s.trim()).filter(Boolean),famN:v('#f_famN'),famTel:v('#f_famTel'),famMail:v('#f_famMail')};
   const cur=k=>k==='famN'?c.fam.n:k==='famTel'?c.fam.tel:k==='famMail'?c.fam.mail:c[k];
   const cambios=Object.keys(nv).filter(k=>JSON.stringify(nv[k])!==JSON.stringify(cur(k))).map(k=>({campo:k,de:Array.isArray(cur(k))?[...cur(k)]:cur(k),a:nv[k]}));
@@ -1398,11 +1598,13 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,u=S.u
   const cam=$('#jcam').checked?v('#jcamt'):'';if($('#jcam').checked&&!cam){$('#jcamt').focus();return toast('Contanos dónde fue la jornada')}
   if(S.modal.editId){const r=regs.find(x=>x.id===S.modal.editId);Object.assign(r,{d:v('#jd'),inn,out,cambio:cam,txt:v('#jt'),obj:v('#jobj'),act:v('#jact'),part:v('#jpart'),sit:v('#jsit')});sortRegs();closeM();toast('Jornada actualizada');return}
   const r={id:'r'+(++rid),c:v('#jcase'),u:u.id,d:v('#jd'),inn,out,cambio:cam,txt:v('#jt'),obj:v('#jobj'),act:v('#jact'),part:v('#jpart'),sit:v('#jsit'),rev:$('#jrev').checked,revOk:false,sup:'',supBy:null,ok:false,okBy:null,pub:false};
-  regs.unshift(r);sortRegs();S.modal=null;
+  regs.unshift(r);sortRegs();if(S.modal.date){S.modal=null;render();const n=missingFor(u.id).length;toast(n?`Jornada guardada. Te ${n===1?'queda':'quedan'} ${n} por registrar.`:'¡Listo! Estás al día con tus registros.');return}S.modal=null;
   S.hist.push({view:S.view,caseId:S.caseId,personId:S.personId,ct:S.ct});S.view='caso';S.caseId=r.c;S.ct='bita';S.f={};render();scrollTo(0,0);
   toast(r.rev?'Jornada guardada. Avisamos a tu coordinación.':'Jornada guardada')}
 });
+window.__pactoApp={S,A,notifsFor,missingFor,pedidos,comunicados};
 render();
+addEventListener('hashchange',checkHash);checkHash();
 }
 </script>
 </body>

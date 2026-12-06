@@ -4,7 +4,7 @@ Prototipo navegable del portal de gestión de **Pacto**, una red de acompañante
 
 Sirve para validar pantallas, flujos y reglas con el equipo antes de construir el producto real. **Todos los datos son ficticios.** Se generan al abrir la página y nada se guarda al recargar.
 
-Versión actual: **0.5.0** · ver [CHANGELOG.md](CHANGELOG.md)
+Versión actual: **0.6.0** · ver [CHANGELOG.md](CHANGELOG.md)
 
 ## Cómo verlo
 
@@ -54,3 +54,7 @@ La documentación completa (roles, permisos, reglas de negocio, modelo de datos 
 1. Cambiar `index.html`.
 2. Subir la versión en `DOCS.version` y agregar la entrada al principio de `DOCS.changelog` (y en `CHANGELOG.md`).
 3. Commit con un mensaje que describa el cambio.
+
+## Notificaciones (v0.6)
+
+Campana y centro de notificaciones para todos los perfiles, avisos emergentes, push del navegador, recordatorios de jornadas sin registrar, informes pedidos con vencimiento, recordatorios de instancias (al crearse, 7 días, 1 día y 1 hora antes) y comunicados con aprobación de administración. Link directo de aprobación: `#comunicado-ID` (en la demo: `#comunicado-cm4`).
