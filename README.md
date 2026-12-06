@@ -4,7 +4,7 @@ Prototipo navegable del portal de gestión de **Pacto**, una red de acompañante
 
 Sirve para validar pantallas, flujos y reglas con el equipo antes de construir el producto real. **Todos los datos son ficticios.** Se generan al abrir la página y nada se guarda al recargar.
 
-Versión actual: **0.4.0** · ver [CHANGELOG.md](CHANGELOG.md)
+Versión actual: **0.5.0** · ver [CHANGELOG.md](CHANGELOG.md)
 
 ## Cómo verlo
 
@@ -13,7 +13,7 @@ Es un archivo HTML sin dependencias de build, más la carpeta `assets/` con el l
 - **En tu computadora:** descargá el repo (Code → Download ZIP) y abrí `index.html` en el navegador.
 - **Publicado con GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → `main` / `root`. Queda en `https://pazsocialmedia.github.io/pacto-portal/`.
 
-En la pantalla de entrada hay accesos directos para probar cada rol sin usuario ni contraseña.
+En la pantalla de entrada hay accesos directos para probar cada rol sin usuario ni contraseña. La demo está encadenada: la coordinadora coordina a la acompañante, la familia 1 es caso de esa acompañante y la familia 2 es caso de la coordinadora.
 
 ## Qué incluye
 
@@ -34,6 +34,7 @@ La documentación completa (roles, permisos, reglas de negocio, modelo de datos 
 `index.html` contiene todo:
 
 - `assets/`: `logo.png`, `iso.png` (favicon) y `acompanando.webp` (ilustración del inicio).
+- `assets/demo/`: PDF de prueba con datos ficticios (facturas, comprobantes, recibos, informes, actas y material). Los que llevan id (`factura-F0001.pdf`, `recibo-p1-2026-11.pdf`…) coinciden con los datos de la demo; el resto usa los `*-ejemplo.pdf`. `ejemplo-recibos/` tiene recibos para probar la carga masiva.
 - `<style>`: estilos con la línea visual de pactored.uy (Fraunces, Hanken Grotesk, Caveat; crema, teal y ámbar). Diseño responsive con navegación inferior en celular.
 - `<script>`:
   - `DOCS`: versión e historial de cambios.

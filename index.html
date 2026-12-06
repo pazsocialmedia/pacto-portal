@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/iso.png">
 <!--
   PORTAL PACTO — PROTOTIPO NAVEGABLE
-  Versión: 0.4.0 (2026-12-02)
+  Versión: 0.5.0 (2026-12-06)
   Qué es: maqueta funcional del portal de gestión de Pacto (red de acompañantes).
   Todo corre en el navegador con datos ficticios generados al cargar; nada se guarda al recargar.
   La documentación completa (roles, permisos, modelo de datos, reglas y changelog)
@@ -228,7 +228,7 @@ details.ficha .sumhint{font-weight:400;flex:1}
 details.ficha .chev{margin-left:auto;display:block!important}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px}
 .sec.first{border-top:0;margin-top:12px;padding-top:0}
-.ctabs{max-width:460px}
+.ctabs{max-width:640px}
 .tabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .cnt{background:rgba(41,120,129,.15);border-radius:999px;padding:0 8px;font-size:13px}
 .fbar{display:grid;gap:10px;margin:6px 0 4px}
@@ -319,6 +319,19 @@ details.ficha .chev{margin-left:auto;display:block!important}
 .dayhead{display:flex;justify-content:space-between;gap:8px;margin:16px 4px 4px;font-weight:700;color:var(--tealD);font-size:14px}
 .entry .acts .ibtn{width:36px;height:36px}
 @media(max-width:760px){.logoimg{height:28px}.logoimg.big{height:46px}.illm{display:block!important}}
+/* ---- v0.5 ---- */
+.dbox.fut{background:rgba(41,120,129,.14)}
+details.cal{display:inline-block;position:relative}
+details.cal>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;color:var(--tealD);min-height:38px}
+details.cal>summary::-webkit-details-marker{display:none}
+details.cal[open]>summary{border-color:var(--teal)}
+.calm{display:grid;gap:2px;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;min-width:220px;box-shadow:0 14px 30px -18px rgba(34,64,60,.5)}
+.calm a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink)}.calm a:hover{background:rgba(153,223,204,.3)}
+.obs{margin-bottom:12px;border-left:4px solid var(--amber)}
+.prop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(246,189,79,.2);border-radius:12px;padding:8px 12px;font-size:15px}
+.pdfwrap{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;height:min(68vh,760px)}
+.pdfwrap iframe{width:100%;height:100%;border:0;display:block}
+.modal:has(.pdfwrap){max-width:860px}
 /* login */
 .login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;max-width:1180px;margin:0 auto;padding:40px max(4vw,16px)}
 @media(max-width:860px){.login{grid-template-columns:minmax(0,1fr);gap:24px}}
@@ -341,7 +354,8 @@ details.ficha .chev{margin-left:auto;display:block!important}
 <script>
 {
 /* ============ DOCUMENTACIÓN Y CHANGELOG (también visible en la app, vista "Documentación") ============ */
-const DOCS={version:'0.4.0',changelog:[
+const DOCS={version:'0.5.0',changelog:[
+ ['0.5.0','2026-12-06','Instancias de los casos (inicio, mitad y cierre de año, reuniones con la institución, con el equipo tratante y del acompañante con la familia): las crean coordinación o administración, se le pagan al acompañante y tienen informe y acta, que se pueden compartir con la familia. Portal de familias: nueva pestaña Instancias y el registro de entradas y salidas pasa a un link secundario. Agregar al calendario (Google, Outlook o .ics) en todas las instancias y para todos los perfiles; instancias grupales próximas. Aprobación de horas con observación y propuesta de cambio de horario: el acompañante recibe el aviso y acepta o rechaza con comentario. Administración filtra las horas por coordinadores o acompañantes y por equipo. Demo encadenada: la coordinadora coordina a la acompañante, la familia 1 es caso de la acompañante y la familia 2 es caso de la coordinadora. Documentos PDF de prueba para facturas, comprobantes, recibos, informes, actas y biblioteca, y archivo de ejemplo descargable para la carga masiva de recibos.'],
  ['0.4.0','2026-12-02','Altas: administración crea casos nuevos (con invitación a la familia) e invita colaboradores; login con “Continuar con Google” y acceso por link al email. Nombres completos (nombre y apellido) en todo el portal, con títulos más chicos. Perfil de colaborador con profesión, email, celular con acceso directo a WhatsApp y resumen de actividad por mes. Administración edita y elimina documentos de la biblioteca, jornadas de la bitácora, informes e instancias. Comentarios e informes quedan ocultos para la familia por defecto. Facturación: ver factura, ver comprobante, confirmar, rechazar, editar y eliminar. Recibos de sueldo: carga masiva con asignación automática por nombre del archivo, carga individual y “Mis recibos” para cada colaborador. Reportes con detalle de horas por día para auditar, filtrable por colaborador, estado y tipo, y exportable. Logo, favicon e ilustración de pactored.uy.'],
  ['0.3.0','2026-12-01','Rediseño de la experiencia: barra de navegación inferior en celular (con “Más” para el resto de secciones), encabezado limpio con menú en el avatar (documentación y salir), caso con encabezado de datos clave y ficha completa desplegable cerrada por defecto, filtros como fichas tocables en lugar de selectores, “Mis registros” con resumen del mes (barra de horas aprobadas, instancias y pendientes) y lista por fecha que incluye instancias, aprobaciones y facturación en formato lista, biblioteca con buscador, portal de familias con navegación inferior y perfil más visual.'],
  ['0.2.1','2026-12-01','Ajustes para celular: login sin ilustración y con el formulario arriba, encabezado compacto, menú y pestañas desplazables sin superposiciones, pestañas de familia en dos filas, ficha del caso plegable, filtros en dos columnas, tarjetas de números en dos columnas, formularios como hoja inferior, botón de registrar jornada a lo ancho. Se corrigió el campo “¿Dónde fue?” que aparecía sin marcar el cambio de lugar.'],
@@ -382,16 +396,16 @@ const FN=['Sofía','Valentina','Lucía','Camila','Martina','Agustina','Florencia
 const SN=['Rodríguez','González','Fernández','Pereira','Silva','Martínez','Sosa','Suárez','López','Méndez','Núñez','Cabrera','Díaz','Acosta','Ramírez','Olivera','Castro','Techera','Correa','Viera','Ferreira','Morales','Bentancor','Cardozo','Rivero','Píriz','Larrosa','Machado'];
 const BARRIOS=['Pocitos','Cordón','Malvín','La Blanqueada','Parque Rodó','Buceo','Prado','Unión','Punta Carretas','Tres Cruces','Carrasco','Sayago','Aguada','Palermo','Brazo Oriental','Ciudad Vieja'];
 const GROUPS={
- nino:{edad:[4,12],cond:['TEA (nivel 1)','TEA (nivel 2)','TDAH','Trastorno del lenguaje','Dificultades de aprendizaje','Síndrome de Down','Trastorno de ansiedad'],esc:.75,inst:'Escuela',rel:['madre','padre'],ref:'maestra de clase',
+ nino:{edad:[4,12],cond:['TEA (nivel 1)','TEA (nivel 2)','TDAH','Trastorno del lenguaje','Dificultades de aprendizaje','Síndrome de Down','Trastorno de ansiedad'],esc:.75,inst:'Escuela',rel:['madre'],ref:'maestra de clase',
   clave:['Le ayudan las anticipaciones con pictogramas','Evitar cambios de rutina sin aviso','Referente en la escuela: maestra de clase','Dibujar le sirve como pausa','Sensibilidad a ruidos fuertes (usa auriculares)'],
   obj:['Sostener la permanencia en el aula toda la jornada','Mejorar la interacción con pares en el recreo','Ganar autonomía en las rutinas escolares','Favorecer la comunicación funcional']},
- ado:{edad:[13,17],cond:['TDAH','TEA (nivel 1)','Trastorno de ansiedad','Depresión','Dificultades de aprendizaje'],esc:.6,inst:'Liceo',rel:['madre','padre'],ref:'adscripta',
-  clave:['Prefiere que no se lo acompañe dentro del salón en algunas materias','Referente en el liceo: adscripta','Usa agenda en el celular','La música lo motiva'],
+ ado:{edad:[13,17],cond:['TDAH','TEA (nivel 1)','Trastorno de ansiedad','Depresión','Dificultades de aprendizaje'],esc:.6,inst:'Liceo',rel:['madre'],ref:'adscripta',
+  clave:['Prefiere no tener acompañamiento dentro del salón en algunas materias','Referente en el liceo: adscripta','Usa agenda en el celular','Le motiva la música'],
   obj:['Organizar tareas y entregas','Sostener la asistencia al liceo','Ampliar vínculos con compañeros']},
- adulto:{edad:[19,62],cond:['Esquizofrenia (estabilizada)','Trastorno bipolar','Depresión','Discapacidad intelectual','TEA (adulto)'],esc:0,rel:['madre','hermano','pareja'],
+ adulto:{edad:[19,62],cond:['Esquizofrenia (estabilizada)','Trastorno bipolar','Depresión','Discapacidad intelectual','TEA (adulto)'],esc:0,rel:['madre','hermana','pareja'],
   clave:['Toma medicación de mañana (la administra la familia)','Mejor disposición antes del mediodía','Le gusta caminar por el barrio','Contacto de emergencia: hermano'],
   obj:['Recuperar rutinas diarias','Aumentar salidas al barrio','Sostener la adherencia al tratamiento']},
- mayor:{edad:[66,91],cond:['Deterioro cognitivo leve','Alzheimer (etapa inicial)','Parkinson','Secuelas de ACV'],esc:0,rel:['hija','hijo'],
+ mayor:{edad:[66,91],cond:['Deterioro cognitivo leve','Alzheimer (etapa inicial)','Parkinson','Secuelas de ACV'],esc:0,rel:['hija'],
   clave:['Usa bastón para caminar','Medicación a las 9 y a las 21','Le gusta conversar de fútbol y de su juventud','Contacto de emergencia: hija'],
   obj:['Estimulación cognitiva','Prevenir caídas y acompañar traslados','Sostener el vínculo social']}
 };
@@ -419,19 +433,19 @@ for(let i=1;i<=57;i++)mkUser('p'+i,newName(),'acomp','c'+(((i-1)%10)+1));
 const PROFS=['Lic. en Psicología','Estudiante de Psicología','Estudiante de Psicología','Docente','Lic. en Psicopedagogía','Técnico/a en acompañamiento terapéutico','Estudiante de Psicomotricidad','Lic. en Fonoaudiología','Educador/a social'];
 users.forEach(u=>{u.tel='099 000 '+String(100+Math.floor(rnd()*899));u.prof=u.role==='admin'?'Lic. en Psicología · Cofundación':u.role==='coord'?'Lic. en Psicología':pick(PROFS)});
 let cid=0;
-const mkCase=owner=>{
- const gk=pick(['nino','nino','nino','ado','ado','adulto','mayor']),g=GROUPS[gk];
- const edad=g.edad[0]+Math.floor(rnd()*(g.edad[1]-g.edad[0]+1));
- const tipo=rnd()<g.esc?'Escuela':'Domicilio',barrio=pick(BARRIOS);
+const mkCase=(owner,F={})=>{
+ const gk=F.gk||pick(['nino','nino','nino','ado','ado','adulto','mayor']),g=GROUPS[gk];
+ const edad=F.edad||(g.edad[0]+Math.floor(rnd()*(g.edad[1]-g.edad[0]+1)));
+ const tipo=F.tipo||(rnd()<g.esc?'Escuela':'Domicilio'),barrio=F.barrio||pick(BARRIOS);
  const lugar=tipo==='Escuela'?`${g.inst} Nº ${10+Math.floor(rnd()*280)} · ${barrio}`:`Domicilio · ${barrio}`;
- const h=tipo==='Escuela'?pick(HOR.filter(x=>!x[0].includes(6))):pick(HOR),pn=pick(FN),fam=pick(FN.slice(0,23))+' '+pick(SN);
+ const h=F.h||(tipo==='Escuela'?pick(HOR.filter(x=>!x[0].includes(6))):pick(HOR)),pn=pick(FN),fam=F.famN||(pick(FN.slice(0,23))+' '+pick(SN));
  const id='k'+(++cid);
- const c={id,p:pn+' '+pick(SN),edad,grupo:gk,cond:pick(g.cond),tipo,inst:g.inst||'',lugar,dias:[...h[0]],ini:h[1],fin:h[2],owner,tarifa:[560,600,640,680][Math.floor(rnd()*4)],
+ const c={id,p:pn+' '+pick(SN),edad,grupo:gk,cond:F.cond||pick(g.cond),tipo,inst:g.inst||'',lugar,dias:[...h[0]],ini:h[1],fin:h[2],owner,tarifa:[560,600,640,680][Math.floor(rnd()*4)],
   fam:{n:fam,rel:pick(g.rel),tel:'099 000 '+String(100+Math.floor(rnd()*899)),mail:slug(fam.split(' ')[0])+'@ejemplo.com'},
-  clave:pickN(g.clave,3),obj:pickN(g.obj,2),inicio:'2026-'+String(3+Math.floor(rnd()*7)).padStart(2,'0')+'-'+String(1+Math.floor(rnd()*27)).padStart(2,'0'),famUser:'f'+id};
+  clave:pickN(g.clave,3),obj:pickN(g.obj,2),inicio:F.inicio||('2026-'+String(3+Math.floor(rnd()*7)).padStart(2,'0')+'-'+String(1+Math.floor(rnd()*27)).padStart(2,'0')),famUser:'f'+id};
  cases.push(c);C[id]=c;mkUser(c.famUser,fam,'familia');Object.assign(U[c.famUser],{caso:id,mail:c.fam.mail,tel:c.fam.tel,prof:'Familia'});return c};
-users.filter(u=>u.role==='acomp').forEach((u,i)=>{const n=i===0?3:1+Math.floor(rnd()*3);for(let k=0;k<n;k++)mkCase(u.id)});
-users.filter(u=>u.role==='coord').forEach(u=>{const n=1+Math.floor(rnd()*2);for(let k=0;k<n;k++)mkCase(u.id)});
+users.filter(u=>u.role==='acomp').forEach((u,i)=>{const n=i===0?3:1+Math.floor(rnd()*3);for(let k=0;k<n;k++)mkCase(u.id,i===0&&k===0?{gk:'nino',edad:8,tipo:'Escuela',barrio:'Pocitos',h:[[1,3,5],'08:00','12:00'],cond:'TEA (nivel 1)',inicio:'2026-03-09',famN:'Laura Méndez'}:{})});
+users.filter(u=>u.role==='coord').forEach((u,i)=>{const n=1+Math.floor(rnd()*2);for(let k=0;k<n;k++)mkCase(u.id,i===0&&k===0?{gk:'ado',edad:15,tipo:'Escuela',barrio:'Malvín',h:[[2,4],'13:00','17:00'],cond:'Trastorno de ansiedad',inicio:'2026-04-06',famN:'Carolina Suárez'}:{})});
 const coordOf=c=>U[c.owner].role==='coord'?U[c.owner]:U[U[c.owner].coord];
 
 /* jornadas */
@@ -494,8 +508,25 @@ cases.forEach(c=>{
  ['2026-10','2026-11'].forEach(ym=>{
   const m=regs.filter(r=>r.c===c.id&&r.d.startsWith(ym)).reduce((a,r)=>a+dur(r),0);if(!m)return;
   const oct=ym==='2026-10';const st=oct?(rnd()<.9?'pagada':'enviado'):(rnd()<.35?'enviado':'pendiente');
-  facturas.push({id:'F'+String(++fid).padStart(4,'0'),c:c.id,mes:ym,horas:m,monto:Math.round(m/60*c.tarifa),emision:oct?'2026-11-03':'2026-12-01',venc:oct?'2026-11-15':'2026-12-15',archivo:`Factura ${ym} - ${c.p.split(' ')[0]}.pdf`,estado:st,comp:st!=='pendiente'?{archivo:'comprobante-transferencia.pdf',fecha:oct?'2026-11-12':'2026-12-01',nota:'Transferencia BROU'}:null});
+  facturas.push({id:'F'+String(++fid).padStart(4,'0'),c:c.id,mes:ym,horas:m,monto:Math.round(m/60*c.tarifa),emision:oct?'2026-11-03':'2026-12-01',venc:oct?'2026-11-15':'2026-12-15',archivo:`Factura ${ym} - ${c.p.split(' ')[0]}.pdf`,estado:st,comp:st!=='pendiente'?{archivo:'comprobante-transferencia.pdf',fecha:oct?'2026-11-12':'2026-12-01',nota:'Transferencia bancaria'}:null});
  });
+});
+
+/* instancias del caso (reuniones con familia, institución, equipo tratante) */
+const MT=['Reunión de inicio de año','Reunión de mitad de año','Reunión de cierre de año','Reunión con la institución','Reunión acompañante y familia','Reunión con el equipo tratante'];
+const meets=[];let mid=0;
+const ACTA=['Se repasan los objetivos del período y cómo se viene dando el acompañamiento. La familia comenta avances en casa.','Se acuerdan estrategias comunes entre la institución, la familia y el acompañante. Se define revisar en dos meses.','Se hace una devolución del año: avances en la permanencia, el vínculo con pares y la autonomía. Se conversa sobre la continuidad para el año próximo.','La institución plantea dificultades en los recreos. Se acuerda anticipar los cambios y sumar una pausa a media mañana.'];
+const mkMeet=(c,tipo,fecha,o={})=>{while([0,6].includes(D(fecha).getDay()))fecha=addDays(fecha,1);const co=coordOf(c);const past=fecha<=TODAY;const by=o.by||(rnd()<.8?co.id:'a1');
+ const m={id:'m'+(++mid),c:c.id,tipo,fecha,inn:o.inn||pick(['09:00','10:00','15:00','17:00','18:00']),out:'',mod:o.mod||(rnd()<.75?'Presencial':'Virtual'),lugar:'',
+  part:{acomp:true,coord:o.coord??true,admin:o.admin??(rnd()<.25),familia:o.familia??true,inst:o.inst??(tipo==='Reunión con la institución')},ext:o.ext||(tipo==='Reunión con el equipo tratante'?pick(PROF):''),
+  informe:past?(o.informe||pick(ACTA)):'',archivo:past&&rnd()<.6?`Acta - ${tipo} - ${c.p}.pdf`:'',fam:past&&(o.fam??rnd()<.6),by,ok:past&&(by==='a1'||age(fecha)>7)};
+ m.out=toT(toMin(m.inn)+(o.mins||pick([60,60,90])));m.lugar=o.lugar||(m.mod==='Virtual'?'Videollamada':(m.part.inst?c.lugar:'Oficina de Pacto · Cordón'));meets.push(m);return m};
+cases.forEach(c=>{
+ if(c.inicio<='2026-04-15')mkMeet(c,MT[0],c.inicio<'2026-03-05'?'2026-03-04':addDays(c.inicio,-4));else mkMeet(c,'Reunión acompañante y familia',addDays(c.inicio,-4),{coord:true});
+ if(c.inicio<='2026-06-20')mkMeet(c,MT[1],'2026-07-'+String(6+Math.floor(rnd()*15)).padStart(2,'0'));
+ if(c.tipo==='Escuela'&&rnd()<.5)mkMeet(c,MT[3],addDays('2026-09-01',Math.floor(rnd()*80)),{familia:rnd()<.5,inst:true});
+ if(rnd()<.35)mkMeet(c,MT[4],addDays('2026-08-15',Math.floor(rnd()*100)),{coord:false});
+ if(rnd()<.55)mkMeet(c,MT[2],'2026-12-'+String(9+Math.floor(rnd()*10)).padStart(2,'0'));
 });
 
 /* instancias grupales */
@@ -510,6 +541,9 @@ users.filter(u=>u.role==='coord').forEach((co,ci)=>{
   insts.push({id:'n'+(++nid),tipo:tm[0],tema:tm[1],act:tm[2],fecha:f,inn:'18:30',out:tm[0]==='Capacitación'?'20:30':'20:00',mod:rnd()<.7?'Presencial':'Virtual',coord:co.id,asist,com,general:pick(['Buena participación del grupo. Quedó pendiente profundizar en un caso.','Se trabajó con material de la biblioteca. Muy buena energía.','Espacio necesario; varios pidieron más instancias individuales.']),ok:age(f)>7});
  });
 });
+users.filter(u=>u.role==='coord').forEach((co,ci)=>{const t=users.filter(x=>x.coord===co.id);
+ insts.push({id:'n'+(++nid),tipo:'Covisión',tema:'Cierre del año y proyección',act:'Puesta en común',fecha:addDays('2026-12-08',ci%4),inn:'18:30',out:'20:00',mod:ci%3?'Presencial':'Virtual',coord:co.id,asist:t.map(x=>x.id),com:{},general:'',ok:false});});
+insts.push({id:'n'+(++nid),tipo:'Capacitación',tema:'Primeros auxilios psicológicos',act:'Taller con toda la red',fecha:'2026-12-16',inn:'18:00',out:'20:30',mod:'Presencial',coord:'c1',asist:users.filter(x=>x.role==='acomp'||x.role==='coord').map(x=>x.id).filter(id=>id!=='c1'),com:{},general:'',ok:false});
 insts.sort((a,b)=>b.fecha.localeCompare(a.fecha));
 
 /* seguimiento privado de coordinación y evaluaciones */
@@ -521,6 +555,27 @@ users.filter(u=>u.role==='acomp').forEach(u=>{
 /* recibos de sueldo */
 const recibos=[];let rcid=0;
 users.filter(u=>u.role==='acomp'||u.role==='coord').forEach(u=>recibos.push({id:'rc'+(++rcid),u:u.id,mes:'2026-10',archivo:`Recibo octubre 2026 - ${u.n}.pdf`,fecha:'2026-11-05',by:'a1',visto:rnd()<.75}));
+
+recibos.push({id:'rc'+(++rcid),u:'p1',mes:'2026-11',archivo:'Recibo noviembre 2026 - '+U.p1.n+'.pdf',fecha:'2026-12-01',by:'a1',visto:false});
+recibos.filter(r=>r.u==='p1'&&r.mes==='2026-10').forEach(r=>r.visto=true);
+/* ===== escenario de la demo: coordinación c1 → acompañante p1 → familia 1; familia 2 = caso de c1 ===== */
+const DEMO={coord:'c1',acomp:'p1'};
+DEMO.c1=cases.find(c=>c.owner==='p1');DEMO.c2=cases.find(c=>c.owner==='c1');DEMO.fam1=DEMO.c1.famUser;DEMO.fam2=DEMO.c2.famUser;
+[DEMO.c1,DEMO.c2].forEach((c,ci)=>{
+ const rs=regs.filter(r=>r.c===c.id);
+ rs.forEach((r,i)=>{if(r.txt&&!r.rev&&age(r.d)>2)r.pub=i%3!==2});
+ informes.filter(i=>i.c===c.id&&['Informe inicial','Informe trimestral'].includes(i.tipo)).forEach(i=>{i.fam=true;i.archivo=i.archivo||`${i.tipo} - ${c.p}.pdf`});
+ const fs=facturas.filter(x=>x.c===c.id);fs.forEach(x=>{if(x.mes==='2026-10'){x.estado='pagada';x.comp={archivo:'comprobante-transferencia-octubre.pdf',fecha:'2026-11-12',nota:'Transferencia bancaria'}}else{x.estado=ci===0?'pendiente':'enviado';x.comp=ci===0?null:{archivo:'comprobante-transferencia-noviembre.pdf',fecha:'2026-12-01',nota:'Transferencia bancaria'}}});
+ meets.filter(m=>m.c===c.id&&m.fecha<=TODAY).forEach(m=>{m.fam=true;m.archivo=`Acta - ${m.tipo} - ${c.p}.pdf`;m.ok=true});
+ if(!meets.some(m=>m.c===c.id&&m.fecha>TODAY))mkMeet(c,MT[2],ci?'2026-12-11':'2026-12-15',{by:'c1',inn:'17:00',mod:'Presencial'});
+});
+{const rs=regs.filter(r=>r.c===DEMO.c1.id);
+ const rv=rs.find(r=>age(r.d)<=7);if(rv){Object.assign(rv,{rev:true,revOk:false,pub:false,txt:REV[0],sup:''})}
+ const pend=rs.filter(r=>!r.ok&&!r.rev);
+ if(pend[0])pend[0].obs={by:'c1',fecha:TODAY,txt:'La maestra comentó que ese día llegaste a las 08:20. ¿Lo ajustamos para que coincida?',propIn:toT(toMin(pend[0].inn)+20),propOut:pend[0].out,estado:'pendiente'};
+ if(pend[1])pend[1].obs={by:'c1',fecha:addDays(TODAY,-1),txt:'Figura una salida más tarde que el horario de la ficha. ¿Corresponde?',propIn:pend[1].inn,propOut:DEMO.c1.fin,estado:'rechazada',resp:'Sí, me quedé 20 minutos más porque la madre llegó tarde a buscarlo. Avisé por WhatsApp.',respFecha:TODAY};}
+meets.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+window.__pacto={users,cases,regs,facturas,recibos,informes,meets,DEMO};
 
 /* biblioteca */
 const ALL=['acomp','coord','admin'],COAD=['coord','admin'];
@@ -542,10 +597,10 @@ const canSeeCase=(u,c)=>isAdmin(u)||c.owner===u.id||supervises(u,c.owner)||(u.ro
 const ownCases=u=>cases.filter(c=>c.owner===u.id);
 const openRevs=u=>regs.filter(r=>r.rev&&!r.revOk&&supervises(u,r.u));
 const pendHours=u=>regs.filter(r=>!r.ok&&supervises(u,r.u));
-const pendInst=u=>isAdmin(u)?insts.filter(n=>!n.ok):[];
+const pendInst=u=>isAdmin(u)?insts.filter(n=>!n.ok&&n.fecha<=TODAY):[];
 const pendSols=()=>sols.filter(s=>s.estado==='pendiente');
 const inMonth=(r,ym)=>r.d.startsWith(ym);
-const instMin=(uid,ym,okOnly)=>insts.filter(n=>(n.asist.includes(uid)||n.coord===uid)&&(!ym||n.fecha.startsWith(ym))&&(!okOnly||n.ok)).reduce((a,n)=>a+dur(n),0);
+const instMin=(uid,ym,okOnly)=>insts.filter(n=>(n.asist.includes(uid)||n.coord===uid)&&n.fecha<=TODAY&&(!ym||n.fecha.startsWith(ym))&&(!okOnly||n.ok)).reduce((a,n)=>a+dur(n),0);
 const myInsts=u=>insts.filter(n=>isAdmin(u)||n.coord===u.id||n.asist.includes(u.id));
 const canSeeDoc=(u,b)=>b.niv.includes(u.role);
 
@@ -568,13 +623,51 @@ const waBtn=(t,sm)=>t?`<a class="wa ${sm?'sm':''}" href="${waLink(t)}" target="_
 const ibtn=(act,id,k,label,cls='')=>`<button class="ibtn ${cls}" data-a="${act}" data-id="${id}" aria-label="${label}" title="${label}">${ico(k,18)}</button>`;
 const estUser=u=>u.estado==='invitado'?'<span class="chip amb">Invitación enviada</span>':'';
 const GOOGLE='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4-13.6-9.6l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
+const EJ_REC=[["recibo-ejemplo-1.pdf", "Recibo noviembre 2026 - Diego Olivera.pdf"], ["recibo-ejemplo-2.pdf", "Recibo noviembre 2026 - Franco Correa.pdf"], ["recibo-ejemplo-3.pdf", "Recibo noviembre 2026 - Martina Morales.pdf"], ["recibo-ejemplo-4.pdf", "Recibo noviembre 2026 - Rocío Silva.pdf"], ["recibo-ejemplo-5.pdf", "Recibo noviembre 2026 - Sofía Fernández.pdf"]];
+const DEMO_FILES=new Set(["acta-m1.pdf", "acta-m2.pdf", "acta-m3.pdf", "acta-m306.pdf", "acta-m307.pdf", "comprobante-F0001.pdf", "comprobante-F0241.pdf", "comprobante-F0242.pdf", "factura-F0001.pdf", "factura-F0002.pdf", "factura-F0241.pdf", "factura-F0242.pdf", "informe-i2.pdf", "informe-i4.pdf", "informe-i505.pdf", "informe-i506.pdf", "recibo-c1-2026-10.pdf", "recibo-p1-2026-10.pdf", "recibo-p1-2026-11.pdf"]);
+const fileUrl=(kind,key)=>{const f=`${kind}-${key}.pdf`;return 'assets/demo/'+(DEMO_FILES.has(f)?f:`${kind}-ejemplo.pdf`)};
+const meetMin=(uid,ym,okOnly)=>meets.filter(m=>C[m.c]&&C[m.c].owner===uid&&m.part.acomp&&m.fecha<=TODAY&&(!ym||m.fecha.startsWith(ym))&&(!okOnly||m.ok)).reduce((a,m)=>a+dur(m),0);
+const pendMeets=u=>isAdmin(u)?meets.filter(m=>!m.ok&&m.fecha<=TODAY):[];
+const canMeet=(u,c)=>isAdmin(u)||(isCoord(u)&&(c.owner===u.id||U[c.owner].coord===u.id));
+const myObs=u=>regs.filter(r=>r.u===u.id&&r.obs&&['pendiente','nota'].includes(r.obs.estado));
+const obsResp=u=>regs.filter(r=>r.obs&&r.obs.estado==='rechazada'&&!r.ok&&supervises(u,r.u));
+const PARTL={acomp:'Acompañante',coord:'Coordinación',admin:'Administración',familia:'Familia',inst:'Institución'};
+const partTxt=m=>Object.entries(m.part).filter(([k,v])=>v).map(([k])=>PARTL[k]).concat(m.ext?[m.ext]:[]).join(' · ');
+function calMenu(title,fecha,inn,out,lugar,det){
+ const p=s=>s.replace(/[-:]/g,''),st=`${p(fecha)}T${p(inn)}00`,en=`${p(fecha)}T${p(out)}00`,E=encodeURIComponent;
+ const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${E(title)}&dates=${st}/${en}&ctz=America/Montevideo&details=${E(det)}&location=${E(lugar)}`;
+ const o=`https://outlook.live.com/calendar/0/action/compose?subject=${E(title)}&startdt=${fecha}T${inn}:00-03:00&enddt=${fecha}T${out}:00-03:00&body=${E(det)}&location=${E(lugar)}`;
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pacto//Portal//ES','BEGIN:VEVENT',`UID:${st}-${Math.random().toString(36).slice(2)}@pactored.uy`,`DTSTART;TZID=America/Montevideo:${st}`,`DTEND;TZID=America/Montevideo:${en}`,`SUMMARY:${title}`,`LOCATION:${lugar}`,`DESCRIPTION:${det}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ return `<details class="cal"><summary>${ico('jornadas',16)} Agregar al calendario</summary><div class="calm"><a href="${g}" target="_blank" rel="noopener">Google Calendar</a><a href="${o}" target="_blank" rel="noopener">Outlook</a><a href="data:text/calendar;charset=utf-8,${E(ics)}" download="pacto-${p(fecha)}.ics">Apple / otro (.ics)</a></div></details>`}
+const meetCal=m=>calMenu(`${m.tipo} · ${C[m.c].p}`,m.fecha,m.inn,m.out,m.lugar,`Pacto · ${partTxt(m)}`);
+const instCal=n=>calMenu(`${n.tipo}: ${n.tema} · Pacto`,n.fecha,n.inn,n.out,n.mod==='Virtual'?'Videollamada':'Oficina de Pacto · Cordón',`Coordina ${U[n.coord].n}`);
+function meetRow(m,o={}){const d=D(m.fecha),c=C[m.c],fut=m.fecha>TODAY;
+ return `<div class="rrow click" data-a="viewMeet" data-id="${m.id}" role="button" tabindex="0"><div class="dbox ${fut?'fut':'inst'}"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div>
+ <div class="rmain"><b>${esc(m.tipo)}</b><span>${o.case?esc(c.p)+' · ':''}${DOW[d.getDay()]} · ${m.inn}–${m.out} · ${esc(m.mod)}${o.approve?' · <b class="hh">'+hfmt(dur(m))+'</b> para '+esc(U[c.owner].n):''}</span></div>
+ ${o.approve?`<button class="btn sm" data-a="approveMeet" data-id="${m.id}">Aprobar</button>`:`<div class="rend">${fut?'<span class="st amb2">Próxima</span>':(m.informe?`<span class="st ${o.fam?'':'ok'}">${o.fam?'Ver informe':'Con informe'}</span>`:'<span class="st pe">Sin informe</span>')}</div>`}</div>`}
+function meetsTab(c){
+ const u=S.u,list=meets.filter(m=>m.c===c.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),fut=list.filter(m=>m.fecha>TODAY).reverse(),past=list.filter(m=>m.fecha<=TODAY);
+ return `<div class="hrow" style="margin-bottom:10px"><p class="muted small" style="margin:0;max-width:56ch">Reuniones de inicio, mitad y cierre de año, con la institución, con el equipo tratante o del acompañante con la familia. Las horas se le pagan al acompañante y cada una tiene su informe.</p>${canMeet(u,c)?`<button class="btn sm" data-a="newMeet" data-id="${c.id}">${ico('plus',16)} Nueva instancia</button>`:''}</div>
+ ${fut.length?`<div class="mhead"><span>Próximas</span><span></span></div><div class="list">${fut.map(m=>meetRow(m)).join('')}</div>`:''}
+ <div class="mhead"><span>Realizadas</span><span>${past.length}</span></div><div class="list">${past.map(m=>meetRow(m)).join('')||'<div class="card empty">Todavía no hay instancias.</div>'}</div>`}
+const obsChip=r=>!r.obs?'':r.obs.estado==='pendiente'?'<span class="st amb2">Cambio propuesto</span>':r.obs.estado==='nota'?'<span class="st amb2">Observada</span>':r.obs.estado==='rechazada'?'<span class="st rv">Cambio rechazado</span>':'';
+function obsCard(r,mode){const o=r.obs,c=C[r.c],ch=o.propIn&&(o.propIn!==r.inn||o.propOut!==r.out);
+ return `<div class="card obs"><div class="hrow"><div><div class="eyebrow">${mode==='acomp'?'Observación de '+esc(U[o.by].n):esc(U[r.u].n)+' respondió'}</div><b>${fd(r.d)} · ${esc(c.p)}</b></div><span class="small muted">${fdl(o.fecha)}</span></div>
+  <p style="margin:10px 0 6px">${esc(o.txt)}</p>
+  ${ch?`<div class="prop"><span><s>${r.inn}–${r.out}</s> (${hfmt(dur(r))})</span><span>→</span><b>${o.propIn}–${o.propOut} (${hfmt(Math.max(0,toMin(o.propOut)-toMin(o.propIn)))})</b></div>`:''}
+  ${o.resp?`<p class="supn small" style="margin-top:10px"><b>${esc(U[r.u].n)}:</b> ${esc(o.resp)}</p>`:''}
+  <div class="row" style="justify-content:flex-end;margin-top:12px">${mode==='acomp'?(o.estado==='pendiente'?`<button class="btn ghost sm" data-a="obsRej" data-id="${r.id}">Rechazar</button><button class="btn sm" data-a="obsOk" data-id="${r.id}">Aceptar modificación</button>`:`<button class="btn ghost sm" data-a="obsRej" data-id="${r.id}">Responder</button><button class="btn sm" data-a="obsSeen" data-id="${r.id}">Entendido</button>`):`<button class="btn ghost sm" data-a="obsNew" data-id="${r.id}">Volver a observar</button><button class="btn sm" data-a="approve" data-id="${r.id}">Aprobar como está</button>`}</div></div>`}
+function vAvisos(){const u=S.u,list=myObs(u),hist=regs.filter(r=>r.u===u.id&&r.obs&&!['pendiente','nota'].includes(r.obs.estado)).slice(0,10);
+ return `<div class="head"><div><div class="eyebrow">Avisos</div><h1>Observaciones a tus horas</h1><p class="muted">Coordinación o administración revisaron una jornada y te dejaron un comentario o una propuesta de cambio.</p></div></div>
+ ${list.map(r=>obsCard(r,'acomp')).join('')||'<div class="card empty">No tenés observaciones pendientes. <span class="hand" style="font-size:22px">¡Todo en orden!</span></div>'}
+ ${hist.length?`<h2 class="h2s" style="margin-top:24px">Historial</h2><div class="list">${hist.map(r=>`<div class="rrow"><div class="rmain"><b>${fd(r.d)} · ${esc(C[r.c].p)}</b><span>${esc(r.obs.txt)}</span></div><div class="rend"><span class="st ${r.obs.estado==='aceptada'?'ok':'pe'}">${{aceptada:'Aceptaste el cambio',rechazada:'Rechazaste el cambio',vista:'Vista'}[r.obs.estado]||''}</span></div></div>`).join('')}</div>`:''}`}
 const logoImg=(cls='logoimg')=>`<img class="${cls}" src="assets/logo.png" alt="pacto">`;
 const stBadge=r=>(r.ok?'<span class="st ok">Aprobada</span>':'<span class="st pe">Pendiente</span>')+(r.rev&&!r.revOk?'<span class="st rv">Revisión</span>':'');
 function regRow(r,o={}){const c=C[r.c],d=D(r.d);
  return `<div class="rrow ${o.click?'click':''}" ${o.click?`data-a="openCase" data-id="${r.c}" role="button" tabindex="0"`:''}>${o.check?`<input type="checkbox" class="rk cb" value="${r.id}" aria-label="Seleccionar jornada">`:''}
  <div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div>
  <div class="rmain"><b>${o.who?esc(U[r.u].n):esc(c.p)}</b><span>${DOW[d.getDay()]} · ${r.inn}–${r.out}${o.approve?' · <b class="hh">'+hfmt(dur(r))+'</b>':''}${o.who?' · '+esc(c.p):''}${r.cambio?' · <span class="amb2">'+esc(r.cambio)+'</span>':''}</span></div>
- ${o.approve?'':`<div class="rend"><b>${hfmt(dur(r))}</b>${stBadge(r)}</div>`}${o.approve?`<button class="btn sm" data-a="approve" data-id="${r.id}">Aprobar</button>`:''}</div>`}
+ ${o.approve?`${obsChip(r)?'<div class="rend">'+obsChip(r)+'</div>':''}${ibtn('obsNew',r.id,'mail','Observar o proponer cambio')}`:`<div class="rend"><b>${hfmt(dur(r))}</b>${stBadge(r)}${obsChip(r)}</div>`}${o.approve?`<button class="btn sm" data-a="approve" data-id="${r.id}">Aprobar</button>`:''}</div>`}
 function instRow(n,o={}){const d=D(n.fecha);
  return `<div class="rrow click" data-a="viewInst" data-id="${n.id}" role="button" tabindex="0"><div class="dbox inst"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div>
  <div class="rmain"><b>${esc(n.tipo)} · ${esc(n.tema)}</b><span>${DOW[d.getDay()]} · ${n.inn}–${n.out}${o.approve?' · <b class="hh">'+hfmt(dur(n))+' c/u</b>':''} · ${o.coord?esc(U[n.coord].n)+' · '+n.asist.length+' asistentes':esc(n.mod)}</span></div>
@@ -600,7 +693,7 @@ function entry(r,{showCase=false,fam=false}={}){
   if(r.rev)chips.push(r.revOk?`<span class="chip">Revisión resuelta</span>`:`<span class="chip warn">Necesita revisión</span>`);
   if(r.pub)chips.push(`<span class="chip amb">Visible para la familia</span>`);}
  const acts=[];
- if(sup&&!r.ok)acts.push(`<button class="btn sm" data-a="approve" data-id="${r.id}">Aprobar horas</button>`);
+ if(sup&&!r.ok){acts.push(`<button class="btn sm" data-a="approve" data-id="${r.id}">Aprobar horas</button>`);acts.push(`<button class="btn sm ghost" data-a="obsNew" data-id="${r.id}">Observar horas</button>`)}
  if(sup)acts.push(`<button class="btn sm ${r.rev&&!r.revOk?'warn':'ghost'}" data-a="supervise" data-id="${r.id}">${r.rev&&!r.revOk?'Supervisar y resolver':(r.sup?'Editar supervisión':'Agregar supervisión')}</button>`);
  if(sup&&r.txt)acts.push(`<button class="btn sm ghost" data-a="pub" data-id="${r.id}" ${r.rev&&!r.revOk?'disabled title="Primero resolvé la revisión"':''}>${r.pub?'Ocultar a la familia':'Publicar a la familia'}</button>`);
  if(own&&r.txt&&!r.revOk&&(r.rev||age(r.d)<=14))acts.push(`<button class="btn sm link" data-a="flag" data-id="${r.id}">${r.rev?'Quitar “Necesita revisión”':'Marcar “Necesita revisión”'}</button>`);
@@ -611,6 +704,7 @@ function entry(r,{showCase=false,fam=false}={}){
   <div class="small muted" style="margin-top:4px">${showCase?`<b style="color:var(--ink)">${esc(c.p)}</b> · `:''}${lugarDe(r)}${fam||U[r.u].id!==u.id?` · ${esc(U[r.u].n)}`:''}</div>
   ${det.length?`<dl class="kv det">${det.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
   ${r.txt?`<p>${esc(r.txt)}</p>`:(det.length?'':`<p class="muted small"><i>Sin comentario de la jornada</i></p>`)}
+  ${r.obs&&!fam&&['pendiente','nota','rechazada'].includes(r.obs.estado)?`<p class="small notice" style="margin-top:10px"><b>Observación de ${esc(U[r.obs.by].n)}:</b> ${esc(r.obs.txt)}${r.obs.propIn?` Propone ${r.obs.propIn}–${r.obs.propOut}.`:''}${r.obs.resp?`<br><b>Respuesta:</b> ${esc(r.obs.resp)}`:''}${own&&['pendiente','nota'].includes(r.obs.estado)?` <button class="linkb" data-a="goAvisos">Responder</button>`:''}</p>`:''}
   ${r.sup&&!fam?`<p class="small supn"><b>Supervisión (${esc(U[r.supBy]?.n||'coordinación')}):</b> ${esc(r.sup)}</p>`:''}
   ${acts.length?`<div class="acts">${acts.join('')}</div>`:''}
  </div>`}
@@ -662,8 +756,8 @@ function vCaso(){
    </div>${fichaBtn?`<div style="margin-top:14px">${fichaBtn}</div>`:''}
   </details>
  </section>
- <div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${S.ct==='bita'}" data-a="ct" data-v="bita">${ico('bitacora',18)} Bitácora</button><button role="tab" aria-selected="${S.ct==='inf'}" data-a="ct" data-v="inf">${ico('informes',18)} Informes <span class="cnt">${infs.length}</span></button></div>
- ${S.ct==='inf'?informesTab(c,infs):bitacoraTab(c)}`}
+ <div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${S.ct==='bita'}" data-a="ct" data-v="bita">${ico('bitacora',18)} Bitácora</button><button role="tab" aria-selected="${S.ct==='inf'}" data-a="ct" data-v="inf">${ico('informes',18)} Informes <span class="cnt">${infs.length}</span></button><button role="tab" aria-selected="${S.ct==='mt'}" data-a="ct" data-v="mt">${ico('instancias',18)} Instancias <span class="cnt">${meets.filter(m=>m.c===c.id).length}</span></button></div>
+ ${S.ct==='inf'?informesTab(c,infs):S.ct==='mt'?meetsTab(c):bitacoraTab(c)}`}
 function bitacoraTab(c){
  const f=S.f;let rs=regs.filter(r=>r.c===c.id);
  if(f.mes)rs=rs.filter(r=>inMonth(r,f.mes));
@@ -686,22 +780,22 @@ function vRegistros(){
  const u=S.u,f=S.f,mes=f.mes??'2026-11';
  const own=ownCases(u);
  let rs=regs.filter(r=>r.u===u.id&&(!mes||inMonth(r,mes)));
- const ins=insts.filter(n=>(n.asist.includes(u.id)||n.coord===u.id)&&(!mes||n.fecha.startsWith(mes)));
+ const ins=insts.filter(n=>(n.asist.includes(u.id)||n.coord===u.id)&&n.fecha<=TODAY&&(!mes||n.fecha.startsWith(mes))).concat(meets.filter(m=>C[m.c].owner===u.id&&m.part.acomp&&m.fecha<=TODAY&&(!mes||m.fecha.startsWith(mes))));
  const S_=a=>a.reduce((x,r)=>x+dur(r),0);
  const okJ=S_(rs.filter(r=>r.ok)),peJ=S_(rs.filter(r=>!r.ok)),okI=S_(ins.filter(n=>n.ok)),peI=S_(ins.filter(n=>!n.ok)),tot=okJ+peJ+okI+peI||1;
  let list=rs;if(f.caso)list=list.filter(r=>r.c===f.caso);if(f.est==='ok')list=list.filter(r=>r.ok);if(f.est==='pend')list=list.filter(r=>!r.ok);if(f.est==='rev')list=list.filter(r=>r.rev);
  let items=list.map(r=>({d:r.d,k:'r',x:r}));
- if(!f.caso&&f.est!=='rev'&&f.est!=='inst')items=items.concat(ins.filter(n=>!f.est||(f.est==='ok'?n.ok:!n.ok)).map(n=>({d:n.fecha,k:'n',x:n})));
- if(f.est==='inst')items=ins.map(n=>({d:n.fecha,k:'n',x:n}));
+ if(!f.caso&&f.est!=='rev'&&f.est!=='inst')items=items.concat(ins.filter(n=>!f.est||(f.est==='ok'?n.ok:!n.ok)).map(n=>({d:n.fecha,k:n.c?'m':'n',x:n})));
+ if(f.est==='inst')items=ins.map(n=>({d:n.fecha,k:n.c?'m':'n',x:n}));
  items.sort((a,b)=>b.d.localeCompare(a.d));
  let html='',cur='';
- items.slice(0,150).forEach(it=>{const ym=it.d.slice(0,7);if(ym!==cur){cur=ym;const m=items.filter(z=>z.d.startsWith(ym)).reduce((a,z)=>a+dur(z.x),0);html+=`<div class="mhead"><span>${ymTxt(ym)}</span><span>${hfmt(m)}</span></div>`}html+=it.k==='r'?regRow(it.x,{click:true}):instRow(it.x)});
- return `<div class="head"><div><div class="eyebrow">Registro de horas</div><h1>Mis registros</h1></div></div>
+ items.slice(0,150).forEach(it=>{const ym=it.d.slice(0,7);if(ym!==cur){cur=ym;const m=items.filter(z=>z.d.startsWith(ym)).reduce((a,z)=>a+dur(z.x),0);html+=`<div class="mhead"><span>${ymTxt(ym)}</span><span>${hfmt(m)}</span></div>`}html+=it.k==='r'?regRow(it.x,{click:true}):it.k==='m'?meetRow(it.x,{case:true}):instRow(it.x)});
+ return `<div class="head"><div><div class="eyebrow">Registro de horas</div><h1>Mis registros</h1></div></div>${myObs(u).length?`<div class="notice row" style="justify-content:space-between;margin:0 0 14px"><span>Tenés ${myObs(u).length} ${myObs(u).length===1?'observación':'observaciones'} sobre tus horas.</span><button class="btn sm" data-a="goAvisos">Ver y responder</button></div>`:''}
  ${chips('mes','',monthChips,mes)}
  <section class="card sumc">
   <span class="flabel">${mes?ymTxt(mes):'Todo el período'}</span>
   <div class="big">${hdec(okJ+peJ+okI+peI)} <small>horas</small></div>
-  <div class="muted small">${rs.length} ${rs.length===1?'jornada':'jornadas'} · ${ins.length} ${ins.length===1?'instancia grupal':'instancias grupales'}</div>
+  <div class="muted small">${rs.length} ${rs.length===1?'jornada':'jornadas'} · ${ins.length} ${ins.length===1?'instancia':'instancias'} (grupales y de casos)</div>
   <div class="sbar" role="img" aria-label="Distribución de horas"><i class="b1" style="width:${okJ/tot*100}%"></i><i class="b2" style="width:${okI/tot*100}%"></i><i class="b3" style="width:${(peJ+peI)/tot*100}%"></i></div>
   <ul class="legend"><li><span class="sw b1"></span>Jornadas aprobadas<b>${hfmt(okJ)}</b></li><li><span class="sw b2"></span>Instancias aprobadas<b>${hfmt(okI)}</b></li><li><span class="sw b3"></span>Pendientes de aprobación<b>${hfmt(peJ+peI)}</b></li></ul>
  </section>
@@ -728,7 +822,7 @@ function vPersona(){
  const u=S.u,p=U[S.personId];if(!p||!supervises(u,p.id))return '<div class="card empty">Sin acceso.</div>';
  const ym=S.f.mes||'2026-11';
  const rsAll=regs.filter(r=>r.u===p.id),rs=rsAll.filter(r=>inMonth(r,ym)),ns=notas.filter(n=>n.u===p.id).sort((a,b)=>b.fecha.localeCompare(a.fecha)),ev=evals[p.id];
- const okJ=rs.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),peJ=rs.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),iM=instMin(p.id,ym),iN=insts.filter(n=>(n.asist.includes(p.id)||n.coord===p.id)&&n.fecha.startsWith(ym)).length;
+ const okJ=rs.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),peJ=rs.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),iM=instMin(p.id,ym)+meetMin(p.id,ym),iN=insts.filter(n=>(n.asist.includes(p.id)||n.coord===p.id)&&n.fecha<=TODAY&&n.fecha.startsWith(ym)).length+meets.filter(m=>C[m.c].owner===p.id&&m.fecha<=TODAY&&m.fecha.startsWith(ym)).length;
  const rec=recibos.find(x=>x.u===p.id&&x.mes===ym);
  const evRows=ev?[['Fortalezas',ev.fort],['A mejorar',ev.mej],['Continuidad',ev.cont],['Evaluación de la coordinación',ev.evCoord],['Evaluación de Pacto',ev.evPacto],['Covisiones',ev.covis],['Capacitaciones',ev.capac],['Comentarios',ev.coment]].filter(x=>x[1]):[];
  return `<button class="back" data-a="back">${ico('back',18)} Volver</button>
@@ -742,7 +836,7 @@ function vPersona(){
   <div class="card stat"><div class="n">${hdec(okJ+peJ+iM)}</div><div class="l">horas en ${ymTxt(ym)}</div></div>
   <div class="card stat"><div class="n">${rs.length}</div><div class="l">jornadas · ${hfmt(okJ)} aprobadas</div></div>
   <div class="card stat"><div class="n">${hdec(peJ)}</div><div class="l">horas pendientes de aprobación</div></div>
-  <div class="card stat"><div class="n">${iN}</div><div class="l">instancias grupales · ${hfmt(iM)}</div></div>
+  <div class="card stat"><div class="n">${iN}</div><div class="l">instancias (grupales y de casos) · ${hfmt(iM)}</div></div>
  </div>
  <div class="row" style="margin:12px 0 4px">${isAdmin(u)?`<button class="btn ghost sm" data-a="audit" data-id="${p.id}" data-v="${ym}">${ico('registros',16)} Ver detalle por día</button>`:''}<span class="chip ${rec?'ok':'gray'}">${rec?'Recibo de '+ymTxt(ym)+' cargado':'Sin recibo de '+ymTxt(ym)}</span>${rsAll.filter(r=>r.rev&&!r.revOk).length?`<span class="chip warn">${rsAll.filter(r=>r.rev&&!r.revOk).length} por revisar</span>`:''}</div>
  <h2 class="h2s" style="margin-top:22px">Casos</h2>
@@ -762,15 +856,21 @@ function vRevisiones(){
  ${rs.map(r=>entry(r,{showCase:true})+`<div style="margin:-6px 0 16px 6px"><button class="btn ghost sm" data-a="openCase" data-id="${r.c}">Ver caso de ${esc(C[r.c].p)}</button></div>`).join('')||'<div class="card empty">Nada pendiente. <span class="hand" style="font-size:22px">¡Buen trabajo!</span></div>'}`}
 
 function vAprob(){
- const u=S.u,f=S.f;let rs=pendHours(u);const ins=pendInst(u);
+ const u=S.u,f=S.f;let rs=pendHours(u);const ins=pendInst(u),mts=pendMeets(u),resp=obsResp(u);
+ const quien=f.q||'',co=f.co||'';
+ if(isAdmin(u)){if(quien==='coord')rs=rs.filter(r=>U[r.u].role==='coord');if(quien==='acomp')rs=rs.filter(r=>U[r.u].role==='acomp');if(co)rs=rs.filter(r=>r.u===co||U[r.u].coord===co)}
  const people=[...new Set(rs.map(r=>r.u))].map(id=>U[id]).sort((a,b)=>a.n.localeCompare(b.n));
  if(f.p)rs=rs.filter(r=>r.u===f.p);
  const tot=rs.reduce((a,r)=>a+dur(r),0);
- return `<div class="head"><div><div class="eyebrow">Horas</div><h1>Por aprobar</h1><p class="muted">${rs.length} jornadas · ${hfmt(tot)}${isAdmin(u)?` · ${ins.length} instancias grupales`:''}</p></div></div>
- ${isAdmin(u)&&ins.length?`<h2 class="h2s">Instancias grupales</h2><p class="muted small" style="margin:-4px 0 10px">Al aprobar, las horas se suman a cada asistente.</p><div class="list" style="margin-bottom:22px">${ins.map(n=>instRow(n,{approve:true,coord:true})).join('')}</div><h2 class="h2s">Jornadas</h2>`:''}
+ return `<div class="head"><div><div class="eyebrow">Horas</div><h1>Por aprobar</h1><p class="muted">${rs.length} jornadas · ${hfmt(tot)}${isAdmin(u)?` · ${ins.length} instancias grupales · ${mts.length} instancias de casos`:''}. Podés aprobar, o dejar una observación y proponer un cambio de horario.</p></div></div>
+ ${resp.length?`<h2 class="h2s">Respuestas a tus observaciones</h2>${resp.map(r=>obsCard(r,'sup')).join('')}`:''}
+ ${isAdmin(u)&&ins.length?`<h2 class="h2s">Instancias grupales</h2><p class="muted small" style="margin:-4px 0 10px">Al aprobar, las horas se suman a cada asistente.</p><div class="list" style="margin-bottom:22px">${ins.map(n=>instRow(n,{approve:true,coord:true})).join('')}</div>`:''}
+ ${isAdmin(u)&&mts.length?`<h2 class="h2s">Instancias de casos</h2><p class="muted small" style="margin:-4px 0 10px">Reuniones con familias e instituciones cargadas por coordinación. Las horas se le pagan al acompañante.</p><div class="list" style="margin-bottom:22px">${mts.slice(0,30).map(m=>meetRow(m,{approve:true,case:true})).join('')}</div>`:''}
+ <h2 class="h2s">Jornadas</h2>
+ ${isAdmin(u)?`<div class="fbar">${chips('q','Quién',[['','Todos'],['coord','Coordinadores'],['acomp','Acompañantes']],quien)}${chips('co','Equipo de coordinación',[['','Todos'],...users.filter(isCoord).map(c=>[c.id,c.n])],co)}</div>`:''}
  <div class="filters">${sel('p','Colaborador',[['','Todos'],...people.map(p=>[p.id,p.n])],f.p)}</div>
  <div class="selbar"><label class="check"><input type="checkbox" id="allchk" class="cb" data-a="checkAll"> Seleccionar todas</label><button class="btn sm" data-a="approveSel">Aprobar seleccionadas</button></div>
- <div class="list">${rs.slice(0,150).map(r=>regRow(r,{check:true,who:true,approve:true})).join('')||'<div class="card empty">No hay horas pendientes.</div>'}</div>`}
+ <div class="list">${rs.slice(0,150).map(r=>regRow(r,{check:true,who:true,approve:true})).join('')||'<div class="card empty">No hay horas pendientes con estos filtros.</div>'}</div>`}
 const FICHA=[['cond','Condición / motivo de consulta'],['tipo','Modalidad'],['lugar','Lugar habitual'],['dias','Días'],['ini','Hora de inicio'],['fin','Hora de fin'],['clave','Info clave'],['obj','Objetivos'],['famN','Contacto de la familia'],['famTel','Teléfono de la familia'],['famMail','Email de la familia']];
 const FL=Object.fromEntries(FICHA);
 const getF=(c,k)=>k==='famN'?c.fam.n:k==='famTel'?c.fam.tel:k==='famMail'?c.fam.mail:k==='dias'?diasTxt(c.dias):Array.isArray(c[k])?c[k].join(' · '):c[k];
@@ -795,15 +895,20 @@ function vFacturas(){
  <div class="grid g4" style="margin-bottom:18px"><div class="card stat"><div class="n">${money(sum())}</div><div class="l">facturado · ${all.length} facturas</div></div><div class="card stat"><div class="n">${money(sum('pagada'))}</div><div class="l">cobrado</div></div><div class="card stat"><div class="n" style="color:#7a5310">${all.filter(x=>x.estado==='enviado').length}</div><div class="l">comprobantes por confirmar</div></div><div class="card stat"><div class="n">${money(sum('pendiente'))}</div><div class="l">pendiente de pago</div></div></div>
  <div class="list">${list.slice(0,150).map(x=>{const c=C[x.c];return `<div class="rrow click" data-a="viewFact" data-id="${x.id}" role="button" tabindex="0"><div class="rmain"><b>${esc(c.fam.n)}</b><span>${x.id} · ${esc(c.p)} · ${hdec(x.horas)} h · vence ${fd(x.venc)}</span>${x.comp?`<span>📎 Comprobante del ${fd(x.comp.fecha)}</span>`:''}</div><div class="rend"><b>${money(x.monto)}</b><span class="chip ${estF[x.estado][1]}">${estF[x.estado][0]}</span></div></div>`}).join('')||'<div class="card empty">Sin facturas con estos filtros.</div>'}</div>`}
 function vInstancias(){
- const u=S.u,f=S.f;let list=myInsts(u);if(f.tipo)list=list.filter(n=>n.tipo===f.tipo);
+ const u=S.u,f=S.f,it=f.it||'g';let list=myInsts(u);if(f.tipo)list=list.filter(n=>n.tipo===f.tipo);
  const canCreate=isCoord(u)||isAdmin(u);
- return `<div class="head"><div><div class="eyebrow">Covisiones, capacitaciones, talleres y reuniones</div><h1>Instancias grupales</h1><p class="muted">Son horas pagas: se suman a cada persona que asistió${isAdmin(u)?'':', una vez que administración las aprueba'}.${!canCreate?` En noviembre sumaste <b>${hfmt(instMin(u.id,'2026-11'))}</b>.`:''}</p></div>${canCreate?`<button class="btn" data-a="newInst">${ico('plus',18)} Registrar instancia</button>`:''}</div>
- ${chips('tipo','',[['','Todas'],['Covisión','Covisiones'],['Capacitación','Capacitaciones'],['Taller','Talleres'],['Reunión','Reuniones']],f.tipo||'')}
- <div class="grid g3" style="margin-top:8px">${list.slice(0,60).map(n=>{const me=n.asist.includes(u.id),ed=isAdmin(u)||n.coord===u.id;return `<article class="card case" data-a="viewInst" data-id="${n.id}" tabindex="0" role="button">
-  <div class="row" style="justify-content:space-between"><span class="chip">${esc(n.tipo)}</span><span class="row">${n.ok?'<span class="chip ok">Horas aprobadas</span>':'<span class="chip gray">Por aprobar</span>'}${ed?ibtn('editInst',n.id,'edit','Editar instancia'):''}</span></div>
+ const tabs=`<div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${it==='g'}" data-a="setf" data-k="it" data-v="g">${ico('instancias',18)} Grupales</button><button role="tab" aria-selected="${it==='c'}" data-a="setf" data-k="it" data-v="c">${ico('equipo',18)} Con familias e instituciones</button></div>`;
+ if(it==='c'){const ms=meets.filter(m=>isAdmin(u)||C[m.c].owner===u.id||canMeet(u,C[m.c])),when=f.w||'fut';
+  const l=ms.filter(m=>when==='fut'?m.fecha>TODAY:m.fecha<=TODAY).sort((a,b)=>when==='fut'?a.fecha.localeCompare(b.fecha):b.fecha.localeCompare(a.fecha));
+  return `<div class="head"><div><div class="eyebrow">Reuniones de los casos</div><h1>Instancias</h1><p class="muted">Inicio, mitad y cierre de año, reuniones con instituciones y con familias. Se crean desde cada caso, en la pestaña Instancias.</p></div></div>${tabs}
+  ${chips('w','',[['fut','Próximas'],['past','Realizadas']],when)}<div class="list" style="margin-top:8px">${l.slice(0,60).map(m=>meetRow(m,{case:true})).join('')||'<div class="card empty">No hay instancias.</div>'}</div>`}
+ return `<div class="head"><div><div class="eyebrow">Covisiones, capacitaciones, talleres y reuniones</div><h1>Instancias</h1><p class="muted">Son horas pagas: se suman a cada persona que asistió${isAdmin(u)?'':', una vez que administración las aprueba'}.${!canCreate?` En noviembre sumaste <b>${hfmt(instMin(u.id,'2026-11'))}</b>.`:''}</p></div>${canCreate?`<button class="btn" data-a="newInst">${ico('plus',18)} Registrar instancia</button>`:''}</div>
+ ${tabs}${chips('tipo','',[['','Todas'],['Covisión','Covisiones'],['Capacitación','Capacitaciones'],['Taller','Talleres'],['Reunión','Reuniones']],f.tipo||'')}
+ <div class="grid g3" style="margin-top:8px">${list.sort((a,b)=>(b.fecha>TODAY)-(a.fecha>TODAY)||b.fecha.localeCompare(a.fecha)).slice(0,60).map(n=>{const me=n.asist.includes(u.id),ed=isAdmin(u)||n.coord===u.id,fut=n.fecha>TODAY;return `<article class="card case" data-a="viewInst" data-id="${n.id}" tabindex="0" role="button">
+  <div class="row" style="justify-content:space-between"><span class="chip">${esc(n.tipo)}</span><span class="row">${fut?'<span class="chip amb">Próxima</span>':n.ok?'<span class="chip ok">Horas aprobadas</span>':'<span class="chip gray">Por aprobar</span>'}${ed?ibtn('editInst',n.id,'edit','Editar instancia'):''}</span></div>
   <h3>${esc(n.tema)}</h3>
   <div class="facts sm"><span>${ico('jornadas',16)}${fd(n.fecha)} · ${n.inn}–${n.out}</span><span>${ico('user',16)}${esc(U[n.coord].n)} · ${esc(n.mod)}</span></div>
-  <div class="cfoot"><span><b>${hfmt(dur(n))}</b> c/u · ${n.asist.length} asistentes</span>${!canCreate?(me?'<span class="st ok">Asististe</span>':'<span class="st pe">No asististe</span>'):''}</div>
+  <div class="cfoot"><span><b>${hfmt(dur(n))}</b> c/u · ${n.asist.length} ${fut?'invitados':'asistentes'}</span>${!canCreate?(me?`<span class="st ok">${fut?'Estás invitada/o':'Asististe'}</span>`:'<span class="st pe">No asististe</span>'):''}</div>
  </article>`}).join('')||'<div class="card empty">No hay instancias.</div>'}</div>`}
 function vBiblio(){
  const u=S.u,q=(S.f.q||'').toLowerCase(),cat=S.f.cat||'',adm=isAdmin(u);
@@ -835,7 +940,7 @@ function vReportes(){
  const tabs=`<div class="tabs ctabs" role="tablist"><button role="tab" aria-selected="${rt==='res'}" data-a="setf" data-k="rt" data-v="res">${ico('reportes',18)} Resumen por persona</button><button role="tab" aria-selected="${rt==='det'}" data-a="setf" data-k="rt" data-v="det">${ico('jornadas',18)} Detalle por día</button></div>`;
  if(rt==='det')return vAuditoria(ym,tabs);
  const rs=regs.filter(r=>inMonth(r,ym));
- const rows=users.filter(x=>x.role==='acomp'||x.role==='coord').map(p=>{const m=rs.filter(r=>r.u===p.id);return{p,j:m.length,ok:m.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),pe:m.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),ins:instMin(p.id,ym,true),cs:ownCases(p).length}}).filter(x=>x.j||x.ins).sort((a,b)=>(b.ok+b.ins)-(a.ok+a.ins));
+ const rows=users.filter(x=>x.role==='acomp'||x.role==='coord').map(p=>{const m=rs.filter(r=>r.u===p.id);return{p,j:m.length,ok:m.filter(r=>r.ok).reduce((a,r)=>a+dur(r),0),pe:m.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0),ins:instMin(p.id,ym,true)+meetMin(p.id,ym,true),cs:ownCases(p).length}}).filter(x=>x.j||x.ins).sort((a,b)=>(b.ok+b.ins)-(a.ok+a.ins));
  const T=rows.reduce((a,x)=>({j:a.j+x.j,ok:a.ok+x.ok,pe:a.pe+x.pe,ins:a.ins+x.ins}),{j:0,ok:0,pe:0,ins:0});
  S._csv=['Colaborador;Rol;Coordinación;Casos;Jornadas;Horas jornada aprobadas;Horas instancias aprobadas;Total a liquidar;Horas pendientes',...rows.map(x=>[x.p.n,roleName[x.p.role],x.p.coord?U[x.p.coord].n:'',x.cs,x.j,hdec(x.ok),hdec(x.ins),hdec(x.ok+x.ins),hdec(x.pe)].join(';'))].join('\n');
  return `<div class="head"><div><div class="eyebrow">Gestión de pagos</div><h1>Horas · ${ymTxt(ym)}</h1><p class="muted">${T.j} jornadas · ${hdec(T.ok)} h de jornada y ${hdec(T.ins)} h de instancias aprobadas · ${hdec(T.pe)} h pendientes</p></div><button class="btn" data-a="copyCsv">Copiar como CSV</button></div>
@@ -847,13 +952,14 @@ function vAuditoria(ym,tabs){
  let items=[];
  if(tipo!=='inst')regs.filter(r=>inMonth(r,ym)&&(!p||r.u===p)&&(!est||(est==='ok'?r.ok:!r.ok))).forEach(r=>items.push({d:r.d,k:'r',x:r,m:dur(r)}));
  if(tipo!=='jor')insts.filter(n=>n.fecha.startsWith(ym)&&(!p||n.asist.includes(p)||n.coord===p)&&(!est||(est==='ok'?n.ok:!n.ok))).forEach(n=>items.push({d:n.fecha,k:'n',x:n,m:dur(n)*(p?1:n.asist.length+1)}));
+ if(tipo!=='jor')meets.filter(m=>m.fecha.startsWith(ym)&&m.fecha<=TODAY&&(!p||C[m.c].owner===p)&&(!est||(est==='ok'?m.ok:!m.ok))).forEach(m=>items.push({d:m.fecha,k:'m',x:m,m:dur(m)}));
  items.sort((a,b)=>b.d.localeCompare(a.d)||(a.k==='r'&&b.k==='r'?a.x.inn.localeCompare(b.x.inn):0));
  const tot=items.reduce((a,i)=>a+i.m,0);
- S._csv=['Fecha;Tipo;Colaborador;Caso / instancia;Entrada;Salida;Horas;Lugar;Estado;Aprobado por',...items.map(i=>i.k==='r'?[i.d,'Jornada',U[i.x.u].n,C[i.x.c].p,i.x.inn,i.x.out,hdec(i.m),i.x.cambio||C[i.x.c].lugar,i.x.ok?'Aprobada':'Pendiente',i.x.okBy?U[i.x.okBy].n:''].join(';'):[i.d,'Instancia',p?U[p].n:'Todos los asistentes ('+(i.x.asist.length+1)+')',i.x.tipo+': '+i.x.tema,i.x.inn,i.x.out,hdec(i.m),i.x.mod,i.x.ok?'Aprobada':'Pendiente',i.x.ok?'Administración':''].join(';'))].join('\n');
+ S._csv=['Fecha;Tipo;Colaborador;Caso / instancia;Entrada;Salida;Horas;Lugar;Estado;Aprobado por',...items.map(i=>i.k==='m'?[i.d,'Instancia de caso',U[C[i.x.c].owner].n,i.x.tipo+' · '+C[i.x.c].p,i.x.inn,i.x.out,hdec(i.m),i.x.lugar,i.x.ok?'Aprobada':'Pendiente',''].join(';'):i.k==='r'?[i.d,'Jornada',U[i.x.u].n,C[i.x.c].p,i.x.inn,i.x.out,hdec(i.m),i.x.cambio||C[i.x.c].lugar,i.x.ok?'Aprobada':'Pendiente',i.x.okBy?U[i.x.okBy].n:''].join(';'):[i.d,'Instancia',p?U[p].n:'Todos los asistentes ('+(i.x.asist.length+1)+')',i.x.tipo+': '+i.x.tema,i.x.inn,i.x.out,hdec(i.m),i.x.mod,i.x.ok?'Aprobada':'Pendiente',i.x.ok?'Administración':''].join(';'))].join('\n');
  let html='',cur='';const shown=items.slice(0,300);
  shown.forEach(i=>{if(i.d!==cur){cur=i.d;const day=items.filter(z=>z.d===cur);html+=`<div class="dayhead"><span>${fd(cur)}</span><span>${day.length} ${day.length===1?'registro':'registros'} · ${hfmt(day.reduce((a,z)=>a+z.m,0))}</span></div>`}
   if(i.k==='r'){const r=i.x;html+=`<div class="rrow click" data-a="openCase" data-id="${r.c}" role="button" tabindex="0">${p?'':av(U[r.u])}<div class="rmain"><b>${p?esc(C[r.c].p):esc(U[r.u].n)}</b><span>${p?'':esc(C[r.c].p)+' · '}${r.inn}–${r.out}${r.cambio?' · <span class="amb2">'+esc(r.cambio)+'</span>':''}${r.ok&&r.okBy?' · aprobó '+esc(U[r.okBy].n):''}</span></div><div class="rend"><b>${hfmt(i.m)}</b>${stBadge(r)}</div></div>`}
-  else html+=instRow(i.x,{coord:true})});
+  else if(i.k==='m')html+=meetRow(i.x,{case:true});else html+=instRow(i.x,{coord:true})});
  return `<div class="head"><div><div class="eyebrow">Auditoría de horas</div><h1>Detalle por día · ${ymTxt(ym)}</h1><p class="muted">${items.length} registros · ${hfmt(tot)}${p?' · '+esc(U[p].n):''}</p></div><button class="btn" data-a="copyCsv">Copiar como CSV</button></div>
  ${tabs}<div class="fbar">${chips('mes','Mes',[['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']],ym)}${chips('est','Estado',[['','Todo'],['ok','Aprobadas'],['pend','Pendientes']],est)}${chips('tipo','Tipo',[['','Jornadas e instancias'],['jor','Solo jornadas'],['inst','Solo instancias']],tipo)}</div>
  <div class="filters">${sel('p','Colaborador',[['','Todo el equipo'],...people.map(x=>[x.id,x.n])],p)}</div>
@@ -877,6 +983,9 @@ function vDocs(){
  <li>Ningún comentario ni informe llega a la familia salvo que coordinación o administración lo comparta. Un comentario con revisión pendiente no se puede publicar.</li>
  <li>Fichas: coordinación solicita cambios (se guarda antes y después + motivo); administración aprueba, rechaza o edita directo.</li>
  <li>Facturas: administración las carga por caso y mes; la familia envía el comprobante; administración confirma el pago.</li>
+ <li>Instancias de casos: reuniones de inicio, mitad y cierre de año, con instituciones, equipo tratante o familia. Las crean coordinación (las aprueba administración) o administración; la duración se le paga al acompañante del caso; el informe y el acta se comparten con la familia solo si se elige.</li>
+ <li>Observaciones de horas: quien aprueba puede dejar una observación y proponer otro horario. El acompañante lo ve en Avisos y acepta (se aplica y queda aprobado) o rechaza con comentario (vuelve a quien observó).</li>
+ <li>Calendario: toda instancia se puede agregar a Google Calendar, Outlook o a cualquier calendario con un archivo .ics.</li>
  <li>Biblioteca: cada documento tiene niveles de acceso (acompañante, coordinación, administración). Administración edita y elimina.</li>
  <li>Altas y acceso: administración crea casos e invita colaboradores y familias por email. Cada persona entra con Google, con un link al email o con la contraseña que crea al aceptar la invitación. Administración nunca define contraseñas.</li>
  <li>Recibos de sueldo: administración los sube por mes, en forma masiva (se asignan por el nombre del archivo) o de a uno. Cada colaborador ve solo los suyos.</li>
@@ -890,6 +999,8 @@ function vDocs(){
  <li><b>solicitudes_ficha</b>: id, caso_id, pedido_por, fecha, cambios[{campo, antes, después}], motivo, estado, resuelto_por</li>
  <li><b>facturas</b>: id, caso_id, mes, horas, monto, emisión, vencimiento, archivo, estado, comprobante{archivo, fecha, nota}</li>
  <li><b>instancias</b>: id, tipo, fecha, inicio, fin, modalidad, tema, actividad, coordinador_id, asistentes[], comentario_por_asistente{}, comentario_general, aprobada</li>
+ <li><b>instancias_caso</b>: id, caso_id, tipo, fecha, inicio, fin, modalidad, lugar, participantes, otros, informe, acta, compartido_familia, creado_por, aprobada</li>
+ <li><b>observaciones_horas</b>: jornada_id, autor, fecha, texto, entrada_propuesta, salida_propuesta, estado (pendiente · aceptada · rechazada · nota · vista), respuesta</li>
  <li><b>recibos</b>: id, usuario_id, mes, archivo, subido_por, fecha, visto</li>
  <li><b>invitaciones</b>: email, rol, caso_id (familias), estado, enviada, aceptada</li>
  <li><b>documentos</b>: id, categoría, título, tipo, niveles[], archivo, subido_por, fecha</li>
@@ -930,22 +1041,26 @@ function vFamilia(){
   <div class="mini"><div><b>${mesR.length}</b><span>jornadas en nov.</span></div><div><b>${hdec(mesR.reduce((a,r)=>a+dur(r),0))} h</b><span>en noviembre</span></div><div><b>${infs.length}</b><span>informes</span></div></div></section>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px">
   <div class="card"><h3>Objetivos del acompañamiento</h3><ul class="clean" style="margin-top:10px">${c.obj.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="sec"><h4>Info clave</h4><ul class="clean">${c.clave.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
-  <div class="card"><h3>Quiénes acompañan</h3><div class="row" style="margin-top:12px">${av(o)}<div><b>${esc(o.n)}</b><div class="small muted">${roleName[o.role]} · ${esc(o.mail)}</div></div></div>${co.id!==o.id?`<div class="row" style="margin-top:10px">${av(co)}<div><b>${esc(co.n)}</b><div class="small muted">Coordinación · ${esc(co.mail)}</div></div></div>`:''}<p class="small muted" style="margin-bottom:0">WhatsApp de Pacto: +598 99 152 614</p></div></div>`;
+  <div class="card"><h3>Quiénes acompañan</h3><div class="row" style="margin-top:12px">${av(o)}<div><b>${esc(o.n)}</b><div class="small muted">${roleName[o.role]} · ${esc(o.mail)}</div></div></div>${co.id!==o.id?`<div class="row" style="margin-top:10px">${av(co)}<div><b>${esc(co.n)}</b><div class="small muted">Coordinación · ${esc(co.mail)}</div></div></div>`:''}<p class="small muted" style="margin-bottom:0">WhatsApp de Pacto: +598 99 152 614</p></div></div>
+  <div class="row" style="margin-top:16px"><button class="linkb small" data-a="famJor">${ico('clock',16)} Ver registro de entradas y salidas</button></div>`;
+ if(tab==='instancias'){const ms=meets.filter(m=>m.c===c.id&&(m.fecha>TODAY?m.part.familia:(m.fam||m.part.familia))).sort((a,b)=>b.fecha.localeCompare(a.fecha));const fut=ms.filter(m=>m.fecha>TODAY).reverse(),past=ms.filter(m=>m.fecha<=TODAY);
+  body=`<p class="muted">Reuniones del año con el equipo de Pacto, la institución o el acompañante. Cuando hay informe compartido, lo ves acá.</p>${fut.length?`<div class="mhead"><span>Próximas</span><span></span></div>${fut.map(m=>`<div class="card" style="margin-bottom:10px"><div class="hrow"><div><b>${esc(m.tipo)}</b><div class="small muted">${fd(m.fecha)} · ${m.inn}–${m.out} · ${esc(m.lugar)}</div><div class="small muted">Participan: ${esc(partTxt(m))}</div></div></div><div style="margin-top:10px">${meetCal(m)}</div></div>`).join('')}`:''}<div class="mhead"><span>Realizadas</span><span></span></div><div class="list">${past.map(m=>meetRow(m,{fam:true})).join('')||'<div class="card empty">Todavía no hay instancias.</div>'}</div>`}
+ if(tab==='jornadas')body=`<button class="back" data-a="setf" data-k="tab" data-v="perfil">${ico('back',18)} Volver al perfil</button>`;
  if(tab==='bitacora')body=`<p class="muted">Comentarios que el equipo de coordinación compartió con ustedes.</p>${pub.slice(0,30).map(r=>entry(r,{fam:true})).join('')||'<div class="card empty">Todavía no hay comentarios compartidos.</div>'}`;
  if(tab==='informes')body=`<p class="muted">Informes de seguimiento que Pacto compartió con ustedes.</p><ol class="tl">${infs.map(i=>`<li><button class="tlc" data-a="viewInf" data-id="${i.id}"><span class="hrow" style="gap:6px"><b>${esc(i.titulo)}</b><span class="muted small">${fdl(i.fecha)}</span></span><span class="row" style="margin-top:6px"><span class="chip">${esc(i.tipo)}</span>${fileChip(i.archivo)}</span></button></li>`).join('')}</ol>${infs.length?'':'<div class="card empty">Todavía no hay informes compartidos.</div>'}`;
- if(tab==='jornadas'){let cur='',h='';rs.slice(0,60).forEach(r=>{const ym=r.d.slice(0,7);if(ym!==cur){cur=ym;h+=`<div class="mhead"><span>${ymTxt(ym)}</span><span>${hfmt(rs.filter(z=>z.d.startsWith(ym)).reduce((a,z)=>a+dur(z),0))}</span></div>`}const d=D(r.d);h+=`<div class="rrow"><div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><div class="rmain"><b>${DOW[d.getDay()]} · ${r.inn}–${r.out}</b><span>${r.cambio?esc(r.cambio):esc(c.lugar)}</span></div><div class="rend"><b>${hfmt(dur(r))}</b></div></div>`});body=`<div class="list">${h}</div>`}
+ if(tab==='jornadas'){let cur='',h=`<button class="back" data-a="setf" data-k="tab" data-v="perfil">${ico('back',18)} Volver al perfil</button><h2 class="h2s">Registro de entradas y salidas</h2>`;rs.slice(0,60).forEach(r=>{const ym=r.d.slice(0,7);if(ym!==cur){cur=ym;h+=`<div class="mhead"><span>${ymTxt(ym)}</span><span>${hfmt(rs.filter(z=>z.d.startsWith(ym)).reduce((a,z)=>a+dur(z),0))}</span></div>`}const d=D(r.d);h+=`<div class="rrow"><div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><div class="rmain"><b>${DOW[d.getDay()]} · ${r.inn}–${r.out}</b><span>${r.cambio?esc(r.cambio):esc(c.lugar)}</span></div><div class="rend"><b>${hfmt(dur(r))}</b></div></div>`});body=`<div class="list">${h}</div>`}
  if(tab==='pagos')body=`<p class="muted">Después de pagar, enviá el comprobante desde acá y administración lo confirma.</p>${fs.map(x=>`<div class="card" style="margin-bottom:14px"><div class="hrow"><div><div class="eyebrow">Factura ${x.id}</div><h3 style="margin-top:4px">${ymTxt(x.mes)[0].toUpperCase()+ymTxt(x.mes).slice(1)}</h3></div><div style="text-align:right"><div class="money">${money(x.monto)}</div><span class="chip ${estF[x.estado][1]}">${estF[x.estado][0]}</span></div></div>
-  ${kv([['Horas',hdec(x.horas)+' h'],['Emitida',fdl(x.emision)],['Vence',fdl(x.venc)],x.comp&&['Comprobante',`📎 ${esc(x.comp.archivo)} · ${fdl(x.comp.fecha)}`]])}
-  <div class="row" style="margin-top:12px"><button class="btn sm ghost" data-a="dl">Descargar factura</button>${x.estado==='pendiente'?`<button class="btn sm" data-a="sendComp" data-id="${x.id}">Enviar comprobante</button>`:''}</div></div>`).join('')||'<div class="card empty">No hay facturas.</div>'}`;
+  ${kv([['Horas',hdec(x.horas)+' h'],['Emitida',fdl(x.emision)],['Vence',fdl(x.venc)],x.comp&&['Comprobante',`<button class="linkb" data-a="openPdf" data-k="comprobante" data-id="${x.id}" data-t="Comprobante">📎 ${esc(x.comp.archivo)}</button> · ${fdl(x.comp.fecha)}`]])}${x.rechazo?`<p class="notice">Administración rechazó el comprobante: ${esc(x.rechazo)}</p>`:''}
+  <div class="row" style="margin-top:12px"><button class="btn sm ghost" data-a="openPdf" data-k="factura" data-id="${x.id}" data-t="Factura ${x.id}">${ico('eye',16)} Ver factura</button>${x.estado==='pendiente'?`<button class="btn sm" data-a="sendComp" data-id="${x.id}">Enviar comprobante</button>`:''}</div></div>`).join('')||'<div class="card empty">No hay facturas.</div>'}`;
  return `<div class="head"><div><span class="hand">Hola, ${esc(u.n.split(' ')[0])}</span><h1>El acompañamiento de <span class="hl">${esc(c.p.split(' ')[0])}</span></h1></div></div>
  <div class="tabs famtabs d-only" role="tablist">${FAMT.map(([k,t])=>`<button role="tab" aria-selected="${tab===k}" data-a="setf" data-k="tab" data-v="${k}">${ico(k,18)} ${t}${k==='pagos'&&famPend(u)?` <span class="nb">${famPend(u)}</span>`:''}</button>`).join('')}</div>${body}`}
-const FAMT=[['perfil','Perfil'],['bitacora','Bitácora'],['informes','Informes'],['jornadas','Jornadas'],['pagos','Pagos']];
+const FAMT=[['perfil','Perfil'],['bitacora','Bitácora'],['informes','Informes'],['instancias','Instancias'],['pagos','Pagos']];
 const famPend=u=>facturas.filter(x=>x.c===u.caso&&x.estado==='pendiente').length;
 /* ============ login ============ */
 function vLogin(){
- const coordP='c1',acompP=users.find(x=>x.role==='acomp'&&x.coord==='c1'&&ownCases(x).length===3)?.id||'p1';
+ const coordP=DEMO.coord,acompP=DEMO.acomp;
  const famP=cases.filter(c=>c.grupo==='nino'&&c.tipo==='Escuela'&&informes.some(i=>i.c===c.id&&i.fam)&&facturas.some(f=>f.c===c.id&&f.estado==='pendiente')).sort((a,b)=>regs.filter(r=>r.c===b.id&&r.pub).length-regs.filter(r=>r.c===a.id&&r.pub).length)[0]?.famUser||cases[0].famUser;
- const ps=S.tab==='equipo'?[['a1','Administración'],[coordP,'Coordinación'],[acompP,'Acompañante']]:[[famP,'Familia de '+C[U[famP].caso].p]];
+ const ps=S.tab==='equipo'?[['a1','Administración'],[coordP,'Coordinación · coordina a '+U[acompP].n],[acompP,'Acompañante · equipo de '+U[coordP].n]]:[[DEMO.fam1,'Familia de '+DEMO.c1.p+' · acompaña '+U[acompP].n],[DEMO.fam2,'Familia de '+DEMO.c2.p+' · acompaña '+U[coordP].n+' (coordinación)']];
  const ill=`<img class="illimg" src="assets/acompanando.webp" alt="Ilustración: personas con distintas emociones y el texto acompañando ando">`;
  return `<div class="login">
  <div>${logoImg('logoimg big')}
@@ -970,6 +1085,29 @@ const btns=(ok='Guardar')=>`<div class="row" style="justify-content:flex-end"><b
 function modal(){
  const m=S.modal;if(!m)return '';const u=S.u;
  if(m.type==='more'){const prim=mobPrimary(u);return `<div class="ov" data-a="closeOv"><div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Más secciones</h2><div class="moregrid">${navItems().filter(([k])=>!prim.includes(k)).map(([k,t])=>`<button data-a="navb" data-v="${k}">${ico(k,24)}<span>${t}</span>${badge(k)}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-a="closeM">Cerrar</button></div></div></div>`}
+ if(m.type==='pdf')return ov(esc(m.title),`<div class="pdfwrap"><iframe src="${m.url}" title="${esc(m.title)}"></iframe></div><p class="small muted" style="margin:8px 0 0">Documento de prueba con datos ficticios. Si no se ve acá, abrilo en una pestaña nueva.</p><div class="row" style="justify-content:space-between;margin-top:12px"><span class="row"><a class="btn ghost sm" href="${m.url}" target="_blank" rel="noopener">${ico('eye',16)} Abrir en pestaña nueva</a><a class="btn ghost sm" href="${m.url}" download>${ico('upload',16)} Descargar</a></span>${m.back?`<button class="btn sm" data-a="${m.back.a}" data-id="${m.back.id}">Volver</button>`:`<button class="btn sm" data-a="closeM">Cerrar</button>`}</div>`);
+ if(m.type==='obs'){const r=regs.find(x=>x.id===m.id);return ov('Observar jornada',`<div class="default" style="margin-top:12px">${esc(U[r.u].n)} · ${fd(r.d)} · ${esc(C[r.c].p)} · ${r.inn}–${r.out} (${hfmt(dur(r))})</div><form id="obsf"><label>Observación para ${esc(U[r.u].n.split(' ')[0])}<textarea id="ob_t" required placeholder="Ej.: según la institución llegaste 08:20"></textarea></label>
+  <label class="check"><input type="checkbox" id="ob_p" data-a="togProp"> Proponer otro horario</label>
+  <div id="ob_pw" class="two2" hidden><label>Entrada<input type="time" id="ob_i" value="${r.inn}"></label><label>Salida<input type="time" id="ob_o" value="${r.out}"></label></div>
+  ${btns('Enviar al acompañante')}</form>`,'Le llega un aviso. Si propusiste un horario, lo puede aceptar o rechazar con un comentario. Las horas quedan pendientes mientras tanto.')}
+ if(m.type==='obsRej'){const r=regs.find(x=>x.id===m.id);return ov(r.obs.estado==='pendiente'?'Rechazar modificación':'Responder observación',`<form id="obsrf"><label>Comentario para ${esc(U[r.obs.by].n)}<textarea id="or_t" required placeholder="Contá por qué el horario registrado es correcto"></textarea></label>${btns('Enviar')}</form>`)}
+ if(m.type==='viewMeet'){const x=meets.find(y=>y.id===m.id),c=C[x.c],fam=u.role==='familia',ed=!fam&&canMeet(u,c),fut=x.fecha>TODAY;
+  return ov(esc(x.tipo),`<div class="row" style="margin-top:8px">${fut?'<span class="chip amb">Próxima</span>':(x.ok?'<span class="chip ok">Horas aprobadas</span>':'<span class="chip gray">Horas por aprobar</span>')}${!fam&&x.fam?'<span class="chip ok">Informe compartido con la familia</span>':''}</div>
+  ${kv([['Acompañado',esc(c.p)],['Fecha',`${fdl(x.fecha)} · ${x.inn}–${x.out}`],['Modalidad',esc(x.mod)],['Lugar',esc(x.lugar)],['Participan',esc(partTxt(x))],!fam&&['Horas al acompañante',`${hfmt(dur(x))} para ${esc(U[c.owner].n)}`]])}
+  <div style="margin-top:12px">${meetCal(x)}</div>
+  ${(!fam||x.fam)&&x.informe?`<div class="sec"><h4>Informe de la instancia</h4><p style="margin:0">${esc(x.informe)}</p>${x.archivo?`<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="openPdf" data-k="acta" data-id="${x.id}" data-t="${esc(x.archivo)}">${ico('eye',16)} ${esc(x.archivo)}</button></div>`:''}</div>`:(fut?'':'<p class="muted small sec">Todavía no hay informe compartido.</p>')}
+  <div class="row" style="justify-content:space-between;margin-top:18px"><span class="row">${ed?ibtn('editMeet',x.id,'edit','Editar instancia')+(isAdmin(u)?ibtn('askDel',x.id,'del','Eliminar instancia','del" data-k="meet'):''):''}${ed&&x.informe?`<button class="btn sm ghost" data-a="meetShare" data-id="${x.id}">${x.fam?'Dejar de compartir':'Compartir informe con la familia'}</button>`:''}${isAdmin(u)&&!x.ok&&!fut?`<button class="btn sm" data-a="approveMeet" data-id="${x.id}">Aprobar horas</button>`:''}</span><button class="btn ghost" data-a="closeM">Cerrar</button></div>`)}
+ if(m.type==='newMeet'){const x=m.id?meets.find(y=>y.id===m.id):{tipo:MT[0],fecha:TODAY,inn:'17:00',out:'18:00',mod:'Presencial',lugar:'',part:{acomp:true,coord:true,admin:false,familia:true,inst:false},ext:'',informe:'',archivo:'',fam:false};const c=C[m.caseId||x.c];
+  return ov(m.id?'Editar instancia':'Nueva instancia del caso',`<form id="meetf"><div class="default" style="margin-top:10px">${esc(c.p)} · acompaña ${esc(U[c.owner].n)}</div>
+  <label>Tipo<select id="mt_t">${MT.map(t=>`<option ${t===x.tipo?'selected':''}>${t}</option>`).join('')}</select></label>
+  <div class="two"><label>Fecha<input type="date" id="mt_d" value="${x.fecha}"></label><label>Inicio<input type="time" id="mt_i" value="${x.inn}"></label><label>Fin<input type="time" id="mt_o" value="${x.out}"></label></div>
+  <div class="two2"><label>Modalidad<select id="mt_m">${['Presencial','Virtual'].map(t=>`<option ${t===x.mod?'selected':''}>${t}</option>`).join('')}</select></label><label>Lugar<input id="mt_l" value="${esc(x.lugar)}" placeholder="Ej.: ${esc(c.lugar)}"></label></div>
+  <fieldset class="days"><legend>Participan</legend>${Object.entries(PARTL).map(([k,t])=>`<label class="check"><input type="checkbox" class="mt_p" value="${k}" ${x.part[k]?'checked':''} ${k==='acomp'?'disabled':''}> ${t}</label>`).join('')}</fieldset>
+  <label>Otros participantes<input id="mt_e" value="${esc(x.ext)}" placeholder="Ej.: maestra de clase, psicóloga tratante"></label>
+  <label>Informe de la instancia<textarea id="mt_inf" placeholder="Qué se habló, acuerdos y próximos pasos. Lo podés completar después de la reunión.">${esc(x.informe)}</textarea></label>
+  <label>${x.archivo?'Reemplazar acta / informe':'Adjuntar acta o informe'}<input type="file" id="mt_f" accept=".pdf,.doc,.docx"></label>${x.archivo?`<p class="small muted" style="margin:0">Actual: 📎 ${esc(x.archivo)}</p>`:''}
+  <label class="check"><input type="checkbox" id="mt_fam" ${x.fam?'checked':''}> <span>Compartir el informe con la familia<br><span class="small muted">Por defecto queda oculto.</span></span></label>
+  ${btns(m.id?'Guardar cambios':'Crear instancia')}</form>`,`La duración se le paga al acompañante${isAdmin(u)?'':' cuando administración la aprueba'}.`)}
  if(m.type==='confirm')return ov(esc(m.title),`<p style="margin:12px 0 18px">${esc(m.msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-a="closeM">Cancelar</button><button class="btn warn" data-a="doDel" data-k="${m.k}" data-id="${m.id}">Eliminar</button></div>`);
  if(m.type==='google')return ov('Continuar con Google',`<p style="margin:12px 0">En el portal real se abre la ventana de Google para elegir la cuenta. Si el email de esa cuenta fue invitado por Pacto, entra directo a su portal; si no, ve un aviso para pedir acceso.</p><p class="small muted">No hace falta crear ni recordar otra contraseña. Funciona igual para el equipo y para las familias.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="closeM">Entendido</button></div>`);
  if(m.type==='magic')return ov('Acceso por email',`<form id="magicf"><p class="small muted" style="margin:8px 0 0">Te mandamos un link para entrar sin contraseña, o para crear una nueva.</p><label>Email<input type="email" id="mgm" required placeholder="tu@email.com"></label>${btns('Enviar link')}</form>`);
@@ -1000,9 +1138,9 @@ function modal(){
  if(m.type==='viewFact'){const x=facturas.find(f=>f.id===m.id),c=C[x.c];
   return ov(`Factura ${x.id}`,`<div class="row" style="margin-top:10px"><span class="chip ${estF[x.estado][1]}">${estF[x.estado][0]}</span></div>
   ${kv([['Familia',esc(c.fam.n)],['Acompañado',esc(c.p)],['Mes',ymTxt(x.mes)],['Horas',hdec(x.horas)+' h'],['Monto','<b>'+money(x.monto)+'</b>'],['Emitida',fdl(x.emision)],['Vence',fdl(x.venc)]])}
-  <div class="row" style="margin-top:12px"><button class="btn sm ghost" data-a="preview" data-k="fact" data-id="${x.id}">${ico('eye',16)} Ver factura</button></div>
-  <div class="sec"><h4>Comprobante de pago</h4>${x.comp?`${kv([['Archivo','📎 '+esc(x.comp.archivo)],['Enviado',fdl(x.comp.fecha)],x.comp.nota&&['Nota',esc(x.comp.nota)]])}<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="preview" data-k="comp" data-id="${x.id}">${ico('eye',16)} Ver comprobante</button></div>`:'<p class="muted small" style="margin:0">La familia todavía no envió el comprobante.</p>'}${x.rechazo?`<p class="notice">Comprobante rechazado: ${esc(x.rechazo)}</p>`:''}</div>
-  <div class="row" style="justify-content:space-between;margin-top:18px"><span class="row">${ibtn('editFact',x.id,'edit','Editar factura')}${ibtn('askDel',x.id,'del','Eliminar factura','del" data-k="fact')}</span><span class="row">${x.estado==='enviado'?`<button class="btn ghost" data-a="rejComp" data-id="${x.id}">Rechazar comprobante</button><button class="btn" data-a="factPaid" data-id="${x.id}">Confirmar pago</button>`:`<button class="btn" data-a="closeM">Cerrar</button>`}</span></div>`)}
+  <div class="row" style="margin-top:12px"><button class="btn sm ghost" data-a="openPdf" data-k="factura" data-id="${x.id}" data-t="Factura ${x.id}">${ico('eye',16)} Ver factura</button></div>
+  <div class="sec"><h4>Comprobante de pago</h4>${x.comp?`${kv([['Archivo','📎 '+esc(x.comp.archivo)],['Enviado',fdl(x.comp.fecha)],x.comp.nota&&['Nota',esc(x.comp.nota)]])}<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="openPdf" data-k="comprobante" data-id="${x.id}" data-t="Comprobante de pago">${ico('eye',16)} Ver comprobante</button></div>`:'<p class="muted small" style="margin:0">La familia todavía no envió el comprobante.</p>'}${x.rechazo?`<p class="notice">Comprobante rechazado: ${esc(x.rechazo)}</p>`:''}</div>
+  <div class="row" style="justify-content:space-between;margin-top:18px"><span class="row">${ibtn('editFact',x.id,'edit','Editar factura')}${ibtn('askDel',x.id,'del','Eliminar factura','del" data-k="fact')}</span><span class="row"><button class="btn ghost" data-a="closeM">Cerrar</button>${x.estado==='enviado'?`<button class="btn ghost" data-a="rejComp" data-id="${x.id}">Rechazar comprobante</button><button class="btn" data-a="factPaid" data-id="${x.id}">Confirmar pago</button>`:''}</span></div>`)}
  if(m.type==='editFact'){const x=facturas.find(f=>f.id===m.id);
   return ov(`Editar factura ${x.id}`,`<form id="efactf"><div class="two2"><label>Monto ($)<input type="number" id="ef_m" value="${x.monto}"></label><label>Horas<input type="number" step="0.1" id="ef_h" value="${(x.horas/60).toFixed(1)}"></label></div>
   <div class="two2"><label>Vencimiento<input type="date" id="ef_v" value="${x.venc}"></label><label>Estado<select id="ef_e">${Object.entries(estF).map(([k,[t]])=>`<option value="${k}" ${x.estado===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
@@ -1017,6 +1155,7 @@ function modal(){
  if(m.type==='bulkRec'){const rows=S.bulk||[];const people=users.filter(x=>x.role==='acomp'||x.role==='coord').sort((a,b)=>a.n.localeCompare(b.n));const ok=rows.filter(r=>r.u).length;
   return ov(`Carga masiva · ${ymTxt(m.mes)}`,`<p class="small muted" style="margin:8px 0 12px">Seleccioná todos los PDF juntos. El portal asigna cada archivo a su colaborador por el nombre y apellido que tenga el archivo (por ejemplo <b>Recibo noviembre - Sofía Rodríguez.pdf</b>). Revisá y corregí lo que no encuentre.</p>
   <div class="row"><label class="btn ghost" style="cursor:pointer">${ico('upload',18)} Elegir archivos<input type="file" id="br_f" multiple accept=".pdf" hidden></label><button class="linkb small" data-a="bulkDemo">Probar con archivos de ejemplo</button></div>
+  <details class="more" style="margin-top:12px"><summary>Archivos de ejemplo para probar</summary><p class="small muted" style="margin:8px 0">Descargalos y subilos juntos con “Elegir archivos”. Así se nombran: <b>Recibo noviembre 2026 - Nombre Apellido.pdf</b>.</p><div style="display:grid;gap:4px">${EJ_REC.map(([f,n])=>`<a class="small" href="assets/demo/ejemplo-recibos/${f}" download="${esc(n)}">📎 ${esc(n)}</a>`).join('')}</div></details>
   ${rows.length?`<div class="selbar" style="margin-top:14px"><span><b>${ok}</b> de ${rows.length} archivos asignados</span></div><div class="scroll" style="max-height:44vh;overflow:auto"><table class="mtable"><tbody>${rows.map((r,i)=>`<tr><td style="width:46%"><span class="small">📎 ${esc(r.f)}</span></td><td><select class="br_sel" data-i="${i}" aria-label="Colaborador para ${esc(r.f)}"><option value="">Sin asignar</option>${people.map(p=>`<option value="${p.id}" ${r.u===p.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:''}
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-a="closeM">Cancelar</button><button class="btn" data-a="bulkSave" ${ok?'':'disabled'}>Cargar ${ok||''} recibos</button></div>`)}
  if(m.type==='supervise'){const r=regs.find(x=>x.id===m.id);return ov('Supervisión de la jornada',`<div class="entry" style="margin-top:12px"><div class="small muted">${fd(r.d)} · ${esc(U[r.u].n)} · ${esc(C[r.c].p)}</div><p>${esc(r.txt||r.obj||'Sin comentario')}</p></div><form id="supf"><label>Supervisión / devolución al acompañante<textarea id="supt" placeholder="Qué se hizo, qué se acordó, sugerencias…">${esc(r.sup)}</textarea></label>${r.rev&&!r.revOk?'<label class="check"><input type="checkbox" id="supres" checked> Marcar la revisión como resuelta</label>':''}${btns()}</form>`)}
@@ -1024,6 +1163,7 @@ function modal(){
   return ov(esc(i.titulo),`<div class="row" style="margin:10px 0 4px"><span class="chip">${esc(i.tipo)}</span>${i.profesional?`<span class="chip gray">${esc(i.profesional)}</span>`:''}${fileChip(i.archivo)}</div>
   ${kv([['Acompañado',`${esc(c.p)}, ${c.edad} años`],['Fecha',fdl(i.fecha)],['Origen',esc(i.origen)],['Cargado por',esc(U[i.autor].n)],i.participantes&&['Participantes',i.participantes.map(esc).join(' · ')]])}
   ${(i.secs||[]).map(([h,t])=>`<div class="sec"><h4>${esc(h)}</h4><p style="margin:0">${esc(t)}</p></div>`).join('')}
+  ${i.archivo?`<div class="row" style="margin-top:14px"><button class="btn sm ghost" data-a="openPdf" data-k="informe" data-id="${i.id}" data-t="${esc(i.archivo)}">${ico('eye',16)} Ver archivo adjunto</button></div>`:''}
   <div class="row" style="justify-content:space-between;margin-top:18px"><span class="row">${isAdmin(u)?ibtn('editInf',i.id,'edit','Editar informe')+ibtn('askDel',i.id,'del','Eliminar informe','del" data-k="inf'):''}${canShare&&isTeam(u)?`<button class="btn sm ${i.fam?'ghost':''}" data-a="infShare" data-id="${i.id}">${i.fam?'Dejar de compartir':'Compartir con la familia'}</button>`:''}</span><button class="btn ghost" data-a="closeM">Cerrar</button></div>`)}
  if(m.type==='newInf'){const c=C[m.caseId],canShare=isAdmin(u)||isCoord(u),e=m.id?informes.find(x=>x.id===m.id):{tipo:'',fecha:TODAY,origen:'Pacto',profesional:'',titulo:'',secs:[],archivo:'',fam:false};
   const so=(v,o)=>o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
@@ -1050,12 +1190,12 @@ function modal(){
   <div class="default" id="fcalc"></div><label>Monto ($)<input type="number" id="fmo" min="0" step="1"></label>
   <label>Archivo de la factura<input type="file" id="ff" accept=".pdf,.jpg,.png"></label>${btns('Cargar y avisar a la familia')}</form>`,'La familia la ve en su portal, en Pagos.')}
  if(m.type==='sendComp'){const x=facturas.find(f=>f.id===m.id);
-  return ov('Enviar comprobante',`<form id="compf"><div class="default" style="margin-top:12px">Factura ${x.id} · ${ymTxt(x.mes)} · <b>${money(x.monto)}</b></div><label>Comprobante de pago<input type="file" id="cf" accept=".pdf,.jpg,.png" required></label><label>Nota (opcional)<input id="cn" placeholder="Ej.: transferencia desde BROU"></label>${btns('Enviar')}</form>`)}
+  return ov('Enviar comprobante',`<form id="compf"><div class="default" style="margin-top:12px">Factura ${x.id} · ${ymTxt(x.mes)} · <b>${money(x.monto)}</b></div><label>Comprobante de pago<input type="file" id="cf" accept=".pdf,.jpg,.png" required></label><label>Nota (opcional)<input id="cn" placeholder="Ej.: transferencia bancaria"></label>${btns('Enviar')}</form>`)}
  if(m.type==='newInst'){const e=m.id?insts.find(x=>x.id===m.id):{tipo:'Covisión',mod:'Presencial',fecha:TODAY,inn:'18:30',out:'20:00',tema:'',act:'',asist:[],general:'',coord:u.id};
   const people=isAdmin(u)?users.filter(x=>x.role==='acomp'||x.role==='coord'):team(U[e.coord].role==='coord'?U[e.coord]:u);
   const so=(v,o)=>o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
   return ov(m.id?'Editar instancia':'Registrar instancia grupal',`<form id="instf"><div class="two2"><label>Tipo<select id="nt">${so(e.tipo,['Covisión','Capacitación','Taller','Reunión'])}</select></label><label>Modalidad<select id="nm">${so(e.mod,['Presencial','Virtual'])}</select></label></div>
-  <div class="two"><label>Fecha<input type="date" id="nd" value="${e.fecha}" max="${TODAY}"></label><label>Inicio<input type="time" id="ni" value="${e.inn}"></label><label>Fin<input type="time" id="no" value="${e.out}"></label></div>
+  <div class="two"><label>Fecha<input type="date" id="nd" value="${e.fecha}"></label><label>Inicio<input type="time" id="ni" value="${e.inn}"></label><label>Fin<input type="time" id="no" value="${e.out}"></label></div>
   <label>Tema<input id="ntm" required value="${esc(e.tema)}" placeholder="Ej.: puesta de límites"></label><label>Actividad<input id="na" value="${esc(e.act)}" placeholder="Ej.: role play por parejas"></label>
   <fieldset class="att"><legend>Asistentes (${people.length}) <button type="button" class="linkb" data-a="attAll">Marcar todos</button></legend>${people.map(p=>`<label class="check"><input type="checkbox" class="natt" value="${p.id}" ${e.asist.includes(p.id)?'checked':''}> ${esc(p.n)}</label>`).join('')}</fieldset>
   <label>Comentarios de la sesión<textarea id="ng" placeholder="Cómo fue, temas pendientes, comentarios sobre participantes">${esc(e.general)}</textarea></label>
@@ -1063,6 +1203,7 @@ function modal(){
  if(m.type==='viewInst'){const n=insts.find(x=>x.id===m.id),canEdit=isAdmin(u)||n.coord===u.id;const vis=canEdit||isCoord(u);
   return ov(`${esc(n.tipo)}: ${esc(n.tema)}`,`${kv([['Fecha',`${fdl(n.fecha)} · ${n.inn}–${n.out}`],['Modalidad',esc(n.mod)],['Actividad',esc(n.act)],['Coordina',esc(U[n.coord].n)],['Horas c/u',hfmt(dur(n))],['Estado',n.ok?'Horas aprobadas':'Por aprobar']])}
   <div class="sec"><h4>Asistentes (${n.asist.length})</h4>${n.asist.map(id=>`<div class="row" style="margin:6px 0">${av(U[id])}<div><b>${esc(U[id].n)}</b>${canEdit&&n.com[id]?`<div class="small muted">${esc(n.com[id])}</div>`:''}</div></div>`).join('')}</div>
+  <div style="margin-top:12px">${instCal(n)}</div>
   ${vis&&n.general?`<div class="sec"><h4>Comentarios de la sesión</h4><p style="margin:0">${esc(n.general)}</p></div>`:''}
   <div class="row" style="justify-content:flex-end;margin-top:16px">${canEdit?`<button class="btn ghost" data-a="editInst" data-id="${n.id}">${ico('edit',16)} Editar</button>`:''}${isAdmin(u)&&!n.ok?`<button class="btn ghost" data-a="approveInst" data-id="${n.id}">Aprobar horas</button>`:''}<button class="btn" data-a="closeM">Cerrar</button></div>`)}
  if(m.type==='newDoc'){const b=m.id?biblio.find(x=>x.id===m.id):{t:'',cat:'',tipo:'PDF',niv:['acomp','coord','admin']};
@@ -1094,9 +1235,9 @@ function modal(){
 /* ============ shell ============ */
 function userMenu(u){return S.menu?`<div class="menu" role="menu"><div class="mhd">${av(u)}<div><b>${esc(u.n)}</b><div class="small muted">${roleName[u.role]}</div></div></div><button role="menuitem" data-a="docs">${ico('doc',18)} Documentación del prototipo</button><button role="menuitem" data-a="logout">${ico('out',18)} Salir</button></div>`:''}
 function topbar(u,label,withBell){
- const nRev=withBell?openRevs(u).length:0;
+ const isA=u.role==='acomp';if(isA)withBell=true;const nRev=withBell?(isA?myObs(u).length:openRevs(u).length):0;
  return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap">${logoImg()}<span class="portal d-only">${label}</span><span style="flex:1"></span>
- ${withBell?`<button class="bell" data-a="nav" data-v="revisiones" aria-label="${nRev} comentarios por revisar">${ico('revisiones',20)}${nRev?`<b>${nRev}</b>`:''}</button>`:''}
+ ${withBell?`<button class="bell" data-a="nav" data-v="${isA?'avisos':'revisiones'}" aria-label="${nRev} ${isA?'avisos':'comentarios por revisar'}">${ico('revisiones',20)}${nRev?`<b>${nRev}</b>`:''}</button>`:''}
  <button class="avbtn" data-a="menu" aria-haspopup="true" aria-expanded="${!!S.menu}">${av(u)}<span class="who d-only"><b>${esc(u.n)}</b><span>${roleName[u.role]}</span></span>${ico('down',16)}</button>${userMenu(u)}
  ${S.u.role!=='familia'?`<nav class="nav d-only" aria-label="Secciones">${navItems().map(([k,t])=>`<button data-a="nav" data-v="${k}" ${S.view===k||(k==='casos'&&S.view==='caso')?'aria-current="page"':''}>${t}${badge(k)}</button>`).join('')}</nav>`:''}
  </div></header>`}
@@ -1105,9 +1246,9 @@ function shell(){
  const u=S.u;
  if(S._guest)return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap">${logoImg()}<span class="portal">Documentación</span></div></header><main class="wrap">${vDocs()}</main>`;
  if(u.role==='familia'){const tab=S.f.tab||'perfil';return topbar(u,'Portal Familias',false)+`<main class="wrap">${S.view==='docs'?vDocs():vFamilia()}</main>${S.view==='docs'?'':bottomNav(FAMT.map(([k,t])=>[k,t,k==='pagos'?famPend(u):0]),tab,'setf','tab')}`}
- const V={casos:vCasos,caso:vCaso,registros:vRegistros,equipo:vEquipo,persona:vPersona,revisiones:vRevisiones,aprob:vAprob,solicitudes:vSolicitudes,facturas:vFacturas,instancias:vInstancias,biblio:vBiblio,panel:vPanel,reportes:vReportes,recibos:vRecibos,docs:vDocs}[S.view]||vCasos;
+ const V={casos:vCasos,caso:vCaso,registros:vRegistros,equipo:vEquipo,persona:vPersona,revisiones:vRevisiones,aprob:vAprob,solicitudes:vSolicitudes,facturas:vFacturas,instancias:vInstancias,biblio:vBiblio,panel:vPanel,reportes:vReportes,recibos:vRecibos,avisos:vAvisos,docs:vDocs}[S.view]||vCasos;
  const prim=mobPrimary(u),all=navItems();const curNav=S.view==='caso'?'casos':S.view==='persona'?'equipo':S.view;
- const bItems=prim.map(k=>[k,SHORT[k],k==='revisiones'?openRevs(u).length:k==='aprob'?pendHours(u).length+pendInst(u).length:0]);
+ const bItems=prim.map(k=>[k,SHORT[k],k==='revisiones'?openRevs(u).length:k==='aprob'?pendHours(u).length+pendInst(u).length+pendMeets(u).length:0]);
  if(all.length>prim.length)bItems.push(['mas','Más',k=>0]);
  const fabCase=S.view==='caso'&&C[S.caseId]?.owner===u.id?S.caseId:'';
  const showFab=ownCases(u).length&&['casos','caso','registros',undefined,null].includes(S.view);
@@ -1121,6 +1262,19 @@ const closeM=()=>{S.modal=null;render()};
 /* ============ acciones ============ */
 const A={
  tab:d=>{S.tab=d.v;render()},
+ openPdf:d=>{const back=S.modal&&S.modal.type!=='pdf'?{a:{viewFact:'viewFact',viewMeet:'viewMeet',viewInf:'viewInf'}[S.modal.type]||'closeM',id:S.modal.id}:null;openM({type:'pdf',title:d.t||'Documento',url:fileUrl(d.k,d.id),back:back&&back.a!=='closeM'?back:null})},
+ viewMeet:d=>openM({type:'viewMeet',id:d.id}),
+ newMeet:d=>openM({type:'newMeet',caseId:d.id},'#mt_t'),
+ editMeet:d=>openM({type:'newMeet',id:d.id},'#mt_t'),
+ meetShare:d=>{const x=meets.find(y=>y.id===d.id);x.fam=!x.fam;render();toast(x.fam?'Informe compartido con la familia':'El informe ya no se comparte')},
+ approveMeet:d=>{const x=meets.find(y=>y.id===d.id);x.ok=true;S.modal=null;render();toast('Horas aprobadas para '+U[C[x.c].owner].n)},
+ obsNew:d=>openM({type:'obs',id:d.id},'#ob_t'),
+ togProp:(d,t)=>{$('#ob_pw').hidden=!t.checked},
+ obsOk:d=>{const r=regs.find(x=>x.id===d.id);r.inn=r.obs.propIn;r.out=r.obs.propOut;r.obs.estado='aceptada';r.obs.respFecha=TODAY;r.ok=true;r.okBy=r.obs.by;render();toast('Aceptaste el cambio. Las horas quedaron aprobadas.')},
+ obsRej:d=>openM({type:'obsRej',id:d.id},'#or_t'),
+ obsSeen:d=>{const r=regs.find(x=>x.id===d.id);r.obs.estado='vista';render();toast('Listo')},
+ goAvisos:()=>go('avisos'),
+ famJor:()=>{S.f.tab='jornadas';render();scrollTo(0,0)},
  google:()=>openM({type:'google'}),
  magic:()=>openM({type:'magic'},'#mgm'),
  newCase:()=>openM({type:'newCase'},'#nc_p'),
@@ -1128,8 +1282,8 @@ const A={
  editPerson:d=>openM({type:'editPerson',id:d.id},'#pp_n'),
  reinvite:d=>toast('Invitación reenviada a '+(U[d.id]?.mail||'')),
  audit:d=>go('reportes',{f:{rt:'det',p:d.id,mes:d.v||'2026-11'}}),
- askDel:d=>{const k=d.k,id=d.id;const T={doc:['Eliminar documento','Se elimina de la biblioteca para todos.'],reg:['Eliminar jornada','Se borran la jornada, sus horas y sus comentarios. No se puede deshacer.'],inf:['Eliminar informe','Se borra del seguimiento del caso y de la vista de la familia.'],inst:['Eliminar instancia','Se descuentan las horas de todos los asistentes.'],fact:['Eliminar factura','La familia deja de verla en su portal.'],rec:['Eliminar recibo','El colaborador deja de verlo.']}[k];openM({type:'confirm',k,id,title:T[0],msg:T[1]})},
- doDel:d=>{const k=d.k,id=d.id;const rm=(arr)=>{const i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1)};({doc:()=>rm(biblio),reg:()=>rm(regs),inf:()=>rm(informes),inst:()=>rm(insts),fact:()=>rm(facturas),rec:()=>rm(recibos)})[k]();S.modal=null;render();toast('Eliminado')},
+ askDel:d=>{const k=d.k,id=d.id;const T={meet:['Eliminar instancia','Se borra la instancia, su informe y las horas del acompañante.'],doc:['Eliminar documento','Se elimina de la biblioteca para todos.'],reg:['Eliminar jornada','Se borran la jornada, sus horas y sus comentarios. No se puede deshacer.'],inf:['Eliminar informe','Se borra del seguimiento del caso y de la vista de la familia.'],inst:['Eliminar instancia','Se descuentan las horas de todos los asistentes.'],fact:['Eliminar factura','La familia deja de verla en su portal.'],rec:['Eliminar recibo','El colaborador deja de verlo.']}[k];openM({type:'confirm',k,id,title:T[0],msg:T[1]})},
+ doDel:d=>{const k=d.k,id=d.id;const rm=(arr)=>{const i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1)};({doc:()=>rm(biblio),reg:()=>rm(regs),inf:()=>rm(informes),inst:()=>rm(insts),fact:()=>rm(facturas),rec:()=>rm(recibos),meet:()=>rm(meets)})[k]();S.modal=null;render();toast('Eliminado')},
  editDoc:d=>openM({type:'newDoc',id:d.id},'#dt'),
  editReg:d=>{const r=regs.find(x=>x.id===d.id);openM({type:'reg',caseId:r.c,editId:r.id},'#ji')},
  editInf:d=>openM({type:'newInf',caseId:informes.find(x=>x.id===d.id).c,id:d.id},'#it'),
@@ -1138,7 +1292,7 @@ const A={
  editFact:d=>openM({type:'editFact',id:d.id},'#ef_m'),
  rejComp:d=>openM({type:'rejComp',id:d.id},'#rj'),
  preview:d=>openM({type:'preview',k:d.k,id:d.id}),
- viewRec:d=>{const x=recibos.find(r=>r.id===d.id);if(x.u===S.u.id)x.visto=true;openM({type:'viewRec',id:d.id})},
+ viewRec:d=>{const x=recibos.find(r=>r.id===d.id);if(x.u===S.u.id)x.visto=true;openM({type:'pdf',title:'Recibo de '+ymTxt(x.mes)+' · '+U[x.u].n,url:fileUrl('recibo',x.u+'-'+x.mes)})},
  upRec:d=>openM({type:'upRec',id:d.id,mes:d.v}),
  bulkRec:d=>{S.bulk=[];openM({type:'bulkRec',mes:d.v})},
  bulkDemo:()=>{const ppl=users.filter(x=>x.role==='acomp'||x.role==='coord');const ym=S.modal.mes;const files=ppl.filter(p=>!recibos.some(r=>r.u===p.id&&r.mes===ym)).map((p,i)=>i%9===4?`Recibo ${ym} - ${p.n.split(' ')[1]}.pdf`:`Recibo ${MONL[+ym.slice(5)-1]} - ${p.n}.pdf`);files.push('Recibo '+ym+' - Laura Gómez.pdf','escaneo_0034.pdf');S.bulk=files.map(f=>({f,u:matchRec(f)}));render()},
@@ -1176,13 +1330,17 @@ const A={
  newDoc:()=>openM({type:'newDoc'},'#dt'),
  newNota:d=>openM({type:'newNota',id:d.id},'#nx'),
  evalEdit:d=>openM({type:'evalEdit',id:d.id}),
- dl:()=>toast('En el portal real se abre o descarga el archivo'),
+ dl:d=>{const b=biblio.find(x=>x.id===d.id);openM({type:'pdf',title:b?b.t:'Documento',url:fileUrl('material',d.id)})},
  closeM,
  closeOv:(d,t,e)=>{if(e.target===t)closeM()},
  togCam:(d,t)=>{$('#jcamw').hidden=!t.checked;if(t.checked)$('#jcamt').focus()},
  copyCsv:async()=>{try{await navigator.clipboard.writeText(S._csv);toast('CSV copiado: pegalo en una planilla')}catch(e){toast('No se pudo copiar desde este visor')}}
 };
 function factCalc(){const c=C[$('#fc')?.value],ym=$('#fm')?.value;if(!c)return;const m=regs.filter(r=>r.c===c.id&&r.d.startsWith(ym)&&r.ok).reduce((a,r)=>a+dur(r),0);$('#fcalc').innerHTML=`${hdec(m)} h aprobadas × ${money(c.tarifa)} la hora = <b>${money(m/60*c.tarifa)}</b>`;$('#fmo').value=Math.round(m/60*c.tarifa);$('#fcalc').dataset.h=m}
+/* descargas: en el visor de Claude pasan por la capacidad downloads; en GitHub Pages funciona el link normal */
+let DLS=null;(async()=>{try{if(window.claude&&typeof window.claude.use==='function')DLS=await window.claude.use('downloads')}catch(e){}})();
+document.addEventListener('click',async e=>{const a=e.target.closest('a[download]');if(!a||!DLS)return;e.preventDefault();e.stopPropagation();
+ try{const href=a.getAttribute('href');const blob=await (await fetch(href)).blob();const name=a.getAttribute('download')||decodeURIComponent(href.split('/').pop().split('?')[0]);await DLS.save({filename:name,data:blob});toast('Archivo descargado')}catch(err){if(!err||err.code!=='declined')toast('No se pudo descargar desde este visor. Probá desde el link de GitHub Pages.')}},true);
 document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;if(S.menu&&!e.target.closest('.menu,.avbtn')){S.menu=false;render();if(!e.target.closest('[data-a]'))return}const t=e.target.closest('[data-a]');if(!t)return;const fn=A[t.dataset.a];if(fn)fn(t.dataset,t,e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal)closeM();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){S.f[t.dataset.f]=t.value;render();document.querySelector(`[data-f="${t.dataset.f}"]`)?.focus()}
@@ -1196,6 +1354,13 @@ document.addEventListener('input',e=>{if(e.target.id==='ji'||e.target.id==='jo')
 const fname=id=>$(id)?.files?.[0]?.name||'';
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,u=S.u,v=id=>($(id)?.value||'').trim();
  if(f.id==='lf'){const mail=v('#lmail').toLowerCase();const x=users.find(y=>y.mail===mail&&(S.tab==='equipo'?y.role!=='familia':y.role==='familia'));if(x)A.login({id:x.id});else toast('Prototipo: usá uno de los accesos directos de abajo');return}
+ if(f.id==='obsf'){const r=regs.find(x=>x.id===S.modal.id);const prop=$('#ob_p').checked;if(prop&&toMin(v('#ob_o'))<=toMin(v('#ob_i')))return toast('Revisá el horario propuesto');r.obs={by:u.id,fecha:TODAY,txt:v('#ob_t'),propIn:prop?v('#ob_i'):'',propOut:prop?v('#ob_o'):'',estado:prop?'pendiente':'nota'};closeM();toast('Observación enviada a '+U[r.u].n);return}
+ if(f.id==='obsrf'){const r=regs.find(x=>x.id===S.modal.id);r.obs.resp=v('#or_t');r.obs.respFecha=TODAY;r.obs.estado='rechazada';closeM();toast('Respuesta enviada a '+U[r.obs.by].n);return}
+ if(f.id==='meetf'){const part={acomp:true};document.querySelectorAll('.mt_p').forEach(x=>{if(x.value!=='acomp')part[x.value]=x.checked});if(toMin(v('#mt_o'))<=toMin(v('#mt_i')))return toast('Revisá el horario');
+  const data={tipo:v('#mt_t'),fecha:v('#mt_d')||TODAY,inn:v('#mt_i'),out:v('#mt_o'),mod:v('#mt_m'),lugar:v('#mt_l')||(v('#mt_m')==='Virtual'?'Videollamada':'Oficina de Pacto · Cordón'),part,ext:v('#mt_e'),informe:v('#mt_inf'),fam:$('#mt_fam').checked};
+  if(fname('#mt_f'))data.archivo=fname('#mt_f');
+  if(S.modal.id){Object.assign(meets.find(y=>y.id===S.modal.id),data);closeM();toast('Instancia actualizada');return}
+  meets.push({id:'m'+(++mid),c:S.modal.caseId,archivo:'',...data,by:u.id,ok:isAdmin(u)});closeM();toast('Instancia creada'+(data.fecha>TODAY?'. Podés agregarla al calendario desde la instancia.':''));return}
  if(f.id==='magicf'){closeM();toast('Listo: si el email está registrado, le llega el link de acceso.');return}
  if(f.id==='casef'){const dias=[...document.querySelectorAll('.nc_dia:checked')].map(x=>+x.value);if(!dias.length)return toast('Elegí al menos un día');const tipoSel=v('#nc_tipo');const id='k'+(++cid);
   const c={id,p:v('#nc_p'),edad:+v('#nc_e'),grupo:+v('#nc_e')<13?'nino':+v('#nc_e')<18?'ado':+v('#nc_e')<65?'adulto':'mayor',cond:v('#nc_cond')||'Sin especificar',tipo:tipoSel==='Domicilio'?'Domicilio':'Escuela',inst:tipoSel==='Domicilio'?'':tipoSel,lugar:v('#nc_lugar')||tipoSel,dias,ini:v('#nc_ini'),fin:v('#nc_fin'),owner:v('#nc_owner'),tarifa:+v('#nc_tar')||600,

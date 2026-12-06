@@ -2,6 +2,10 @@
 
 Todas las versiones del prototipo del Portal Pacto. El mismo historial está dentro de la app, en **Menú del avatar → Documentación del prototipo**.
 
+## 0.5.0 — 2026-12-06
+
+Instancias de los casos (inicio, mitad y cierre de año, reuniones con la institución, con el equipo tratante y del acompañante con la familia): las crean coordinación o administración, se le pagan al acompañante y tienen informe y acta, que se pueden compartir con la familia. Portal de familias: nueva pestaña Instancias y el registro de entradas y salidas pasa a un link secundario. Agregar al calendario (Google, Outlook o .ics) en todas las instancias y para todos los perfiles; instancias grupales próximas. Aprobación de horas con observación y propuesta de cambio de horario: el acompañante recibe el aviso y acepta o rechaza con comentario. Administración filtra las horas por coordinadores o acompañantes y por equipo. Demo encadenada: la coordinadora coordina a la acompañante, la familia 1 es caso de la acompañante y la familia 2 es caso de la coordinadora. Documentos PDF de prueba para facturas, comprobantes, recibos, informes, actas y biblioteca, y archivo de ejemplo descargable para la carga masiva de recibos.
+
 ## 0.4.0 — 2026-12-02
 
 Altas: administración crea casos nuevos (con invitación a la familia) e invita colaboradores; login con “Continuar con Google” y acceso por link al email. Nombres completos (nombre y apellido) en todo el portal, con títulos más chicos. Perfil de colaborador con profesión, email, celular con acceso directo a WhatsApp y resumen de actividad por mes. Administración edita y elimina documentos de la biblioteca, jornadas de la bitácora, informes e instancias. Comentarios e informes quedan ocultos para la familia por defecto. Facturación: ver factura, ver comprobante, confirmar, rechazar, editar y eliminar. Recibos de sueldo: carga masiva con asignación automática por nombre del archivo, carga individual y “Mis recibos” para cada colaborador. Reportes con detalle de horas por día para auditar, filtrable por colaborador, estado y tipo, y exportable. Logo, favicon e ilustración de pactored.uy.
