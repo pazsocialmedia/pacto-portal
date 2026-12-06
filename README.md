@@ -4,7 +4,7 @@ Prototipo navegable del portal de gestión de **Pacto**, una red de acompañante
 
 Sirve para validar pantallas, flujos y reglas con el equipo antes de construir el producto real. **Todos los datos son ficticios.** Se generan al abrir la página y nada se guarda al recargar.
 
-Versión actual: **0.8.0** · ver [CHANGELOG.md](CHANGELOG.md)
+Versión actual: **0.9.0** · ver [CHANGELOG.md](CHANGELOG.md)
 
 ## Cómo verlo
 
