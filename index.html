@@ -386,6 +386,14 @@ details.cal[open]>summary{border-color:var(--teal)}
 .tarl{display:grid;gap:2px;font-size:12px;font-weight:700;color:var(--ink2)}.tarl span{display:flex;align-items:center;gap:4px;font-size:15px;color:var(--ink)}.tarin{width:96px;min-height:40px;padding:4px 10px}
 .amb2{color:#8a5f0f}
 @media (max-width:760px){.combo{min-width:100%}.rrow .tarl{flex:1 1 40%}}
+.audf .chips,#cm_pw .chips{flex-wrap:wrap;overflow:visible}#cm_pw:not([hidden]){display:block}.cmlist .check{align-items:flex-start}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 18px;padding:5px;background:rgba(34,64,60,.06);border-radius:999px;width:fit-content;max-width:100%}
+.subnav button{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--ink2);padding:9px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.subnav button[aria-selected=true]{background:#fff;color:var(--tealD);box-shadow:0 6px 16px -10px rgba(34,64,60,.5)}
+.audf{border:0;padding:0;margin:0}.audf legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
+.cmlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;max-height:240px;overflow:auto;flex-basis:100%}
+.cmlist .check[hidden]{display:none!important}
+@media (max-width:760px){.subnav{width:100%;overflow-x:auto;flex-wrap:nowrap}.subnav button{flex:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -394,7 +402,8 @@ details.cal[open]>summary{border-color:var(--teal)}
 <script>
 {
 /* ============ DOCUMENTACIÓN Y CHANGELOG (también visible en la app, vista "Documentación") ============ */
-const DOCS={version:'0.7.0',changelog:[
+const DOCS={version:'0.8.0',changelog:[
+ ['0.8.0','2026-12-06','Comunicados: el destinatario se elige con fichas (toda la red, equipo, acompañantes, coordinación, familias, equipos de coordinación o personas) y el conteo de destinatarios se actualiza al instante; personas con buscador y filtro por rol. Sueldos con las reglas de Pacto: acompañantes cobran por hora según la modalidad del caso (escuela $285, domicilio $310, editable y con valor propio por caso), las instancias del caso al mismo valor, capacitaciones y covisiones al valor de su caso sin cobro a la familia; coordinación cobra 12 horas mensuales fijas a $500 (sin pagar aparte capacitaciones ni covisiones) más sus casos. Todos los montos son brutos; el CSV para el contador separa cada concepto. Tarifa a familias: $400 por hora por defecto. Menú superior más corto, sin desplazamiento: Fichas dentro de Casos, Revisiones y Aprobaciones dentro de Equipo, Sueldos dentro de Facturación, con pestañas en cada sección.'],
  ['0.7.0','2026-12-06','Cuando el acompañante rechaza una modificación de horas, le llega un aviso a quien la propuso (y a administración) para evaluarla: en Aprobaciones aparece primero, en “Para evaluar”, con tres opciones: aprobar como lo registró, aplicar la propuesta igual (se le avisa al acompañante) o volver a observar. Valores hora: administración define cuánto paga cada familia por hora y cuánto se le paga a cada colaborador (con valor propio por caso si hace falta), y ve el margen. Facturación: “Generar facturas del mes” arma todas las facturas con las horas aprobadas × la tarifa de cada familia, con buscador. Nueva sección Sueldos (administración): liquidación del mes por colaborador con horas aprobadas, valor hora y total a pagar, avisos de horas sin aprobar, descarga en CSV para el contador, cierre de liquidación, carga de recibos individual y masiva, y detalle por día. Registro de instancias con familias, instituciones y equipo tratante desde Instancias, desde cada caso y desde el formulario de jornada, también para acompañantes (las aprueba su coordinación). Filtros: las listas largas pasan a buscadores con filtro al escribir (coordinación, colaborador, caso, familia), más buscadores en Equipo y Facturación.'],
  ['0.6.0','2026-12-06','Notificaciones en el portal y push web. Campana con contador y panel para todos los perfiles (también familias), centro de notificaciones con filtro de no leídas, avisos emergentes al entrar y preferencias por tipo y canal (portal, push, email). Cada aviso lleva al lugar donde se resuelve. Horas: aviso cuando hay jornadas sin registrar con 2 o más días de atraso, sumando las pendientes de todos los casos, y sección “Jornadas sin registrar” en Mis registros con acceso directo a registrar ese día; coordinación ve el resumen de su equipo. Informes pedidos: administración y coordinación piden informes (semestral, fin de año, situación) con fecha límite por caso, equipo o toda la red; quien lo debe entregar recibe recordatorios cada vez más urgentes hasta que lo sube, y quien lo pidió recibe aviso al entregarse. Instancias y reuniones: aviso el día que se agendan, una semana antes, un día antes y una hora antes. Avisos de nueva factura, comprobante rechazado, comprobantes por confirmar, recibo de sueldo nuevo, observaciones y cambios de horas, respuesta a observaciones y respuesta a casos elevados a revisión. Comunicados: administración publica a toda la red, todo el equipo, solo acompañantes, solo coordinación, familias, equipos de coordinación (con o sin sus familias) o personas puntuales; coordinación los propone y copia un link que lleva a administración directo a aprobarlo.'],
  ['0.5.0','2026-12-06','Instancias de los casos (inicio, mitad y cierre de año, reuniones con la institución, con el equipo tratante y del acompañante con la familia): las crean coordinación o administración, se le pagan al acompañante y tienen informe y acta, que se pueden compartir con la familia. Portal de familias: nueva pestaña Instancias y el registro de entradas y salidas pasa a un link secundario. Agregar al calendario (Google, Outlook o .ics) en todas las instancias y para todos los perfiles; instancias grupales próximas. Aprobación de horas con observación y propuesta de cambio de horario: el acompañante recibe el aviso y acepta o rechaza con comentario. Administración filtra las horas por coordinadores o acompañantes y por equipo. Demo encadenada: la coordinadora coordina a la acompañante, la familia 1 es caso de la acompañante y la familia 2 es caso de la coordinadora. Documentos PDF de prueba para facturas, comprobantes, recibos, informes, actas y biblioteca, y archivo de ejemplo descargable para la carga masiva de recibos.'],
@@ -486,7 +495,7 @@ const mkCase=(owner,F={})=>{
  const lugar=tipo==='Escuela'?`${g.inst} Nº ${10+Math.floor(rnd()*280)} · ${barrio}`:`Domicilio · ${barrio}`;
  const h=F.h||(tipo==='Escuela'?pick(HOR.filter(x=>!x[0].includes(6))):pick(HOR)),pn=pick(FN),fam=F.famN||(pick(FN.slice(0,23))+' '+pick(SN));
  const id='k'+(++cid);
- const c={id,p:pn+' '+pick(SN),edad,grupo:gk,cond:F.cond||pick(g.cond),tipo,inst:g.inst||'',lugar,dias:[...h[0]],ini:h[1],fin:h[2],owner,tarifa:[560,600,640,680][Math.floor(rnd()*4)],
+ const c={id,p:pn+' '+pick(SN),edad,grupo:gk,cond:F.cond||pick(g.cond),tipo,inst:g.inst||'',lugar,dias:[...h[0]],ini:h[1],fin:h[2],owner,tarifa:(rnd(),400),
   fam:{n:fam,rel:pick(g.rel),tel:'099 000 '+String(100+Math.floor(rnd()*899)),mail:slug(fam.split(' ')[0])+'@ejemplo.com'},
   clave:pickN(g.clave,3),obj:pickN(g.obj,2),inicio:F.inicio||('2026-'+String(3+Math.floor(rnd()*7)).padStart(2,'0')+'-'+String(1+Math.floor(rnd()*27)).padStart(2,'0')),famUser:'f'+id};
  cases.push(c);C[id]=c;mkUser(c.famUser,fam,'familia');Object.assign(U[c.famUser],{caso:id,mail:c.fam.mail,tel:c.fam.tel,prof:'Familia'});return c};
@@ -644,8 +653,6 @@ mkCom({titulo:'Receso de fin de año',texto:'La red estará en receso del 24 de 
 mkCom({titulo:'Capacitación: primeros auxilios psicológicos',texto:'El miércoles 16 de diciembre de 18:00 a 20:30 hacemos la última capacitación del año, presencial, en la oficina de Cordón. Cuenta como horas pagas. Agregala a tu calendario desde Instancias.',fecha:'2026-11-30',by:'a1',aud:{tipo:'equipo',coords:[],fam:false,ids:[]}});
 mkCom({titulo:'Facturación de diciembre',texto:'Las facturas de diciembre se emiten el 4 de enero por el receso. Pueden enviar el comprobante desde el portal, en la sección Pagos.',fecha:'2026-12-01',by:'a2',aud:{tipo:'familias',coords:[],fam:false,ids:[]}});
 mkCom({titulo:'Covisión de cierre del equipo',texto:'El martes 8 de diciembre a las 18:30 hacemos la covisión de cierre del equipo. Les pido traer una situación del año que quieran compartir. Familias: ese día los acompañamientos funcionan normal.',fecha:TODAY,by:'c1',estado:'propuesto',aud:{tipo:'grupo',coords:['c1'],fam:true,ids:[]}});
-users.filter(u=>u.role==='acomp').forEach((u,i)=>u.valor=[380,400,420,450][i%4]);users.filter(isCoordU=>isCoordU.role==='coord').forEach(u=>u.valor=520);
-{const c=cases.filter(c=>c.owner==='p1')[2];if(c)c.pago=470}
 meets.sort((a,b)=>b.fecha.localeCompare(a.fecha));
 window.__pacto={users,cases,regs,facturas,recibos,informes,meets,DEMO,pedidos,comunicados,insts};
 
@@ -883,12 +890,19 @@ const checkHash=()=>{const h=location.hash.match(/^#comunicado-(cm\d+)$/);if(!h)
 const openPendCom=()=>{if(!S.pendCom||!S.u)return;const id=S.pendCom;S.pendCom=null;if(!isAdmin(S.u)){toast('Ese link es para administración');return}if(!comunicados.some(k=>k.id===id)){toast('No se encontró el comunicado (en el prototipo los nuevos no se guardan al recargar)');return}go('comunicados',{f:{tab:'aprob'}});openM({type:'viewCom',id})};
 
 /* ============ sueldos: liquidación, recibos y valores hora (v0.7) ============ */
-const valorH=(uid,c)=>c&&c.pago&&c.owner===uid?c.pago:(U[uid].valor||0);
-function liqRow(p,ym){const rs=regs.filter(r=>r.u===p.id&&inMonth(r,ym)),okR=rs.filter(r=>r.ok);
- const jMin=okR.reduce((a,r)=>a+dur(r),0),jMon=okR.reduce((a,r)=>a+dur(r)/60*valorH(p.id,C[r.c]),0);
- const iMin=instMin(p.id,ym,true)+meetMin(p.id,ym,true),iMon=iMin/60*(p.valor||0);
- const peMin=rs.filter(r=>!r.ok).reduce((a,r)=>a+dur(r),0)+(instMin(p.id,ym)-instMin(p.id,ym,true))+(meetMin(p.id,ym)-meetMin(p.id,ym,true));
- return{p,j:okR.length,jMin,jMon,iMin,iMon,peMin,tot:Math.round(jMon+iMon),rec:recibos.find(x=>x.u===p.id&&x.mes===ym)}}
+const CFG={esc:285,dom:310,fam:400,coordH:12,coordV:500};
+const modOf=c=>c.tipo==='Domicilio'?'dom':'esc';
+const valorH=(uid,c)=>c&&c.pago?c.pago:CFG[c?modOf(c):'esc'];
+const rateOf=p=>{const c=ownCases(p)[0];return valorH(p.id,c)};
+function liqRow(p,ym){const isC=p.role==='coord',rs=regs.filter(r=>r.u===p.id&&inMonth(r,ym)),okR=rs.filter(r=>r.ok);
+ const S_=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+ const jMin=S_(okR,dur),jMon=S_(okR,r=>dur(r)/60*valorH(p.id,C[r.c]));
+ const ms=meets.filter(m=>C[m.c]&&C[m.c].owner===p.id&&m.part.acomp&&isPast(m)&&m.fecha.startsWith(ym)),mOk=ms.filter(m=>m.ok);
+ const mMin=S_(mOk,dur),mMon=S_(mOk,m=>dur(m)/60*valorH(p.id,C[m.c]));
+ const gs=isC?[]:insts.filter(n=>(n.asist.includes(p.id)||n.coord===p.id)&&isPast(n)&&n.fecha.startsWith(ym)),gOk=gs.filter(n=>n.ok);
+ const gMin=S_(gOk,dur),rate=rateOf(p),gMon=gMin/60*rate,coMon=isC?CFG.coordH*CFG.coordV:0;
+ const peMin=S_(rs.filter(r=>!r.ok),dur)+S_(ms.filter(m=>!m.ok),dur)+S_(gs.filter(n=>!n.ok),dur);
+ return{p,isC,j:okR.length,jMin,jMon,mMin,mMon,gMin,gMon,rate,coMon,iMin:mMin+gMin,peMin,tot:Math.round(jMon+mMon+gMon+coMon),rec:recibos.find(x=>x.u===p.id&&x.mes===ym)}}
 const csvHref=(csv)=>'data:text/csv;charset=utf-8,'+encodeURIComponent('﻿'+csv);
 function vLiquidacion(){const f=S.f,lt=f.lt||'pagar',ym=f.mes||'2026-11';
  const tabs=`<div class="tabs ctabs" role="tablist">${[['pagar','reportes','Horas a pagar'],['rec','recibos','Recibos de sueldo'],['tar','pagos','Valores hora'],['det','jornadas','Detalle por día']].map(([k,i,t])=>`<button role="tab" aria-selected="${lt===k}" data-a="setf" data-k="lt" data-v="${k}">${ico(i,18)} ${t}</button>`).join('')}</div>`;
@@ -901,36 +915,46 @@ function vLiquidacion(){const f=S.f,lt=f.lt||'pagar',ym=f.mes||'2026-11';
  if(est==='pend')rows=rows.filter(x=>x.peMin);if(est==='ok')rows=rows.filter(x=>!x.peMin);if(est==='norec')rows=rows.filter(x=>!x.rec);
  rows.sort((a,b)=>a.p.n.localeCompare(b.p.n));
  const T=all.reduce((a,x)=>({tot:a.tot+x.tot,min:a.min+x.jMin+x.iMin,pe:a.pe+(x.peMin?1:0),rec:a.rec+(x.rec?1:0)}),{tot:0,min:0,pe:0,rec:0});
- const csv=['Colaborador;Rol;Coordinación;Jornadas aprobadas;Horas de jornada;Horas de instancias;Valor hora;Total a pagar;Horas sin aprobar (no incluidas);Recibo cargado',...all.sort((a,b)=>a.p.n.localeCompare(b.p.n)).map(x=>[x.p.n,roleName[x.p.role],x.p.coord?U[x.p.coord].n:'',x.j,hdec(x.jMin),hdec(x.iMin),x.p.valor||0,x.tot,hdec(x.peMin),x.rec?'Sí':'No'].join(';'))].join('\n');S._csv=csv;
+ const csv=['Colaborador;Rol;Coordinación;Jornadas aprobadas;Horas de jornada;Importe jornadas;Horas instancias de casos;Importe instancias de casos;Horas capacitación y covisión;Importe capacitación y covisión;Coordinación (horas fijas);Importe coordinación;Total bruto;Horas sin aprobar (no incluidas);Recibo cargado',...all.sort((a,b)=>a.p.n.localeCompare(b.p.n)).map(x=>[x.p.n,roleName[x.p.role],x.p.coord?U[x.p.coord].n:'',x.j,hdec(x.jMin),Math.round(x.jMon),hdec(x.mMin),Math.round(x.mMon),hdec(x.gMin),Math.round(x.gMon),x.isC?CFG.coordH:0,x.coMon,x.tot,hdec(x.peMin),x.rec?'Sí':'No'].join(';'))].join('\n');S._csv=csv;
  const liq=S.liq&&S.liq[ym];
- return `<div class="head"><div><div class="eyebrow">Sueldos</div><h1>Liquidación · ${ymTxt(ym)}</h1><p class="muted">Solo se pagan horas aprobadas (jornadas e instancias), al valor hora de cada colaborador o al del caso cuando tiene uno propio.</p></div>
+ return `<div class="head"><div><div class="eyebrow">Sueldos</div><h1>Liquidación · ${ymTxt(ym)}</h1><p class="muted">Montos <b>brutos</b>: los descuentos de cargas sociales los calcula el contador. Solo entran horas aprobadas. Jornadas e instancias de casos al valor del caso (escuela ${money(CFG.esc)} · domicilio ${money(CFG.dom)}); capacitaciones y covisiones al valor de su caso, sin cobro a la familia; coordinación: ${CFG.coordH} h fijas × ${money(CFG.coordV)}.</p></div>
  <span class="row"><a class="btn ghost" download="Liquidacion ${ymTxt(ym)}.csv" href="${csvHref(csv)}">${ico('doc',18)} Descargar para el contador</a>${liq?`<button class="btn ghost" data-a="liqOpen">Reabrir</button>`:`<button class="btn" data-a="liqClose">Cerrar liquidación</button>`}</span></div>
  ${liq?`<p class="notice" style="margin:0 0 14px">Liquidación cerrada el ${fdl(liq.fecha)} por ${esc(U[liq.by].n)}. Siguiente paso: cargar los recibos de sueldo.</p>`:''}
  ${tabs}${chips('mes','',[['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']],ym)}
- <div class="grid g4" style="margin:12px 0 16px"><div class="card stat"><div class="n">${money(T.tot)}</div><div class="l">total a pagar · ${all.length} personas</div></div><div class="card stat"><div class="n">${hdec(T.min)}</div><div class="l">horas aprobadas</div></div><div class="card stat"><div class="n" style="color:${T.pe?'var(--warn)':'var(--ok)'}">${T.pe}</div><div class="l">con horas sin aprobar</div></div><div class="card stat"><div class="n">${T.rec}/${all.length}</div><div class="l">recibos cargados</div></div></div>
+ <div class="grid g4" style="margin:12px 0 16px"><div class="card stat"><div class="n">${money(T.tot)}</div><div class="l">total bruto · ${all.length} personas</div></div><div class="card stat"><div class="n">${hdec(T.min)}</div><div class="l">horas aprobadas</div></div><div class="card stat"><div class="n" style="color:${T.pe?'var(--warn)':'var(--ok)'}">${T.pe}</div><div class="l">con horas sin aprobar</div></div><div class="card stat"><div class="n">${T.rec}/${all.length}</div><div class="l">recibos cargados</div></div></div>
  <div class="search">${ico('user',18)}<input data-f="q" value="${esc(f.q||'')}" placeholder="Buscar colaborador" aria-label="Buscar colaborador"></div>
  <div class="fbar">${chips('le','Estado',[['','Todos'],['pend','Con horas sin aprobar'],['ok','Todo aprobado'],['norec','Sin recibo']],est)}${combo({key:'co',label:'Equipo de coordinación',opts:coordOpts('Todos'),val:co})}</div>
  <div class="selbar"><span>${rows.length} ${rows.length===1?'persona':'personas'} · <b>${money(rows.reduce((a,x)=>a+x.tot,0))}</b></span><button class="btn sm" data-a="bulkRec" data-v="${ym}">${ico('upload',16)} Cargar recibos (masivo)</button></div>
- <div class="list">${rows.map(x=>`<div class="rrow">${av(x.p)}<div class="rmain"><b>${esc(x.p.n)}</b><span>${x.p.role==='coord'?'Coordinación':'Coord. '+esc(U[x.p.coord].n)} · ${x.j} jornadas · ${hdec(x.jMin)} h${x.iMin?' + '+hdec(x.iMin)+' h instancias':''} · ${money(x.p.valor||0)}/h</span>${x.peMin?`<span class="amb2">${hdec(x.peMin)} h sin aprobar (no se incluyen)</span>`:''}</div><div class="rend"><b>${money(x.tot)}</b>${x.rec?'<span class="st ok">Recibo cargado</span>':'<span class="st pe">Sin recibo</span>'}</div>
+ <div class="list">${rows.map(x=>`<div class="rrow">${av(x.p)}<div class="rmain"><b>${esc(x.p.n)}</b><span>${x.isC?'Coordinación':'Coord. '+esc(U[x.p.coord].n)} · ${x.j} jornadas (${hdec(x.jMin)} h)${x.mMin?` · instancias de casos ${hdec(x.mMin)} h`:''}${x.gMin?` · capacitación y covisión ${hdec(x.gMin)} h × ${money(x.rate)}`:''}${x.isC?` · coordinación ${CFG.coordH} h × ${money(CFG.coordV)}`:''}</span>${x.peMin?`<span class="amb2">${hdec(x.peMin)} h sin aprobar (no se incluyen)</span>`:''}</div><div class="rend"><b>${money(x.tot)}</b><span class="small muted">bruto</span>${x.rec?'<span class="st ok">Recibo cargado</span>':'<span class="st pe">Sin recibo</span>'}</div>
   <span class="row" style="flex-wrap:nowrap;gap:6px">${ibtn('audit',x.p.id,'jornadas','Ver detalle de horas" data-v="'+ym)}${x.rec?ibtn('viewRec',x.rec.id,'eye','Ver recibo'):ibtn('upRec',x.p.id,'upload','Subir recibo" data-v="'+ym)}</span></div>`).join('')||'<div class="card empty">Nadie coincide con estos filtros.</div>'}</div>`}
 function vTarifas(tabs){const f=S.f,tt=f.tt||'col',q=norm(f.q||''),co=f.co||'';
- const head=`<div class="head"><div><div class="eyebrow">Sueldos</div><h1>Valores hora</h1><p class="muted">Lo que cobra Pacto a cada familia y lo que se le paga a cada colaborador. Los cambios rigen para lo que se facture y liquide desde ahora.</p></div></div>${tabs}${chips0('tt','',[['col','Colaboradores'],['cas','Casos y familias']],tt)}`;
- if(tt==='col'){const L=users.filter(x=>(x.role==='acomp'||x.role==='coord')&&(!q||norm(x.n).includes(q))&&(!co||x.id===co||x.coord===co)).sort((a,b)=>a.n.localeCompare(b.n));
-  return head+`<div class="search" style="margin-top:12px">${ico('user',18)}<input data-f="q" value="${esc(f.q||'')}" placeholder="Buscar colaborador" aria-label="Buscar colaborador"></div><div class="fbar">${combo({key:'co',label:'Equipo de coordinación',opts:coordOpts('Todos'),val:co})}</div>
-  <div class="list">${L.map(p=>`<div class="rrow">${av(p)}<div class="rmain"><b>${esc(p.n)}</b><span>${p.role==='coord'?'Coordinación':'Coord. '+esc(U[p.coord].n)} · ${ownCases(p).length} casos</span></div><label class="tarl">Valor hora<span>$ <input class="tarin" type="number" min="0" step="10" data-k="u" data-id="${p.id}" value="${p.valor||0}" aria-label="Valor hora de ${esc(p.n)}"></span></label></div>`).join('')}</div>`}
+ const head=`<div class="head"><div><div class="eyebrow">Sueldos</div><h1>Valores hora</h1><p class="muted">Lo que cobra Pacto a cada familia y lo que se le paga al equipo, en montos brutos. Los cambios rigen para lo que se facture y liquide desde ahora.</p></div></div>${tabs}${chips0('tt','',[['col','Valores generales'],['cas','Casos y familias']],tt)}`;
+ if(tt==='col'){const F=(k,t,sub)=>`<div class="rrow"><div class="rmain"><b>${t}</b><span>${sub}</span></div><label class="tarl">${k==='coordH'?'Horas':'Valor'}<span>${k==='coordH'?'':'$ '}<input class="tarin" type="number" min="0" step="${k==='coordH'?1:5}" data-k="cfg" data-id="${k}" value="${CFG[k]}"></span></label></div>`;
+  return head+`<h2 class="h2s" style="margin-top:16px">Pago a acompañantes (bruto por hora)</h2><div class="list">${F('esc','Caso en institución educativa','Escuela o liceo. Jornadas, instancias del caso, capacitaciones y covisiones.')}${F('dom','Caso en domicilio','Jornadas, instancias del caso, capacitaciones y covisiones.')}</div>
+  <h2 class="h2s">Coordinación (mensual)</h2><div class="list">${F('coordH','Horas de coordinación por mes','Se pagan fijas, además de sus casos. Las capacitaciones y covisiones no se pagan aparte.')}${F('coordV','Valor de la hora de coordinación','Total mensual: '+money(CFG.coordH*CFG.coordV))}</div>
+  <h2 class="h2s">Cobro a familias</h2><div class="list">${F('fam','Tarifa por defecto para casos nuevos','Cada caso puede tener la suya en “Casos y familias”. Capacitaciones y covisiones no se cobran a la familia.')}</div>
+  <p class="small muted">Montos brutos. Los descuentos de cargas sociales los calcula el contador sobre el CSV de la liquidación.</p>`}
  const L=cases.filter(c=>(!q||norm(c.p+' '+c.fam.n+' '+U[c.owner].n).includes(q))&&(!co||c.owner===co||U[c.owner].coord===co)).sort((a,b)=>a.fam.n.localeCompare(b.fam.n));
  return head+`<div class="search" style="margin-top:12px">${ico('doc',18)}<input data-f="q" value="${esc(f.q||'')}" placeholder="Buscar familia, acompañado o acompañante" aria-label="Buscar caso"></div><div class="fbar">${combo({key:'co',label:'Equipo de coordinación',opts:coordOpts('Todos'),val:co})}</div>
- <div class="list">${L.map(c=>{const pa=valorH(c.owner,c);return `<div class="rrow"><div class="rmain"><b>${esc(c.fam.n)}</b><span>${esc(c.p)} · acompaña ${esc(U[c.owner].n)}</span><span class="small ${c.tarifa-pa<0?'amb2':'muted'}">Margen por hora: ${money(c.tarifa-pa)}</span></div><label class="tarl">Familia paga<span>$ <input class="tarin" type="number" min="0" step="10" data-k="fam" data-id="${c.id}" value="${c.tarifa}"></span></label><label class="tarl">Al acompañante<span>$ <input class="tarin" type="number" min="0" step="10" data-k="pago" data-id="${c.id}" value="${c.pago||''}" placeholder="${U[c.owner].valor||0}"></span></label></div>`}).join('')}</div><p class="small muted">“Al acompañante” vacío = usa el valor hora general de esa persona.</p>`}
+ <div class="list">${L.map(c=>{const pa=valorH(c.owner,c);return `<div class="rrow"><div class="rmain"><b>${esc(c.fam.n)}</b><span>${esc(c.p)} · acompaña ${esc(U[c.owner].n)}</span><span class="small ${c.tarifa-pa<0?'amb2':'muted'}">Margen por hora: ${money(c.tarifa-pa)}</span></div><label class="tarl">Familia paga<span>$ <input class="tarin" type="number" min="0" step="10" data-k="fam" data-id="${c.id}" value="${c.tarifa}"></span></label><label class="tarl">Al acompañante<span>$ <input class="tarin" type="number" min="0" step="10" data-k="pago" data-id="${c.id}" value="${c.pago||''}" placeholder="${CFG[modOf(c)]}"></span></label></div>`}).join('')}</div><p class="small muted">“Al acompañante” vacío = usa el valor general según la modalidad del caso (escuela ${money(CFG.esc)} · domicilio ${money(CFG.dom)}).</p>`}
 
+const cmAudRead=()=>({tipo:$('#cm_a').value,coords:[...document.querySelectorAll('.cm_co:checked')].map(x=>x.value),fam:!!$('#cm_fam')?.checked,ids:[...document.querySelectorAll('.cm_p:checked')].map(x=>x.value)});
+function cmCount(){if(!$('#cm_cnt'))return;const a=cmAudRead(),n=recipients({aud:a}).length;$('#cm_cnt').textContent=a.tipo==='grupo'&&!a.coords.length?'Elegí al menos un equipo':a.tipo==='personas'&&!a.ids.length?'Elegí al menos una persona':`Llega a ${n} ${n===1?'persona':'personas'}`;if($('#cm_ps'))$('#cm_ps').textContent=a.ids.length+' elegidas'}
+function cmFilter(){const q=norm($('#cm_q')?.value||'').trim(),r=S._cmr||'';document.querySelectorAll('.cm_pl').forEach(l=>{l.hidden=!((!r||l.dataset.r===r)&&(!q||q.split(/\s+/).every(w=>l.dataset.n.includes(w))))})}
 /* ============ navegación ============ */
 function navItems(){
  const u=S.u,it=[];
- if(isAdmin(u))it.push(['panel','Panel general'],['casos','Casos'],['equipo','Equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones'],['solicitudes','Fichas'],['facturas','Facturación'],['instancias','Instancias'],['liquidacion','Sueldos'],['pedidos','Informes pedidos'],['comunicados','Comunicados'],['biblio','Biblioteca']);
- else{it.push(['casos','Mis casos'],['registros','Mis registros']);if(isCoord(u))it.push(['equipo','Mi equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones'],['pedidos','Informes pedidos']);it.push(['instancias','Instancias'],['comunicados','Comunicados'],['biblio','Biblioteca'],['recibos','Mis recibos'])}
+ if(isAdmin(u))it.push(['panel','Panel general'],['casos','Casos'],['equipo','Equipo'],['facturas','Facturación'],['instancias','Instancias'],['pedidos','Informes pedidos'],['comunicados','Comunicados'],['biblio','Biblioteca']);
+ else{it.push(['casos','Mis casos'],['registros','Mis registros']);if(isCoord(u))it.push(['equipo','Mi equipo'],['pedidos','Informes pedidos']);it.push(['instancias','Instancias'],['comunicados','Comunicados'],['biblio','Biblioteca'],['recibos','Mis recibos'])}
  return it}
+const NAVG=u=>isAdmin(u)?{casos:[['casos','Casos'],['solicitudes','Fichas']],equipo:[['equipo','Equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones']],facturas:[['facturas','Facturación'],['liquidacion','Sueldos']]}:isCoord(u)?{equipo:[['equipo','Mi equipo'],['revisiones','Revisiones'],['aprob','Aprobaciones']]}:{};
+const navOf=v=>{const g=NAVG(S.u),vv=v==='caso'?'casos':v==='persona'?'equipo':v;for(const k in g)if(g[k].some(x=>x[0]===vv))return k;return vv};
+function subNav(){const g=NAVG(S.u)[navOf(S.view)];if(!g)return '';const cur=S.view==='caso'?'casos':S.view==='persona'?'equipo':S.view;
+ return `<div class="subnav" role="tablist">${g.map(([k,t])=>`<button role="tab" data-a="nav" data-v="${k}" aria-selected="${cur===k}">${t}${badge(k,true)}</button>`).join('')}</div>`}
 const SHORT={panel:'Panel',casos:'Casos',registros:'Registros',equipo:'Equipo',revisiones:'Revisiones',aprob:'Aprobar',solicitudes:'Fichas',facturas:'Facturas',instancias:'Instancias',reportes:'Reportes',biblio:'Biblioteca',recibos:'Recibos',pedidos:'Pedidos',comunicados:'Comunicados',notifs:'Avisos',liquidacion:'Sueldos'};
-const mobPrimary=u=>isAdmin(u)?['panel','casos','revisiones','aprob']:isCoord(u)?['casos','equipo','revisiones','aprob']:['casos','registros','instancias','biblio'];
-const badge=k=>{const u=S.u;const n=k==='aprob'?pendHours(u).length+pendInst(u).length+pendMeets(u).length+obsResp(u).length:k==='comunicados'&&isAdmin(u)?comunicados.filter(x=>x.estado==='propuesto').length:k==='pedidos'?pedScope(u).filter(p=>p.estado==='pendiente'&&ddiff(p.venc,TODAY)<0).length:k==='solicitudes'?pendSols().length:k==='aprob'?pendHours(u).length+pendInst(u).length:0;return n?` <span class="nb">${n}</span>`:''};
+const mobPrimary=u=>isAdmin(u)?['panel','casos','equipo','facturas']:isCoord(u)?['casos','registros','equipo','instancias']:['casos','registros','instancias','biblio'];
+const badgeN=k=>{const u=S.u;return k==='aprob'?pendHours(u).length+pendInst(u).length+pendMeets(u).length+obsResp(u).length:k==='comunicados'&&isAdmin(u)?comunicados.filter(x=>x.estado==='propuesto').length:k==='pedidos'?pedScope(u).filter(p=>p.estado==='pendiente'&&ddiff(p.venc,TODAY)<0).length:k==='solicitudes'?pendSols().length:k==='revisiones'?openRevs(u).length:0};
+const badge=(k,own)=>{const g=!own&&NAVG(S.u)[k];const n=g?g.reduce((a,[x])=>a+badgeN(x),0):badgeN(k);return n?` <span class="nb">${n}</span>`:''};
 
 /* ============ vistas equipo ============ */
 function vCasos(){
@@ -1043,7 +1067,7 @@ function vPersona(){
  <section class="card hero">
   <div class="hrow"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${av(p,'lg')}<div><div class="eyebrow">${roleName[p.role]}${p.coord?' · coord. '+esc(U[p.coord].n):''}</div><h1 class="pname">${esc(p.n)}</h1><div class="muted">${esc(p.prof)}</div></div></div>
   ${isAdmin(u)?`<button class="btn ghost sm" data-a="editPerson" data-id="${p.id}">${ico('edit',16)} Editar datos</button>`:''}</div>
-  <div class="contact"><a href="mailto:${esc(p.mail)}">${ico('mail',18)}${esc(p.mail)}</a><span>${ico('phone',18)}${esc(p.tel)}</span>${waBtn(p.tel)}${estUser(p)}${isAdmin(u)?`<span class="chip gray">Valor hora ${money(p.valor||0)}</span>`:''}</div>
+  <div class="contact"><a href="mailto:${esc(p.mail)}">${ico('mail',18)}${esc(p.mail)}</a><span>${ico('phone',18)}${esc(p.tel)}</span>${waBtn(p.tel)}${estUser(p)}</div>
  </section>
  <div class="hrow" style="align-items:center;margin-bottom:6px"><h2 class="h2s" style="margin:0">Actividad del mes</h2>${chips('mes','',[['2026-12','Dic'],['2026-11','Nov'],['2026-10','Oct']],ym)}</div>
  <div class="grid g4">
@@ -1190,8 +1214,8 @@ function vDocs(){
  <tr><td>Administración</td><td>Equipo</td><td>Todo</td><td>Todo lo anterior + editar fichas, aprobar cambios de ficha, aprobar horas de instancias, facturación, panel general, reporte de horas para pagos</td></tr>
  <tr><td>Familia</td><td>Familias</td><td>Ficha del acompañado, contactos, jornadas, comentarios e informes que coordinación comparte, facturas</td><td>Consultar y enviar el comprobante de pago</td></tr></tbody></table></div>
  <h3>Sueldos y facturación (v0.7)</h3><ul>
- <li><b>Valores hora:</b> cada colaborador tiene su valor hora; cada caso tiene la tarifa que paga la familia y, opcionalmente, un valor propio para el acompañante de ese caso. Se editan en Sueldos → Valores hora (y el del colaborador también desde su perfil).</li>
- <li><b>Liquidación:</b> total a pagar = horas de jornada aprobadas × valor hora (o el del caso) + horas de instancias aprobadas (grupales y de casos) × valor hora. Las horas sin aprobar no entran y se marcan. Se descarga un CSV para el contador y se puede cerrar el mes.</li>
+ <li><b>Valores hora (brutos):</b> acompañante en escuela o liceo $285, en domicilio $310 (valor propio por caso opcional). Instancias del caso al valor del caso. Capacitaciones y covisiones: las paga Pacto al valor del caso del acompañante, no se cobran a la familia. Coordinación: 12 horas mensuales fijas a $500, sin pago aparte de capacitaciones y covisiones, más las jornadas de sus propios casos. Familias: $400 por hora por defecto, editable por caso. Todo se edita en Facturación → Sueldos → Valores hora.</li>
+ <li><b>Liquidación:</b> total bruto = jornadas aprobadas × valor del caso + instancias del caso aprobadas × valor del caso + capacitaciones y covisiones aprobadas × valor del caso del acompañante + coordinación fija. Los descuentos de cargas sociales los calcula el contador. Las horas sin aprobar no entran y se marcan. Se descarga un CSV para el contador y se puede cerrar el mes.</li>
  <li><b>Facturas:</b> horas aprobadas del caso en el mes × tarifa de la familia. No se generan dos facturas del mismo caso y mes.</li>
  <li><b>Instancias de casos:</b> las registran coordinación, administración o el acompañante del caso. Las de acompañantes las aprueba su coordinación; las de coordinación, administración.</li></ul>
  <h3>Notificaciones (v0.6)</h3><ul>
@@ -1348,7 +1372,7 @@ function modal(){
   ${combo({id:'nc_owner',form:true,label:'Acompañante asignado',opts:opts.map(p=>[p.id,p.n,(p.role==='coord'?'Coordinación':'Coord. '+U[p.coord].n)+' · '+ownCases(p).length+' casos']),qph:'Buscar por nombre o coordinación'})}
   <label>Info clave (una por línea)<textarea id="nc_clave" style="min-height:70px"></textarea></label>
   <label>Objetivos (uno por línea)<textarea id="nc_obj" style="min-height:70px"></textarea></label>
-  <div class="two2"><label>Tarifa por hora ($)<input type="number" id="nc_tar" value="620"></label><label>Fecha de inicio<input type="date" id="nc_ini_d" value="${TODAY}"></label></div>
+  <div class="two2"><label>Tarifa por hora ($)<input type="number" id="nc_tar" value="${CFG.fam}"></label><label>Fecha de inicio<input type="date" id="nc_ini_d" value="${TODAY}"></label></div>
   <h4 class="fsec">Familia</h4>
   <div class="two2"><label>Nombre y apellido<input id="nc_fn" required></label><label>Vínculo<input id="nc_fr" placeholder="madre, padre, hija…"></label></div>
   <div class="two2"><label>Email<input id="nc_fm" type="email" required></label><label>Celular<input id="nc_ft" placeholder="09X XXX XXX"></label></div>
@@ -1358,7 +1382,7 @@ function modal(){
   return ov(m.type==='invite'?'Invitar colaborador':'Editar datos',`<form id="personf">
   <label>Nombre y apellido<input id="pp_n" required value="${esc(p.n)}"></label>
   <div class="two2"><label>Email<input id="pp_m" type="email" required value="${esc(p.mail)}"></label><label>Celular<input id="pp_t" value="${esc(p.tel)}" placeholder="09X XXX XXX"></label></div>
-  <div class="two2"><label>Profesión<input id="pp_p" value="${esc(p.prof)}" placeholder="Ej.: Estudiante de Psicología"></label>${p.role==='admin'?'':`<label>Valor hora ($)<input id="pp_v" type="number" min="0" step="10" value="${p.valor||400}"></label>`}</div>
+  <div class="two2"><label>Profesión<input id="pp_p" value="${esc(p.prof)}" placeholder="Ej.: Estudiante de Psicología"></label></div>
   ${p.role==='admin'?'':`<div class="two2"><label>Rol<select id="pp_r"><option value="acomp" ${p.role==='acomp'?'selected':''}>Acompañante</option><option value="coord" ${p.role==='coord'?'selected':''}>Coordinación</option></select></label>${combo({id:'pp_c',form:true,label:'Coordinación a cargo',opts:coordOpts().slice(1),val:p.coord})}</div>`}
   ${btns(m.type==='invite'?'Enviar invitación':'Guardar')}</form>`,m.type==='invite'?'Le llega un email para entrar con Google o crear su contraseña.':'')}
  if(m.type==='viewFact'){const x=facturas.find(f=>f.id===m.id),c=C[x.c];
@@ -1398,9 +1422,9 @@ function modal(){
   <label>Nota (opcional)<input id="pd_n" placeholder="Ej.: usar el modelo de la biblioteca"></label>${btns('Pedir y avisar')}</form>`,'Quien tiene que entregarlo recibe un aviso ahora y recordatorios a medida que se acerca la fecha, hasta que lo sube.')}
  if(m.type==='newCom'||m.type==='editCom'){const u=S.u,k=m.id?comunicados.find(x=>x.id===m.id):{titulo:'',texto:'',aud:{tipo:isAdmin(u)?'todos':'grupo',coords:isCoord(u)?[u.id]:[],fam:false,ids:[]}};const people=users.filter(x=>x.role!=='admin').sort((a,b)=>a.n.localeCompare(b.n));
   return ov(m.id?'Editar comunicado':isAdmin(u)?'Nuevo comunicado':'Proponer comunicado',`<form id="comf"><label>Título<input id="cm_t" required value="${esc(k.titulo)}"></label><label>Mensaje<textarea id="cm_x" required style="min-height:120px">${esc(k.texto)}</textarea></label>
-  <label>Para quién<select id="cm_a">${Object.entries(AUDN).map(([v,t])=>`<option value="${v}" ${k.aud.tipo===v?'selected':''}>${t}</option>`).join('')}</select></label>
+  <fieldset class="audf"><legend>Para quién</legend><input type="hidden" id="cm_a" value="${k.aud.tipo}"><div class="chips">${Object.entries(AUDN).map(([v,t])=>`<button type="button" class="chipf" data-a="cmAud" data-v="${v}" aria-pressed="${k.aud.tipo===v}">${t}</button>`).join('')}</div></fieldset>
   <fieldset class="days" id="cm_gw" ${k.aud.tipo==='grupo'?'':'hidden'}><legend>Equipos</legend>${users.filter(isCoord).map(c=>`<label class="check"><input type="checkbox" class="cm_co" value="${c.id}" ${k.aud.coords.includes(c.id)?'checked':''}> ${esc(c.n)}</label>`).join('')}<label class="check" style="flex-basis:100%"><input type="checkbox" id="cm_fam" ${k.aud.fam?'checked':''}> Incluir a las familias de esos equipos</label></fieldset>
-  <fieldset class="att" id="cm_pw" ${k.aud.tipo==='personas'?'':'hidden'}><legend>Personas <input id="cm_q" placeholder="Buscar" style="min-height:32px;padding:4px 10px;font-size:14px;margin-left:6px"></legend>${people.map(p=>`<label class="check cm_pl" data-n="${esc(slug(p.n))}"><input type="checkbox" class="cm_p" value="${p.id}" ${k.aud.ids.includes(p.id)?'checked':''}> ${esc(p.n)} <span class="small muted">${roleName[p.role]}</span></label>`).join('')}</fieldset>
+  <fieldset class="att" id="cm_pw" ${k.aud.tipo==='personas'?'':'hidden'}><legend>Personas · <span id="cm_ps">${k.aud.ids.length} elegidas</span></legend><div class="search" style="margin:6px 0 8px;flex-basis:100%">${ico('user',16)}<input id="cm_q" placeholder="Buscar por nombre o rol" aria-label="Buscar personas" autocomplete="off"></div><div class="chips" style="flex-basis:100%;margin-bottom:6px">${[['','Todos'],['acomp','Acompañantes'],['coord','Coordinación'],['familia','Familias']].map(([r,t])=>`<button type="button" class="chipf" data-a="cmRole" data-v="${r}" aria-pressed="${r===''}">${t}</button>`).join('')}</div><div class="cmlist">${people.map(p=>`<label class="check cm_pl" data-r="${p.role}" data-n="${esc(norm(p.n+' '+roleName[p.role]+(p.role==='familia'?' '+C[p.caso].p:'')))}"><input type="checkbox" class="cm_p" value="${p.id}" ${k.aud.ids.includes(p.id)?'checked':''}> ${esc(p.n)} <span class="small muted">${roleName[p.role]}${p.role==='familia'?' · '+esc(C[p.caso].p):p.coord?' · coord. '+esc(U[p.coord].n.split(' ')[0]):''}</span></label>`).join('')}</div></fieldset>
   <div class="default" id="cm_cnt">Llega a ${recipients(k).length} personas</div>
   ${btns(m.id?'Guardar':isAdmin(u)?'Publicar y notificar':'Enviar a administración')}</form>`,isAdmin(u)?'Se publica al instante y llega como notificación en el portal y push.':'Administración lo revisa antes de publicarlo. Vas a poder copiar un link para mandárselo directo.')}
  if(m.type==='viewCom'){const u=S.u,k=comunicados.find(x=>x.id===m.id);if(!k)return '';const mine=k.by===u.id;
@@ -1492,7 +1516,7 @@ function topbar(u,label){
  return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap">${logoImg()}<span class="portal d-only">${label}</span><span style="flex:1"></span>
  <span class="bellw"><button class="bell" data-a="bell" aria-expanded="${!!S.np}" aria-label="Notificaciones: ${nU} sin leer">${ico('bell',20)}${nU?`<b>${nU>99?'99+':nU}</b>`:''}</button>${notifPanel(u)}</span>
  <button class="avbtn" data-a="menu" aria-haspopup="true" aria-expanded="${!!S.menu}">${av(u)}<span class="who d-only"><b>${esc(u.n)}</b><span>${roleName[u.role]}</span></span>${ico('down',16)}</button>${userMenu(u)}
- ${S.u.role!=='familia'?`<nav class="nav d-only" aria-label="Secciones">${navItems().map(([k,t])=>`<button data-a="nav" data-v="${k}" ${S.view===k||(k==='casos'&&S.view==='caso')?'aria-current="page"':''}>${t}${badge(k)}</button>`).join('')}</nav>`:''}
+ ${S.u.role!=='familia'?`<nav class="nav d-only" aria-label="Secciones">${navItems().map(([k,t])=>`<button data-a="nav" data-v="${k}" ${navOf(S.view)===k?'aria-current="page"':''}>${t}${badge(k)}</button>`).join('')}</nav>`:''}
  </div></header>`}
 function bottomNav(items,cur,act,key){return `<nav class="bnav m-only" aria-label="Navegación">${items.map(([k,t,b])=>`<button data-a="${act}" ${key?`data-k="${key}"`:''} data-v="${k}" ${cur===k?'aria-current="page"':''}>${ico(k,22)}<span>${t}</span>${b?`<b>${b}</b>`:''}</button>`).join('')}</nav>`}
 function shell(){
@@ -1500,12 +1524,12 @@ function shell(){
  if(S._guest)return `<div class="demo">Prototipo · datos ficticios</div><header class="top"><div class="wrap">${logoImg()}<span class="portal">Documentación</span></div></header><main class="wrap">${vDocs()}</main>`;
  if(u.role==='familia'){const tab=S.f.tab||'perfil';return topbar(u,'Portal Familias',false)+`<main class="wrap">${S.view==='docs'?vDocs():S.view==='notifs'?vNotifs():vFamilia()}</main>${['docs','notifs'].includes(S.view)?'':bottomNav(FAMT.map(([k,t])=>[k,t,k==='pagos'?famPend(u):0]),tab,'setf','tab')}`}
  const V={casos:vCasos,caso:vCaso,registros:vRegistros,equipo:vEquipo,persona:vPersona,revisiones:vRevisiones,aprob:vAprob,solicitudes:vSolicitudes,facturas:vFacturas,instancias:vInstancias,biblio:vBiblio,panel:vPanel,reportes:vReportes,recibos:vRecibos,avisos:vAvisos,docs:vDocs,notifs:vNotifs,pedidos:vPedidos,comunicados:vComunicados,liquidacion:vLiquidacion}[S.view]||vCasos;
- const prim=mobPrimary(u),all=navItems();const curNav=S.view==='caso'?'casos':S.view==='persona'?'equipo':S.view;
- const bItems=prim.map(k=>[k,SHORT[k],k==='revisiones'?openRevs(u).length:k==='aprob'?pendHours(u).length+pendInst(u).length+pendMeets(u).length+obsResp(u).length:0]);
+ const prim=mobPrimary(u),all=navItems();const curNav=navOf(S.view);
+ const bItems=prim.map(k=>{const g=NAVG(u)[k];return [k,SHORT[k],g?g.reduce((a,[x])=>a+badgeN(x),0):badgeN(k)]});
  if(all.length>prim.length)bItems.push(['mas','Más',k=>0]);
  const fabCase=S.view==='caso'&&C[S.caseId]?.owner===u.id?S.caseId:'';
  const showFab=ownCases(u).length&&['casos','caso','registros',undefined,null].includes(S.view);
- return topbar(u,'Portal Equipo',isAdmin(u)||isCoord(u))+`<main class="wrap">${V()}</main>
+ return topbar(u,'Portal Equipo',isAdmin(u)||isCoord(u))+`<main class="wrap">${subNav()}${V()}</main>
  ${showFab?`<div class="fab ${S.view==='caso'?'m-only':''}"><button class="btn" data-a="newReg" data-id="${fabCase}" aria-label="Registrar jornada">${ico('plus',20)}<span>Registrar jornada</span></button></div>`:''}
  ${bottomNav(bItems.map(x=>[x[0],x[1],typeof x[2]==='number'?x[2]:0]),prim.includes(curNav)?curNav:(curNav&&!prim.includes(curNav)?'mas':''),'navb')}`}
 function render(){ buildRegSet(); $('#app').innerHTML=(S.u?shell():vLogin())+modal(); }
@@ -1514,6 +1538,8 @@ const closeM=()=>{S.modal=null;render()};
 
 /* ============ acciones ============ */
 const A={
+ cmAud:(d,t)=>{$('#cm_a').value=d.v;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#cm_gw').hidden=d.v!=='grupo';$('#cm_pw').hidden=d.v!=='personas';cmCount()},
+ cmRole:(d,t)=>{t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));S._cmr=d.v;cmFilter()},
  cbOpen:(d,t)=>{const p=t.parentNode.querySelector('.cpop'),open=p.hidden;cbClose();if(open){p.hidden=false;t.setAttribute('aria-expanded','true');const q=p.querySelector('.cq');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));q.focus();p.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})}},
  cbPick:(d,t)=>{const cb=t.closest('.combo'),h=cb.querySelector('input[type=hidden]');cbClose();if(h.dataset.cf){S.f[h.dataset.cf]=d.v;render();return}h.value=d.v;cb.querySelector('.cbtn span').textContent=d.t;cb.querySelectorAll('.clist button').forEach(b=>b.setAttribute('aria-selected',b===t));h.dispatchEvent(new Event('change',{bubbles:true}))},
  obsForce:d=>{const r=regs.find(x=>x.id===d.id);r.inn=r.obs.propIn;r.out=r.obs.propOut;r.ok=true;r.okBy=S.u.id;Object.assign(r.obs,{estado:'forzada',resBy:S.u.id,resFecha:TODAY});render();toast(`Se aplicó tu propuesta y le avisamos a ${U[r.u].n}`)},
@@ -1535,7 +1561,7 @@ const A={
  pedRemind:d=>{const p=pedidos.find(x=>x.id===d.id);toast('Recordatorio enviado a '+U[p.para].n)},
  openCaseInf:d=>go('caso',{caseId:d.id,ct:'inf'}),
  newInfPed:d=>{const p=pedidos.find(x=>x.id===d.id);openM({type:'newInf',caseId:p.c,ped:p.id},'#iti')},
- newCom:()=>openM({type:'newCom'},'#cm_t'),
+ newCom:()=>{S._cmr='';openM({type:'newCom'},'#cm_t')},
  editCom:d=>openM({type:'editCom',id:d.id},'#cm_t'),
  viewCom:d=>openM({type:'viewCom',id:d.id}),
  rejCom:d=>openM({type:'rejCom',id:d.id},'#rc_m'),
@@ -1627,12 +1653,14 @@ document.addEventListener('keydown',e=>{if(e.target.closest?.('.combo')){if(e.ke
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){S.f[t.dataset.f]=t.value;render();document.querySelector(`[data-f="${t.dataset.f}"]`)?.focus()}
  if(t.id==='jcase'){const c=C[t.value];$('#ji').value=c.ini;$('#jo').value=c.fin;$('#jlugar').innerHTML=esc(c.lugar)+' <span class="muted small">(según la ficha)</span>';calc()}
  if(t.id==='fc'||t.id==='fm')factCalc();
- if(t.classList.contains('tarin')){const n=+t.value||0,id=t.dataset.id;if(t.dataset.k==='u')U[id].valor=n;else if(t.dataset.k==='fam')C[id].tarifa=n;else C[id].pago=n||null;render();toast('Valor hora guardado')}
+ if(t.matches('.cm_co,.cm_p,#cm_fam'))cmCount();
+ if(t.classList.contains('tarin')){const n=+t.value||0,id=t.dataset.id;if(t.dataset.k==='cfg')CFG[id]=n;else if(t.dataset.k==='fam')C[id].tarifa=n;else C[id].pago=n||null;render();toast('Valor hora guardado')}
  if(t.id==='br_f'){S.bulk=[...t.files].map(f=>({f:f.name,u:matchRec(f.name)}));render()}
  if(t.classList.contains('br_sel')){S.bulk[+t.dataset.i].u=t.value;render()}});
 const calc=()=>{const a=$('#ji')?.value,b=$('#jo')?.value;if(!a||!b)return;const m=toMin(b)-toMin(a);$('#hcalc').textContent=m>0?'Duración: '+hfmt(m):'La salida tiene que ser después de la entrada'};
 document.addEventListener('toggle',e=>{if(e.target.matches?.('details.ficha'))S.fichaOpen=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.id==='ji'||e.target.id==='jo')calc();
+ if(e.target.id==='cm_q')cmFilter();
  if(e.target.classList.contains('cq')){const q=norm(e.target.value).trim(),box=e.target.closest('.cpop');let n=0;box.querySelectorAll('.clist button').forEach(b=>{const ok=!q||q.split(/\s+/).every(w=>b.dataset.s.includes(w));b.hidden=!ok;if(ok)n++});box.querySelector('.cnone').hidden=n>0}});
 const cbClose=()=>document.querySelectorAll('.cpop:not([hidden])').forEach(p=>{p.hidden=true;p.parentNode.querySelector('.cbtn').setAttribute('aria-expanded','false')});
 const fname=id=>$(id)?.files?.[0]?.name||'';
